@@ -1202,6 +1202,13 @@
     <string name="cyt_packages_on_tv">PACKAGES ON THIS TV (%1$s)</string>
     <string name="cyt_all_system_apps">ALL SYSTEM APPS (%1$s — TAP TO DISABLE / ENABLE)</string>
     <string name="football_favorite_team_added">Added favorite team: %1$s</string>
+    <string name="wallpaper_sk_saskatoon_skyline_at_dusk">"Saskatoon skyline at dusk"</string>
+    <string name="wallpaper_sk_bengough_grain_elevator">"Bengough grain elevator"</string>
+    <string name="wallpaper_sk_prairie_road_and_big_sky">"Prairie road and big sky"</string>
+    <string name="wallpaper_sk_golden_fields_at_sunset">"Golden fields at sunset"</string>
+    <string name="wallpaper_sk_winter_hills_and_spruces">"Winter hills and spruces"</string>
+    <string name="wallpaper_sk_autumn_on_the_river">"Autumn on the river"</string>
+    <string name="wallpaper_sk_pinehouse_lake">"Pinehouse Lake"</string>
     <string name="wallpaper_tessellated_pavement" formatted="false">"Tessellated Pavement"</string>
     <string name="wallpaper_grose_valley" formatted="false">"Grose Valley"</string>
     <string name="wallpaper_albury_storm" formatted="false">"Albury Storm"</string>
@@ -1785,5 +1792,9 @@
     <string name="setup_footer">"🍁 Customized in Canada 🍁"</string>
     <string name="credits_title">"Credits"</string>
     <string name="credits_upstream">"Modified from tvOS Launcher by techgenius, with thanks.\nNot endorsed by any project listed."</string>
+    <string name="credits_photos">"Saskatchewan photos"</string>
+    <string name="credits_photos_info">"Sarath SunilDutt, Bryan Smith, Jola Kedra, Luka Franzi and Maryam Samadi on Pexels. Dre Erwin on Unsplash. The photographers did not make or endorse this app."</string>
+    <string name="amazon_title">"Not made for Amazon devices"</string>
+    <string name="amazon_message">"OneMore Launcher is made for Android TV and Google TV. Amazon Fire TV isn't supported: Amazon blocks some of the features OneMore needs."</string>
     <string name="credits_license">"tvOS Launcher and OneMore Launcher are licensed under the Apache License 2.0. The full list of changes is in CHANGES.md in the source code."</string>
 </resources>

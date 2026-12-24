@@ -3,6 +3,11 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.0
+
+- Seven Saskatchewan photos, in both looks and on the lock screen. The Saskatoon skyline is the standard background.
+- Setup says that Amazon Fire TV isn't supported when it is opened on an Amazon device.
+
 ## OneMore Launcher 1.0.5
 
 - The app is signed with a new key. Nothing else changed. Android won't install it over 1.0.4 or earlier: back up your

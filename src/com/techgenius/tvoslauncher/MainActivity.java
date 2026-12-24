@@ -314,7 +314,7 @@ public class MainActivity extends Activity {
         // prepared in the background while the window's views are built (~250 ms saved on 1 GHz TVs).
         java.util.concurrent.Future<?> appsTask = io.submit(this::loadApps);
         if (!Scenes.isScenesLook(this)) {
-            String wall = prefs.getString("wallpaper", "photo:tessellated-pavement.jpg");
+            String wall = prefs.getString("wallpaper", Scenes.DEFAULT_PHOTO);
             wallPrefetch = new java.util.concurrent.FutureTask<>(() -> makeWallpaper(wall));
             wallPrefetchStyle = wall;
             new Thread((Runnable) wallPrefetch, "tvos-wallpaper").start();
@@ -505,7 +505,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (!Scenes.isScenesLook(this)) {
-            String ws = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+            String ws = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
             if (!ws.equals(wallStyle) || wallView.getDrawable() == null || wasReturningFromSettings) {
                 wallStyle = ws;
                 setWallpaper(ws);
@@ -734,7 +734,7 @@ public class MainActivity extends Activity {
         // soft; a slow drift keeps it alive without a per-frame blur on this weak GPU.
         wallView = new ImageView(this);
         wallView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        wallStyle = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+        wallStyle = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
         if (!Scenes.isScenesLook(this)) {
             setWallpaper(wallStyle);
         }
@@ -1494,12 +1494,26 @@ public class MainActivity extends Activity {
     }
 
     static final String[] WALL_KEYS = {
+        "photo:sk-saskatoon-skyline-at-dusk.jpg",
+        "photo:sk-bengough-grain-elevator.jpg",
+        "photo:sk-prairie-road-and-big-sky.jpg",
+        "photo:sk-golden-fields-at-sunset.jpg",
+        "photo:sk-winter-hills-and-spruces.jpg",
+        "photo:sk-autumn-on-the-river.jpg",
+        "photo:sk-pinehouse-lake.jpg",
         "photo:tessellated-pavement.jpg",
         "photo:albury-storm.jpg",
         "photo:aresquiers-beach.jpg",
         "aurora", "midnight", "sunset", "ocean", "graphite"
     };
     static final int[] WALL_NAME_RESOURCES = {
+        R.string.wallpaper_sk_saskatoon_skyline_at_dusk,
+        R.string.wallpaper_sk_bengough_grain_elevator,
+        R.string.wallpaper_sk_prairie_road_and_big_sky,
+        R.string.wallpaper_sk_golden_fields_at_sunset,
+        R.string.wallpaper_sk_winter_hills_and_spruces,
+        R.string.wallpaper_sk_autumn_on_the_river,
+        R.string.wallpaper_sk_pinehouse_lake,
         R.string.wallpaper_tessellated_pavement,
         R.string.wallpaper_albury_storm, R.string.wallpaper_aresquiers_beach,
         R.string.wallpaper_aurora,
@@ -1566,7 +1580,7 @@ public class MainActivity extends Activity {
             int pH = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqH : 720;
             Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), pW, pH);
             // A photo that is no longer in the app: show the default one.
-            if (ph == null) ph = Scenes.loadAssetBitmap(this, "backgrounds/tessellated-pavement.jpg", pW, pH);
+            if (ph == null) ph = Scenes.loadAssetBitmap(this, "backgrounds/" + Scenes.DEFAULT_PHOTO.substring(6), pW, pH);
             if (ph != null) {
                 Bitmap copy = ph.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != ph) ph.recycle();

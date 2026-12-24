@@ -64,6 +64,7 @@ public class SetupActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (b == null) warnOnAmazonDevice();
         Clicks.init(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
@@ -368,10 +369,21 @@ public class SetupActivity extends Activity {
         page.addView(d, dlp);
     }
 
+    /** Fire TV blocks an app's ADB connection to its own device, so much of OneMore can't work there. */
+    private void warnOnAmazonDevice() {
+        if (!"Amazon".equalsIgnoreCase(android.os.Build.MANUFACTURER)
+                && !getPackageManager().hasSystemFeature("amazon.hardware.fire_tv")) return;
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(I18n.resourceString(this, R.string.amazon_title))
+                .setMessage(I18n.resourceString(this, R.string.amazon_message))
+                .setPositiveButton(I18n.resourceString(this, R.string.text_ok), null)
+                .show();
+    }
+
     void setBackdrop(String style) {
         Bitmap b = null;
         if ("scenes".equals(style)) {
-            b = Scenes.loadAssetBitmap(this, "backgrounds/scene-night.jpg", 1280, 720);
+            b = Scenes.loadAssetBitmap(this, Scenes.byId(Scenes.getEnabledSceneIds(this).get(0)).bgAsset, 1280, 720);
         } else if (style != null && style.startsWith("scene_asset:")) {
             b = Scenes.loadAssetBitmap(this, style.substring(12), 1280, 720);
         } else if (style != null && style.startsWith("photo:")) {
@@ -616,7 +628,7 @@ public class SetupActivity extends Activity {
     /** Step 1: Choose Appearance (Night scenes vs Classic). Step 2: Choose Scenes or Classic Background. */
     void look() {
         boolean scenesMode = Scenes.isScenesLook(this);
-        String curWall = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+        String curWall = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
         if (lookSubStep == 0) {
             title(I18n.resourceString(SetupActivity.this, R.string.text_appearance));
             TextView s = subtitle(I18n.resourceString(SetupActivity.this, R.string.text_choose_how_you_want_your_home_screen_to));

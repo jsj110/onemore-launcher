@@ -1211,7 +1211,7 @@ public class SettingsActivity extends Activity {
             wallpaperQualityRow();
             if (!customClassicOn) {
                 section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_background));
-                String curWall = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+                String curWall = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
                 for (int i = 0; i < Scenes.CLASSIC_PHOTOS.length; i++) {
                     final String photoFile = Scenes.CLASSIC_PHOTOS[i].id;
                     final String wallKey = "photo:" + photoFile;
@@ -1222,7 +1222,7 @@ public class SettingsActivity extends Activity {
                     });
                 }
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_ambient_colour_themes_028289), () -> {
-                    String k = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+                    String k = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
                     int idx = Arrays.asList(MainActivity.WALL_KEYS).indexOf(k);
                     return MainActivity.wallName(this, Math.max(0, idx));
                 }, () -> openSubMenu("ambient_themes"));
@@ -2205,6 +2205,8 @@ public class SettingsActivity extends Activity {
         infoRow("CleanYourTV", "Gathin23", "github.com/Gathin23/cleanyourtv");
         infoRow("QR Code generator", "Project Nayuki", "MIT License");
         infoRow("Inter", "The Inter Project Authors", "SIL Open Font License 1.1");
+        infoRow(I18n.resourceString(this, R.string.credits_photos), "Pexels, Unsplash", null);
+        infoNote(I18n.resourceString(this, R.string.credits_photos_info));
         infoNote(I18n.resourceString(this, R.string.credits_license));
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_backup_restore));
@@ -3548,7 +3550,7 @@ public class SettingsActivity extends Activity {
         mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_ambient_colour_themes_930057));
         backSubMenuRow();
         section(I18n.resourceString(SettingsActivity.this, R.string.text_ambient_themes));
-        String cur = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
+        String cur = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
         for (int i = 0; i < MainActivity.WALL_KEYS.length; i++) {
             final String key = MainActivity.WALL_KEYS[i];
             final String name = MainActivity.wallName(this, i);
@@ -5697,6 +5699,7 @@ public class SettingsActivity extends Activity {
         for (int i = 0; i < Scenes.CLASSIC_PHOTOS.length; i++) {
             String photoFile = Scenes.CLASSIC_PHOTOS[i].id;
             String id = "photo:" + photoFile;
+            if (photoFile.startsWith("sk-")) continue; // already listed with the scenes above
             String label = Scenes.CLASSIC_PHOTOS[i].title(this);
             lockSceneCheckRow(id, label, "backgrounds/" + photoFile);
         }
