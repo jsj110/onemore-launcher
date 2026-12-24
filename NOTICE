@@ -1,0 +1,30 @@
+OneMore Launcher
+Copyright 2026 @yxeguy (changes made to tvOS Launcher; listed in CHANGES.md)
+
+OneMore Launcher is a modified version of tvOS Launcher 2.5.0 by techgenius:
+https://github.com/techgenius1/tvOS-Launcher
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+techgenius and the projects credited below did not make or endorse this version.
+
+The NOTICE that came with tvOS Launcher 2.5.0 follows, unchanged.
+
+------------------------------------------------------------------------
+
+tvOS Launcher
+Copyright 2026 techgenius
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Credits and acknowledgements:
+- Hume Launcher (https://github.com/petrobot-admin/hume-launcher)
+- Couch TV (https://github.com/Seagey/couch-tv)
+- CleanYourTV (https://github.com/Gathin23/cleanyourtv)
+
+This product includes third-party components under their own licences:
+
+- Inter typeface — Copyright the Inter Project Authors — SIL Open Font License 1.1
+  (assets/fonts/Inter-LICENSE.txt)
+- QR Code generator library (Java) — Copyright (c) Project Nayuki — MIT License
+  (src/io/nayuki/qrcodegen)

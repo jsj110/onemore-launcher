@@ -1,0 +1,79 @@
+# Changes from tvOS Launcher 2.5.0
+
+OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
+This file lists what was changed, by @yxeguy, in December 2026.
+
+## OneMore Launcher 1.0.5
+
+- The app is signed with a new key. Nothing else changed. Android won't install it over 1.0.4 or earlier: back up your
+  settings, uninstall the old version, then install this one.
+
+## OneMore Launcher 1.0.4
+
+- Home settings, Updates, now also says "🍁 Customized in Canada 🍁" at the bottom.
+- Home settings, About: removed the "Based on tvOS Launcher by techgenius" line, because Credits right below says the same.
+  Credits now names tvOS Launcher as a whole instead of one version, and its note is shorter.
+
+## OneMore Launcher 1.0.3
+
+- The developer is now shown as @yxeguy in Home settings, About, and in the documents and code notes.
+
+## OneMore Launcher 1.0.2
+
+- The first setup page now says "🍁 Customized in Canada 🍁". "Based on tvOS Launcher by techgenius" moved from there to
+  Home settings, About, above the full credits.
+
+## OneMore Launcher 1.0.1
+
+- **Fixed:** Full maintenance got stuck for 90 seconds on Android 14. That version does not let ADB clear one app's cache and
+  never answers. OneMore now checks first and clears all caches together where needed, protected apps' included.
+- If clearing caches gets no answer, it stops after 30 seconds and still reports the apps it closed.
+- The tile shows the step being worked on, not the last one finished.
+- The build scripts put the version in the file name, such as `OneMore-Launcher-v1.0.1.apk`.
+
+## OneMore Launcher 1.0.0
+
+### Name and identity
+- Renamed to OneMore Launcher, with a new icon and TV banner.
+- New app ID, `com.jsj110.onemore`. Android treats it as a separate app from tvOS Launcher, so settings do not carry over.
+- The version restarts at 1.0.0. Android's internal build number (version code) is 3, because test builds used 1 and 2.
+- The settings backup is now `Download/onemore-launcher-settings.json`.
+- Credits for techgenius and the other projects on the first setup page and in Home settings, About.
+
+### Added
+- **Maintenance & Memory Cleanup** tile, which replaces Memory Cleanup. Its menu offers Free memory and Full maintenance.
+  Full maintenance closes apps and clears caches, then shows what it measured. Logins and settings are not touched.
+- **Protected apps.** Free memory, Full maintenance and Close All skip them. VPN apps are protected automatically, and
+  this can be turned off for each app.
+- **Network widget.** Shows the connection type, Wi-Fi generation and band, VPN state, and local and public IP address. OK opens
+  a panel that adds link speed and DNS server.
+- **Restart button** at the top of the home screen. It asks before restarting.
+- **Broom button** at the top of the home screen, which opens the maintenance menu.
+
+### Changed
+- In Secure Mode, closing apps, clearing caches and restarting switch ADB on briefly, then off again. The app waits up to
+  15 seconds for ADB to answer.
+- Recent Apps can close apps in Secure Mode. Before, this needed Persistent ADB Mode.
+- Update checks are off, so the app never replaces itself with the original.
+- Only the Maintenance & Memory Cleanup, Network and Weather widgets are on by default. Football Matches, Live Cricket
+  Scores, Live News, Most Watched, Top Movies & Series and Now in Cinemas are now hidden, as Prayer Times and Verse of the
+  Day already were. Any of them can be turned on in Home settings.
+- Restoring a settings backup keeps the widgets that were on in the backup.
+
+### Fixed
+- The small up arrow above the app row no longer overlaps the widget tiles in the Classic look.
+- The app's install-status receiver can no longer be called by other apps (`InstallStatusReceiver` is not exported).
+
+### Removed
+- The Shared Notes and Calendar widgets, and the permission to read the TV's calendar.
+- All languages except English.
+- Two background photos, Grose Valley and Vang Vieng sunset. With the languages, this cut the app from 7.5 MB to 4.0 MB.
+
+### Files
+- **New:** `Maintenance.java`, `NetworkWidget.java`, `CREDITS.md`, `CHANGES.md`, `res/drawable-nodpi/ic_launcher.webp`,
+  `res/drawable-nodpi/banner.webp`, `docs/original/`.
+- **Changed Java files:** each has a "Modified by @yxeguy" note at the top.
+- **Also changed:** `AndroidManifest.xml`, `res/values/strings.xml`, `build.sh`, `build.ps1`, `README.md`, `NOTICE`,
+  `CONTRIBUTING.md` and the files in `docs/`.
+- **Removed:** `NotesCalendarWidgets.java`, `LunarCalendar.java`, the `res/values-*` language folders, the two photos, the old icon and banner, and `techgenius_mark.png`, which was not used.
+- **Not changed:** `LICENSE` and `tools/windows-installer`, which still installs the original tvOS Launcher.
