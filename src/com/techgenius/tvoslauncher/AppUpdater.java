@@ -36,21 +36,20 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Checks GitHub Releases (https://api.github.com/repos/techgenius1/tvOS-Launcher/releases/latest)
- * and downloads/installs the latest APK either automatically or manually from Settings -> Updates.
+ * Checks OneMore Launcher's GitHub releases once a day, or from Settings -> Updates, and installs a
+ * newer version after asking. Android itself refuses an update signed with another key.
  */
 public final class AppUpdater {
-    /**
-     * Off in this build: the addresses below are the original project's releases, which are signed
-     * with another key and can't install over this app. To turn updates on, point both addresses at
-     * your own releases and set this to true.
-     */
-    static final boolean UPDATES_AVAILABLE = false;
+    /** Set to false in a build that should not look for updates. */
+    static final boolean UPDATES_AVAILABLE = true;
 
-    public static final String GITHUB_API_LATEST =
-            "https://api.github.com/repos/techgenius1/tvOS-Launcher/releases/latest";
-    public static final String GITHUB_FALLBACK_APK =
-            "https://github.com/techgenius1/tvOS-Launcher/releases/latest/download/tvos-home.apk";
+    static final String REPO = "jsj110/onemore-launcher";
+    static final String GITHUB_API_LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    /** Only files from this project's own releases are downloaded. */
+    static final String DOWNLOADS = "https://github.com/" + REPO + "/releases/download/";
+    private static final long CHECK_EVERY_MS = 24 * 60 * 60 * 1000L, RETRY_AFTER_MS = 60 * 60 * 1000L;
+    private static final int MAX_ANSWER = 512 * 1024;
+    private static final long MAX_APK = 100L * 1024 * 1024;
 
     private static final String PREF_NAME = "updates";
     private static final String KEY_AUTO_UPDATE = "auto_update";
@@ -58,6 +57,7 @@ public final class AppUpdater {
     private static final String KEY_LATEST_URL = "latest_apk_url";
     private static final String KEY_LATEST_CHANGELOG = "latest_changelog";
     private static final String KEY_LAST_CHECK = "last_check_ms";
+    private static final String KEY_LAST_TRY = "last_try_ms";
     private static final String KEY_INCOMPATIBLE_VER = "incompatible_sig_version";
 
     private static final String ACTION_INSTALL_STATUS =
@@ -109,7 +109,7 @@ public final class AppUpdater {
     }
 
     public static String getCachedDownloadUrl(Context c) {
-        return prefs(c).getString(KEY_LATEST_URL, GITHUB_FALLBACK_APK);
+        return prefs(c).getString(KEY_LATEST_URL, "");
     }
 
     public static String getCachedChangelog(Context c) {
@@ -192,6 +192,7 @@ public final class AppUpdater {
                     String line;
                     while ((line = br.readLine()) != null) {
                         sb.append(line).append('\n');
+                        if (sb.length() > MAX_ANSWER) throw new Exception("Answer too long");
                     }
                 }
                 JSONObject json = new JSONObject(sb.toString());
@@ -201,7 +202,7 @@ public final class AppUpdater {
                 }
                 String cleanTag = cleanVersion(tag);
                 String changelog = json.optString("body", "").trim();
-                String apkUrl = GITHUB_FALLBACK_APK;
+                String apkUrl = "";
                 JSONArray assets = json.optJSONArray("assets");
                 if (assets != null) {
                     for (int i = 0; i < assets.length(); i++) {
@@ -209,7 +210,7 @@ public final class AppUpdater {
                         if (asset == null) continue;
                         String name = asset.optString("name", "").toLowerCase();
                         String dl = asset.optString("browser_download_url", "");
-                        if (name.endsWith(".apk") && !dl.isEmpty()) {
+                        if (name.endsWith(".apk") && isOwnDownload(dl)) {
                             apkUrl = dl;
                             break;
                         }
@@ -223,7 +224,7 @@ public final class AppUpdater {
                         .apply();
                 final String finalVer = cleanTag;
                 final String finalUrl = apkUrl;
-                final boolean newer = isNewerVersion(getCurrentVersion(appCtx), cleanTag);
+                final boolean newer = !apkUrl.isEmpty() && isNewerVersion(getCurrentVersion(appCtx), cleanTag);
                 checking = false;
                 if (cb != null) {
                     MAIN.post(() -> cb.onResult(true, finalVer, finalUrl, newer, null));
@@ -238,6 +239,10 @@ public final class AppUpdater {
                 if (conn != null) conn.disconnect();
             }
         }, "github-update-check").start();
+    }
+
+    static boolean isOwnDownload(String url) {
+        return url != null && url.startsWith(DOWNLOADS) && !url.contains("..");
     }
 
     public static File getUpdatesFolder(Context c) {
@@ -364,10 +369,9 @@ public final class AppUpdater {
         cleanupUpdatesFolderOnStartup(activity);
         if (!isAutoUpdateEnabled(activity)) return;
         if (checking || downloading) return;
-        long last = prefs(activity).getLong(KEY_LAST_CHECK, 0L);
         long now = System.currentTimeMillis();
-        // Throttle automatic background checks to once every 15 minutes
-        if (now - last < 15 * 60 * 1000L) return;
+        if (!isCheckDue(prefs(activity).getLong(KEY_LAST_CHECK, 0L), prefs(activity).getLong(KEY_LAST_TRY, 0L), now)) return;
+        prefs(activity).edit().putLong(KEY_LAST_TRY, now).apply();
 
         checkForUpdates(activity, (success, latestVersion, downloadUrl, updateAvailable, errorMsg) -> {
             if (success && updateAvailable && !activity.isFinishing()) {
@@ -384,6 +388,11 @@ public final class AppUpdater {
                         null);
             }
         });
+    }
+
+    /** Once a day, or an hour after a check that failed. A time in the future means the clock was changed. */
+    static boolean isCheckDue(long lastCheck, long lastTry, long now) {
+        return (now < lastCheck || now - lastCheck >= CHECK_EVERY_MS) && (now < lastTry || now - lastTry >= RETRY_AFTER_MS);
     }
 
     /**
@@ -727,7 +736,8 @@ public final class AppUpdater {
                         try { partFile.delete(); } catch (Throwable ignored) {}
                     }
 
-                    String currentUrl = (apkUrl != null && !apkUrl.isEmpty()) ? apkUrl : GITHUB_FALLBACK_APK;
+                    if (!isOwnDownload(apkUrl)) throw new Exception("Not a OneMore download");
+                    String currentUrl = apkUrl;
                     for (int redirects = 0; redirects < 6; redirects++) {
                         conn = (HttpURLConnection) new URL(currentUrl).openConnection();
                         conn.setInstanceFollowRedirects(true);
@@ -741,7 +751,7 @@ public final class AppUpdater {
                                 || status == 307 || status == 308) {
                             String loc = conn.getHeaderField("Location");
                             conn.disconnect();
-                            if (loc == null || loc.isEmpty()) break;
+                            if (loc == null || !loc.startsWith("https://")) break;
                             currentUrl = loc;
                             continue;
                         }
@@ -754,8 +764,10 @@ public final class AppUpdater {
                          FileOutputStream fos = new FileOutputStream(partFile)) {
                         byte[] buf = new byte[32768];
                         int r;
+                        long got = 0;
                         while ((r = in.read(buf)) > 0) {
                             fos.write(buf, 0, r);
+                            if ((got += r) > MAX_APK) throw new Exception("Download too big");
                         }
                         fos.flush();
                     }
@@ -769,7 +781,8 @@ public final class AppUpdater {
                     }
                 }
 
-                if (!apkFile.exists() || apkFile.length() < 10_000) {
+                if (!isValidDownloadedApk(appCtx, apkFile, cleanVer)) { // this app, in the version that was offered
+                    try { apkFile.delete(); } catch (Throwable ignored) {}
                     throw new Exception("Downloaded APK invalid");
                 }
                 // Make readable for shell/system installer if needed

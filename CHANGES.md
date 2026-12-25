@@ -3,6 +3,13 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.9
+
+- In-app updates work again. OneMore looks at its own GitHub releases once a day, and always asks before it installs a new
+  version. Turn the daily check off, or check now, in Home settings, Updates.
+- Only files from OneMore's own releases are downloaded, and only if they are this app in the version that was offered.
+  Android refuses an update that is signed with another key.
+
 ## OneMore Launcher 1.1.8.4
 
 - The weather button and the Weather page in Home settings show the sun behind a cloud. The plain cloud looked like cloud

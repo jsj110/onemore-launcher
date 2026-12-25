@@ -162,9 +162,9 @@
     <string name="text_auto_launch_lock_screen_when_idle" formatted="false">"Auto-launch Lock Screen when idle"</string>
     <string name="text_automatic_from_internet" formatted="false">"Automatic (from internet)"</string>
     <string name="text_automatic_launch_on_boot_disabled" formatted="false">"Automatic launch on boot disabled."</string>
-    <string name="text_automatic_updates" formatted="false">"Automatic updates"</string>
-    <string name="text_automatic_updates_disabled" formatted="false">"Automatic updates disabled."</string>
-    <string name="text_automatic_updates_enabled" formatted="false">"Automatic updates enabled."</string>
+    <string name="text_automatic_updates" formatted="false">"Check automatically"</string>
+    <string name="text_automatic_updates_disabled" formatted="false">"Automatic checks are off."</string>
+    <string name="text_automatic_updates_enabled" formatted="false">"Automatic checks are on."</string>
     <string name="text_automatically_follows_your_weather_locat" formatted="false">"Automatically follows your Weather location"</string>
     <string name="text_back_4" formatted="false">"Back (4)"</string>
     <string name="text_back" formatted="false">"Back"</string>
@@ -219,7 +219,7 @@
     <string name="text_check_permissions" formatted="false">"Check permissions"</string>
     <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Checked items are currently DISABLED. Disabling the stock system launcher (e.g. Google TV Home / LauncherX + setupwraith, Android TV Home, or TCL/Philips OEM Home) forces Android to use OneMore Launcher when pressing the Home key."</string>
     <string name="text_checking" formatted="false">"Checking…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Checks GitHub Releases (techgenius1/tvOS-Launcher) for the latest APK and installs updates directly on your TV."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Looks for a new version on GitHub once a day (jsj110/onemore-launcher). OneMore always asks before it installs one."</string>
     <string name="text_choose_a_background" formatted="false">"Choose a Background"</string>
     <string name="text_choose_a_city" formatted="false">"Choose a City…"</string>
     <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Choose a photo or ambient colour theme behind your apps."</string>
@@ -1028,7 +1028,7 @@
     <string name="text_update_download_failed" formatted="false">"Update download failed."</string>
     <string name="text_update_every" formatted="false">"Update every"</string>
     <string name="text_update_installed" formatted="false">"Update installed!"</string>
-    <string name="text_update_signature_mismatch" formatted="false">"Update Signature Mismatch"</string>
+    <string name="text_update_signature_mismatch" formatted="false">"This update can\'t be installed"</string>
     <string name="text_update_signature_mismatch_cannot_update" formatted="false">"Update signature mismatch: cannot update in-place."</string>
     <string name="text_updated" formatted="false">"Updated "</string>
     <string name="text_updates_22906d" formatted="false">"UPDATES"</string>
