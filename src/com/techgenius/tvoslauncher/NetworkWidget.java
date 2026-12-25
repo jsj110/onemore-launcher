@@ -17,6 +17,7 @@ import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import android.net.RouteInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -40,19 +41,22 @@ import java.io.InputStream;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.URL;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 
 import javax.net.ssl.HttpsURLConnection;
 
 /**
- * Network widget: connection type (Wi-Fi 4 to 7 with its band, or Ethernet), VPN on or off, local and
- * public address, link speed and DNS. OK opens a panel with every detail.
+ * Network widget: connection type (Wi-Fi 4 to 7 with its band, or Ethernet), VPN on or off, last
+ * internet speed, local address, link speed and DNS. OK opens a panel with every detail, the public
+ * address and the speed test ({@link SpeedTest}).
  *
  * <p>It listens for connection changes only while the tile is on screen. The public address comes from
- * an outside website (api.ipify.org, or icanhazip.com if that fails), asked only when the connection
- * or VPN changes, or after {@link #PUBLIC_TTL_MS}.
+ * an outside website (api.ipify.org, or icanhazip.com if that fails), asked only while the
+ * panel is open, when the connection or VPN changed, or after {@link #PUBLIC_TTL_MS}.
  */
 final class NetworkWidget {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -76,11 +80,17 @@ final class NetworkWidget {
         int linkMbps;
         String localIp = "";
         String dns = "";
+        String gateway = "";
         boolean privateDns, vpnDns;
 
         /** Changes when the public address may have changed. */
         String signature() {
             return connected + "|" + vpn + "|" + wifi + "|" + ethernet + "|" + localIp;
+        }
+
+        /** Which network this is, as far as Android tells without the location permission. */
+        String network() {
+            return (ethernet ? "ethernet" : wifi ? "wifi" : "other") + "|" + gateway;
         }
     }
 
@@ -113,6 +123,9 @@ final class NetworkWidget {
             LinkProperties lp = cm.getLinkProperties(physical);
             if (lp != null) {
                 i.localIp = firstIpv4(lp);
+                for (RouteInfo r : lp.getRoutes()) {
+                    if (r.isDefaultRoute() && r.getGateway() instanceof Inet4Address) i.gateway = r.getGateway().getHostAddress();
+                }
                 if (i.ethernet) i.linkMbps = ethernetSpeed(lp.getInterfaceName());
             }
             if (i.wifi) {
@@ -315,9 +328,9 @@ final class NetworkWidget {
         head.addView(vpnTv, vlp);
         col.addView(head);
 
-        final TextView localTv = new TextView(host), publicTv = new TextView(host);
+        final TextView internetTv = new TextView(host), localTv = new TextView(host);
         final TextView speedTv = new TextView(host), dnsTv = new TextView(host);
-        col.addView(gridRow(host, R.string.network_local_ip, localTv, R.string.network_public_ip, publicTv),
+        col.addView(gridRow(host, R.string.network_internet_speed, internetTv, R.string.network_local_ip, localTv),
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         col.addView(gridRow(host, R.string.network_link_speed, speedTv, R.string.network_dns, dnsTv),
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -334,8 +347,12 @@ final class NetworkWidget {
             shield.setImageBitmap(Glyphs.get(i.vpn ? "shield" : "shield_off", ss, i.vpn ? GREEN : RED));
             vpnTv.setText(I18n.resourceString(host, i.vpn ? R.string.network_vpn_on : R.string.network_vpn_off));
             vpnTv.setTextColor(i.vpn ? GREEN : RED);
+            SpeedTest.Result last = SpeedTest.last(host, i.network());
+            label(internetTv).setText(I18n.resourceString(host, R.string.network_internet_speed)
+                    + (last == null ? "" : " \u00b7 " + (last.vpn ? I18n.resourceString(host, R.string.network_via_vpn) : when(host, last.at))));
+            internetTv.setText(last == null ? I18n.resourceString(host, R.string.network_not_tested) : speeds(last));
             localTv.setText(orDash(i.localIp));
-            publicTv.setText(publicText(host, i));
+            label(speedTv).setText(I18n.resourceString(host, i.wifi ? R.string.network_wifi_link : R.string.network_link_speed));
             speedTv.setText(i.linkMbps > 0 ? i.linkMbps + " Mbps" : orDash(""));
             dnsTv.setText(orDash(i.dns));
         };
@@ -350,7 +367,6 @@ final class NetworkWidget {
             MAIN.post(() -> {
                 shown[0] = i;
                 bind.run();
-                refreshPublic(i, bind);
             });
         });
         refresh.run();
@@ -358,7 +374,7 @@ final class NetworkWidget {
         card.addOnAttachStateChangeListener(new Watcher(host.getApplicationContext(), refresh));
         card.setOnClickListener(v -> {
             Clicks.select(host);
-            showDetails(host);
+            showDetails(host, bind);
         });
         return card;
     }
@@ -371,6 +387,24 @@ final class NetworkWidget {
         rlp.leftMargin = HomeDashboard.dp(host, 8);
         row.addView(cell(host, rightLabel, right), rlp);
         return row;
+    }
+
+    /** The small text above a value made by {@link #cell}. */
+    private static TextView label(TextView value) {
+        return (TextView) ((ViewGroup) value.getParent()).getChildAt(0);
+    }
+
+    /** "↓212 ↑41 Mbps" */
+    static String speeds(SpeedTest.Result r) {
+        return "\u2193" + SpeedTest.number(r.down) + " \u2191" + SpeedTest.number(r.up) + " Mbps";
+    }
+
+    /** The time if it was today, otherwise the day. */
+    private static String when(Context c, long at) {
+        SimpleDateFormat day = new SimpleDateFormat("yyyyMMdd", java.util.Locale.US);
+        boolean today = day.format(new Date(at)).equals(day.format(new Date()));
+        String f = !today ? "MMM d" : Scenes.isClock24h(c) ? "HH:mm" : "h:mm a";
+        return new SimpleDateFormat(f, I18n.locale(c)).format(new Date(at));
     }
 
     private static View cell(MainActivity host, int label, TextView value) {
@@ -449,7 +483,8 @@ final class NetworkWidget {
     // Details panel
     // ---------------------------------------------------------------------------------------------
 
-    static void showDetails(final MainActivity host) {
+    /** {@code closed} runs when the panel closes, so that the tile shows a new result. */
+    static void showDetails(final MainActivity host, final Runnable closed) {
         final Dialog d = HomeDashboard.createNativeGlassDialog(host);
         LinearLayout panel = HomeDashboard.createModalContainer(host, HomeDashboard.dp(host, 460));
         TextView title = new TextView(host);
@@ -459,23 +494,33 @@ final class NetworkWidget {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
+        final TextView internet = detailRow(host, panel, R.string.network_internet_speed);
+        final TextView ping = detailRow(host, panel, R.string.network_ping);
         final TextView vpn = detailRow(host, panel, R.string.network_vpn);
         final TextView connection = detailRow(host, panel, R.string.network_connection);
-        final TextView band = detailRow(host, panel, R.string.network_band);
         final TextView speed = detailRow(host, panel, R.string.network_link_speed);
         final TextView local = detailRow(host, panel, R.string.network_local_ip);
         final TextView pub = detailRow(host, panel, R.string.network_public_ip);
         final TextView dns = detailRow(host, panel, R.string.network_dns);
 
         final Info[] shown = {null};
+        final SpeedTest[] running = {null};
+        final boolean[] failed = {false};
         final Runnable bind = () -> {
             Info i = shown[0];
             if (i == null) return;
+            if (running[0] == null) {
+                SpeedTest.Result last = SpeedTest.last(host, i.network());
+                internet.setText(failed[0] ? I18n.resourceString(host, R.string.network_test_failed)
+                        : last == null ? I18n.resourceString(host, R.string.network_not_tested)
+                        : speeds(last) + "  \u00b7  " + when(host, last.at)
+                        + (last.vpn ? "  \u00b7  " + I18n.resourceString(host, R.string.network_via_vpn) : ""));
+                ping.setText(last == null || failed[0] ? orDash("") : last.pingMs + " ms  \u00b7  " + last.service);
+            }
             vpn.setText(I18n.resourceString(host, i.vpn ? R.string.status_on : R.string.status_off));
             vpn.setTextColor(i.vpn ? GREEN : RED);
-            connection.setText(connectionName(host, i) + (i.wifi ? wifiTechnicalName(i.standard) : ""));
-            ((View) band.getParent()).setVisibility(i.wifi ? View.VISIBLE : View.GONE);
-            band.setText(orDash(band(i.frequency)));
+            connection.setText(connectionName(host, i) + (i.wifi ? wifiTechnicalName(i.standard)
+                    + (band(i.frequency).isEmpty() ? "" : "  \u00b7  " + band(i.frequency)) : ""));
             speed.setText(speed(host, i));
             local.setText(orDash(i.localIp));
             pub.setText(publicText(host, i));
@@ -497,6 +542,62 @@ final class NetworkWidget {
             });
         });
         panel.addOnAttachStateChangeListener(new Watcher(host.getApplicationContext(), refresh));
+
+        final TextView test = HomeDashboard.createActionPill(host, I18n.resourceString(host, R.string.network_speed_test));
+        test.setGravity(Gravity.CENTER);
+        test.setOnClickListener(v -> {
+            Clicks.select(host);
+            Info i = shown[0];
+            if (running[0] != null) {
+                running[0].stop();
+                running[0] = null;
+                test.setText(I18n.resourceString(host, R.string.network_speed_test));
+                bind.run();
+                return;
+            }
+            if (i == null || !i.connected) return;
+            failed[0] = false;
+            final String network = i.network();
+            final boolean overVpn = i.vpn;
+            running[0] = new SpeedTest(new SpeedTest.Listener() {
+                @Override public void onProgress(SpeedTest.Phase phase, double mbps) {
+                    String s = I18n.resourceString(host, phase == SpeedTest.Phase.PING ? R.string.network_testing_ping
+                            : phase == SpeedTest.Phase.DOWNLOAD ? R.string.network_testing_download : R.string.network_testing_upload);
+                    internet.setText(mbps > 0 ? s + "  " + SpeedTest.number(mbps) + " Mbps" : s);
+                }
+
+                @Override public void onDone(SpeedTest.Result r) {
+                    running[0] = null;
+                    Info n = shown[0];
+                    // A test that began on another network, or before the VPN changed, says nothing useful.
+                    boolean same = n != null && n.network().equals(network) && n.vpn == overVpn;
+                    failed[0] = r == null || !same;
+                    if (!failed[0]) {
+                        r.network = network;
+                        r.vpn = overVpn;
+                        SpeedTest.save(host, r);
+                    }
+                    test.setText(I18n.resourceString(host, R.string.network_test_again));
+                    bind.run();
+                }
+            });
+            ping.setText(orDash(""));
+            test.setText(I18n.resourceString(host, R.string.network_stop_test));
+            running[0].start();
+        });
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlp.topMargin = HomeDashboard.dp(host, 14);
+        panel.addView(test, tlp);
+        panel.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override public void onViewAttachedToWindow(View v) { }
+
+            @Override public void onViewDetachedFromWindow(View v) {
+                if (running[0] != null) running[0].stop();
+                running[0] = null;
+                closed.run();
+            }
+        });
 
         LinearLayout buttons = new LinearLayout(host);
         TextView wifi = HomeDashboard.createActionPill(host, I18n.resourceString(host, R.string.network_open_settings));
@@ -533,12 +634,12 @@ final class NetworkWidget {
         }
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = HomeDashboard.dp(host, 14);
+        blp.topMargin = HomeDashboard.dp(host, 8);
         panel.addView(buttons, blp);
 
         refresh.run();
         HomeDashboard.presentNativeGlassDialog(host, d, panel);
-        wifi.requestFocus();
+        test.requestFocus();
     }
 
     private static TextView detailRow(MainActivity host, LinearLayout panel, int label) {

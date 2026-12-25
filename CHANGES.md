@@ -3,6 +3,14 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.8
+
+- Added a speed test: open the Network widget and choose Speed test. It measures ping, download and upload in about 10
+  to 15 seconds, only when you ask, and uses up to about 250 MB on a fast connection. It uses Cloudflare's test servers, or a LibreSpeed server if
+  Cloudflare does not answer.
+- The Network tile shows the last internet speed in place of the public IP address, and calls the link speed "Wi-Fi link"
+  on Wi-Fi. The public IP address is still in the widget's panel, and is now looked up only while that panel is open.
+
 ## OneMore Launcher 1.1.7
 
 - The search button at the top right of the home screen is hidden by default. Turn it on in Home settings, Apps, Home

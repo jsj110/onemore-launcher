@@ -35,6 +35,7 @@ source (Nayuki, MIT) under `src/io/nayuki/qrcodegen`.
 | `BootReceiver.java` | Opens OneMore when the TV starts |
 | `RemovedFeatures.java` | OneMore: clears what removed features left on the TV |
 | `NetworkWidget.java` | OneMore: Network tile and its details panel |
+| `SpeedTest.java` | OneMore: internet speed test (Cloudflare, then LibreSpeed) and its last result |
 | `PowerService.java` | Accessibility service the user turns on: sleep (Power Off / Sleep Timer) where device admin is unavailable; Force stop for Clean |
 | `AirPlayGuard.java` | Keeps the AirPlay receiver app visible: mDNS check, restart via its settings / start-up receivers |
 | `Glyphs.java` | Line glyphs drawn in code (Control Center, inputs, refresh) |

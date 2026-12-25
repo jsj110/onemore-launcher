@@ -39,6 +39,8 @@ and later do not include it.
 
 - OneMore Launcher is customized in Canada by @yxeguy, who also supplied the icon and TV banner.
 - The Network widget gets the public IP address from [ipify](https://www.ipify.org), or icanhazip.com if ipify does not answer.
+- The speed test uses [Cloudflare's speed test servers](https://speed.cloudflare.com), or a public
+  [LibreSpeed](https://librespeed.org) server if Cloudflare does not answer. The test itself is OneMore's own code.
 
 ## Saskatchewan wallpapers
 
