@@ -43,6 +43,8 @@ public class SetupActivity extends Activity {
     LinearLayout page;
     TextView skipBtn;
     int index = 0;
+    /** Places in {@link #steps}. Change these together with the list. */
+    static final int PERMISSIONS = 4, DEFAULT_HOME = 5, BUTTONS = 6;
     int lookSubStep = 0; // 0 = choose appearance, 1 = choose scenes, 2 = choose classic background
     final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -156,7 +158,7 @@ public class SetupActivity extends Activity {
         int target = intent.getIntExtra("step", savedStep);
         if (target != index || (lang != null && !lang.isEmpty())) {
             show(target, 0);
-        } else if (index == 5 || index == 6 || index == 7) {
+        } else if (index == PERMISSIONS || index == DEFAULT_HOME || index == BUTTONS) {
             show(index, 0);
         }
     }
@@ -196,9 +198,9 @@ public class SetupActivity extends Activity {
             show(2, -1);
             return;
         }
-        if (index == 5 && permMode != 0) {
+        if (index == PERMISSIONS && permMode != 0) {
             permMode = 0;
-            show(5, -1);
+            show(PERMISSIONS, -1);
             return;
         }
         if (index > 0) show(index - 1, -1);
@@ -207,7 +209,7 @@ public class SetupActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] r) {
-        if (index == 5 || index == 6) show(index, 0);  // refresh the ticks
+        if (index == PERMISSIONS || index == DEFAULT_HOME) show(index, 0);  // refresh the ticks
     }
 
     @Override
@@ -215,7 +217,7 @@ public class SetupActivity extends Activity {
         super.onResume();
         sIsForeground = true;
         AdbWifi.dismissPairingOverlayIfReturned();
-        if (index == 5 || index == 6 || index == 7) show(index, 0);
+        if (index == PERMISSIONS || index == DEFAULT_HOME || index == BUTTONS) show(index, 0);
     }
 
     @Override
@@ -463,9 +465,9 @@ public class SetupActivity extends Activity {
         }
         TextView by = new TextView(this);
         by.setText(I18n.resourceString(this, R.string.setup_footer));
-        by.setTextColor(0xFFB3B3B3); // solid gray: a see-through color would fade the maple leaves too
-        by.setTypeface(Ui.font(this, "regular"));
-        Ui.textSize(by, 13);
+        by.setTextColor(0xFFF2F2F2); // a solid color: a see-through color would fade the maple leaves too
+        by.setTypeface(Ui.font(this, "semibold"));
+        Ui.textSize(by, 26);
         by.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams byLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         byLp.topMargin = u(12);
@@ -872,7 +874,7 @@ public class SetupActivity extends Activity {
     int permMode = 0; // 0 = Choose Usage Mode (3 modes), 1 = Easy ADB Directions, 2 = Manual Setup
 
     void openDefaultHomeSubMenu() {
-        show(6, 1);
+        show(DEFAULT_HOME, 1);
     }
 
     void homeAndPermissions() {
@@ -901,7 +903,7 @@ public class SetupActivity extends Activity {
                         false,
                         () -> {
                             LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
-                            AdbWifi.showPairingDialog(this, () -> show(5, 0));
+                            AdbWifi.showPairingDialog(this, () -> show(PERMISSIONS, 0));
                         });
             }
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
@@ -909,7 +911,7 @@ public class SetupActivity extends Activity {
                     false,
                     () -> {
                         permMode = 2;
-                        show(5, 1);
+                        show(PERMISSIONS, 1);
                     });
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
             dots();
@@ -949,7 +951,7 @@ public class SetupActivity extends Activity {
                     false,
                     () -> {
                         permMode = 0;
-                        show(5, -1);
+                        show(PERMISSIONS, -1);
                     });
             dots();
             return;
@@ -991,7 +993,7 @@ public class SetupActivity extends Activity {
                 });
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_back_to_usage_mode_selection), null, false, () -> {
             permMode = 0;
-            show(5, -1);
+            show(PERMISSIONS, -1);
         });
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
         dots();
@@ -1129,7 +1131,7 @@ public class SetupActivity extends Activity {
     private void proceedToEasyAdbOrDirections() {
         if (!LocalAdb.isAdbSettingEnabled(this)) {
             permMode = 1;
-            show(5, 1);
+            show(PERMISSIONS, 1);
         } else {
             runEasyAdbGrant();
         }
@@ -1168,14 +1170,14 @@ public class SetupActivity extends Activity {
                 }
             } else {
                 permMode = 1;
-                show(5, 0);
+                show(PERMISSIONS, 0);
                 new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                         .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_adb_debugging_needed))
                         .setMessage(I18n.resourceString(SetupActivity.this, R.string.text_could_not_connect_to_local_adb_on_port_5_1f7e75))
                         .setPositiveButton(I18n.resourceString(SetupActivity.this, R.string.text_ok), null)
                         .setNeutralButton(I18n.resourceString(SetupActivity.this, R.string.text_manual_setup), (d, w) -> {
                             permMode = 2;
-                            show(5, 1);
+                            show(PERMISSIONS, 1);
                         })
                         .show();
             }

@@ -3,6 +3,13 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.9.1
+
+- **Fixed:** first-time setup skipped two pages: the steps for turning on ADB, and the page for allowing things one by one.
+  This started in 1.1.5. If you set OneMore up with 1.1.5 to 1.1.9 and Maintenance, Restart or the remote buttons do not
+  work, run setup again from Home settings.
+- "Customized in Canada" is bigger on the first page of setup.
+
 ## OneMore Launcher 1.1.9
 
 - In-app updates work again. OneMore looks at its own GitHub releases once a day, and always asks before it installs a new

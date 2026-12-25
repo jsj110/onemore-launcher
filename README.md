@@ -2,7 +2,7 @@
 
 <img src="res/drawable-nodpi/banner.webp" alt="OneMore" width="480">
 
-A home screen for Android TV and Google TV boxes, version 1.1.9.
+A home screen for Android TV and Google TV boxes, version 1.1.9.1.
 
 > **For Android TV and Google TV only.** Amazon Fire TV isn't supported: Amazon blocks the on-device ADB connection that
 > maintenance, restart and other features need.
@@ -33,7 +33,7 @@ off in Home settings, Updates. For the features that come from tvOS Launcher, se
 | BuzzTV G Series | 14 | Yes | Works | Works | Works |
 | onn. Full HD Streaming Device | 14 | Yes | Works | Works | Works |
 
-Checked in December 2026. Version 1.1.9 installs and starts on all three. The restart button was tried with ADB left on
+Checked in December 2026. Version 1.1.9.1 installs and starts on all three. The restart button was tried with ADB left on
 (Persistent ADB Mode), not in Secure Mode.
 
 ## Build
@@ -47,7 +47,7 @@ Needs JDK 17 or later and the Android SDK (`build-tools;34.0.0` and `platforms;a
 powershell -ExecutionPolicy Bypass -File .\build.ps1    # Windows
 ```
 
-The app is saved as `build/OneMore-Launcher-v1.1.9.apk`, with the version in the name. The first build creates `debug.keystore`. Keep a copy: updates only install
+The app is saved as `build/OneMore-Launcher-v1.1.9.1.apk`, with the version in the name. The first build creates `debug.keystore`. Keep a copy: updates only install
 if they are signed with the same key. Never publish it.
 
 ## Install
