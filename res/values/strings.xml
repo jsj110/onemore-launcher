@@ -67,7 +67,7 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Open Android System Home Settings"</string>
     <string name="text_5_day_forecast" formatted="false">"5-DAY FORECAST"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"A big glass clock, scenes taking turns"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home with a 5-day forecast (also syncs Prayer Times location)."</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home, with a 5-day forecast."</string>
     <string name="text_about" formatted="false">"About"</string>
     <string name="text_accessibility" formatted="false">"Accessibility"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"ACCESSIBILITY SERVICE"</string>
@@ -77,7 +77,6 @@
     <string name="text_active_42209d" formatted="false">"active"</string>
     <string name="text_active_60b543" formatted="false">"Active"</string>
     <string name="text_active_in_accessibility" formatted="false">"Active in Accessibility"</string>
-    <string name="text_active_set_as_default_home_launcher" formatted="false">"Active — Set as default home launcher"</string>
     <string name="text_active_works_in_all_apps" formatted="false">"Active (works in all apps)"</string>
     <string name="text_activities_in" formatted="false">"ACTIVITIES IN "</string>
     <string name="text_ad_blocking_private_dns_adguard" formatted="false">"Ad-blocking Private DNS (AdGuard)"</string>
@@ -172,7 +171,6 @@
     <string name="text_back_to_folders" formatted="false">"Back to folders"</string>
     <string name="text_back_to_parent_folder" formatted="false">"Back to parent folder"</string>
     <string name="text_back_to_return_hold_ok_for_options" formatted="false">"Back to return   ·   Hold OK for options"</string>
-    <string name="text_back_to_usage_mode_selection" formatted="false">"Back to Usage Mode Selection"</string>
     <string name="text_background_color" formatted="false">"Background color"</string>
     <string name="text_background_mode" formatted="false">"BACKGROUND MODE"</string>
     <string name="text_backup_failed" formatted="false">"Backup Failed"</string>
@@ -259,7 +257,7 @@
     <string name="text_cleaning_up_files" formatted="false">"Cleaning Up Files…"</string>
     <string name="text_cleanyourtv_beta" formatted="false">"CLEANYOURTV (BETA)"</string>
     <string name="text_cleanyourtv_beta_runs_the_cleanyourtv_de" formatted="false">"CleanYourTV (Beta) runs the CleanYourTV debloat profiles directly on your TV over Local ADB without needing a PC. Choose your TV model (or scan by installed system app packages), disable stock launchers or bloatware, and restore them anytime with one tap."</string>
-    <string name="text_cleanyourtv_downloaded_to_download_folde" formatted="false">"CleanYourTV downloaded to Download folder."</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde" formatted="false">"The CleanYourTV lists are ready."</string>
     <string name="text_cleanyourtv_files_missing" formatted="false">"⚠️ CleanYourTV Files Missing"</string>
     <string name="text_clear_aeec76" formatted="false">"Clear"</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"Clear all remapped buttons"</string>
@@ -295,8 +293,7 @@
     <string name="text_core_system_package" formatted="false">"⚠️ Core System Package"</string>
     <string name="text_core_system_package_disabling_may_affect" formatted="false">"⚠️ Core system package — disabling may affect system stability"</string>
     <string name="text_could_not_check_for_updates" formatted="false">"Could not check for updates."</string>
-    <string name="text_could_not_connect_to_adb_enable_usb_netw" formatted="false">"Could not connect to ADB — enable USB/Network Debugging or use Step 3 / Step 4."</string>
-    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75" formatted="false">"Could not connect to local ADB on port 5555.\n\nPlease make sure USB Debugging / Network Debugging is turned ON in Developer Options, then try again — or choose Manual Setup."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75" formatted="false">"OneMore could not reach ADB on this box.\n\nCheck that USB debugging (and network debugging, if your box has it) is on in Developer options, then try again. Or do it by hand."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7" formatted="false">"Could not connect to local ADB on port 5555.\n\n1. Open Settings → System → About and click Build 7 times.\n2. Open Developer Options and turn on USB Debugging / Network Debugging.\n3. Return here and tap Pair / Repair again."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_4d4bb1" formatted="false">"Could not connect to local ADB on port 5555.\nPlease enable USB / Network Debugging in Developer Options and tap Pair / Repair ADB first."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_58099e" formatted="false">"Could not connect to local ADB on port 5555.\nPlease make sure USB / Network Debugging is enabled in Developer Options and tap Pair / Repair ADB first."</string>
@@ -404,7 +401,7 @@
     <string name="text_download" formatted="false">"Download"</string>
     <string name="text_download_failed" formatted="false">"Download Failed"</string>
     <string name="text_downloading_cleanyourtv" formatted="false">"Downloading CleanYourTV…"</string>
-    <string name="text_downloading_to_download_folder" formatted="false">"Downloading to Download folder…"</string>
+    <string name="text_downloading_to_download_folder" formatted="false">"Downloading…"</string>
     <string name="text_e_g_85_play_pause_164_mute_178_tv_input" formatted="false">"e.g. 85 (Play/Pause), 164 (Mute), 178 (TV Input)"</string>
     <string name="text_e_g_tcl_philips_sony_hisense_xiaomi" formatted="false">"e.g. tcl, philips, sony, hisense, xiaomi…"</string>
     <string name="text_e_g_tcl_sony_hisense_xiaomi_philips_skyw" formatted="false">"e.g. tcl, sony, hisense, xiaomi, philips, skyworth…"</string>
@@ -414,7 +411,6 @@
     <string name="text_each_wallpaper_stays" formatted="false">"Each wallpaper stays"</string>
     <string name="text_emoji" formatted="false">"Emoji"</string>
     <string name="text_enable_accessibility_service_in_settings" formatted="false">"Enable Accessibility Service in Settings to open the Android Power Menu"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"Enable ADB Debugging"</string>
     <string name="text_enable_adb_for_persistent_mode" formatted="false">"Enable ADB for Persistent Mode?"</string>
     <string name="text_enable_adb_now" formatted="false">"Enable ADB Now"</string>
     <string name="text_enable_adb_switch" formatted="false">"Enable ADB &amp; Switch"</string>
@@ -426,7 +422,6 @@
     <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"Enable in Accessibility so remapped buttons work in all apps"</string>
     <string name="text_enable_keep_alive_348093" formatted="false">"Enable Keep Alive"</string>
     <string name="text_enable_keep_alive_5ae818" formatted="false">"Enable Keep Alive?"</string>
-    <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"Enable USB / Network Debugging in Developer Options"</string>
     <string name="text_enable_via_adb" formatted="false">"Enable via ADB"</string>
     <string name="text_enabled" formatted="false">" [Enabled]"</string>
     <string name="text_enabled_in_shuffle" formatted="false">"Enabled in shuffle"</string>
@@ -479,13 +474,8 @@
     <string name="text_grant_all" formatted="false">"Grant All ›"</string>
     <string name="text_grant_all_files_access" formatted="false">"Grant All Files Access…"</string>
     <string name="text_grant_all_permissions_via_local_adb" formatted="false">"Grant All Permissions via Local ADB"</string>
-    <string name="text_grant_permissions_close_adb_now" formatted="false">"Grant Permissions &amp; Close ADB Now"</string>
-    <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"Grant Permissions Now (Keep ADB Open)"</string>
-    <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"Grant permissions one by one manually through Android TV Settings"</string>
     <string name="text_grant_storage_access" formatted="false">"Grant Storage Access…"</string>
-    <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"Granting permissions via local ADB…\n\nIf an “Allow USB debugging?” prompt appears on screen, check “Always allow” and press Allow."</string>
-    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"Grants WRITE_SECURE_SETTINGS &amp; closes port 5555 when done"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"Grants WRITE_SECURE_SETTINGS once to self-repair Accessibility, then closes port 5555"</string>
+    <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"This takes a few seconds.\n\nIf the TV asks “Allow USB debugging?”, tick “Always allow” and choose Allow."</string>
     <string name="text_gray" formatted="false">"Gray"</string>
     <string name="text_green_button" formatted="false">"Green Button"</string>
     <string name="text_green" formatted="false">"Green"</string>
@@ -535,7 +525,6 @@
     <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"Keep Alive (Auto-repair Accessibility)"</string>
     <string name="text_keep_alive_disabled" formatted="false">"Keep Alive disabled."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Keep Alive enabled."</string>
-    <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"Keeps network ADB enabled for CleanYourTV debloating (Note: leaves port 5555 open on LAN)"</string>
     <string name="text_key" formatted="false">"Key: "</string>
     <string name="text_l" formatted="false">"L:"</string>
     <string name="text_language" formatted="false">"Language"</string>
@@ -568,7 +557,6 @@
     <string name="text_looks_like" formatted="false">"Looks like "</string>
     <string name="text_m" formatted="false">"m"</string>
     <string name="text_make_home_screen" formatted="false">"Make Home Screen"</string>
-    <string name="text_make_tvos_launcher_default_home" formatted="false">"Make OneMore Launcher Default Home"</string>
     <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Make OneMore Launcher the Home Screen"</string>
     <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Make OneMore Launcher your home screen?"</string>
     <string name="text_manage_system_apps_in_tv_settings" formatted="false">"Manage system apps in TV settings…"</string>
@@ -590,9 +578,6 @@
     <string name="text_mode_2_hy320_projector" formatted="false">"Mode 2 (HY320 / Projector)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"Mode 2 — HY320 / Projector (AudioService &amp; IR pulse-burst mode)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"Mode 3 — Onn TV Box (Fast release stop, 0 extra steps on release, ADB &amp; Secure mode)"</string>
-    <string name="text_mode_manual_setup_without_adb" formatted="false">"Mode: Manual Setup (Without ADB)"</string>
-    <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"Mode: Persistent ADB Setup (Keep ADB Open)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Mode: Secure Auto Setup &amp; Close ADB (Recommended)"</string>
     <string name="text_models_by_system_app_similarity" formatted="false">"Models by System App Similarity"</string>
     <string name="text_move" formatted="false">"Move"</string>
     <string name="text_move_icon" formatted="false">"Move icon"</string>
@@ -670,14 +655,13 @@
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"On Google TV, if you disable setupwraith, make sure your Wi-Fi network was re-added in Wi-Fi Settings."</string>
     <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"On — Pressing Home launches OneMore Launcher"</string>
     <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"On TCL and Philips Android 11/12 TVs, the OEM firmware often hides the Android Default Home UI and forces the stock launcher when pressing Home. Disabling the stock launcher (Option 2) or enabling the Home Button Fix (Option 3) guarantees pressing Home always opens OneMore Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"On TCL, Philips, and Google TVs, OEM firmware often forces the stock launcher when pressing Home. Follow the steps below so pressing Home always opens OneMore Launcher, then click Continue."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"On the Lock Screen, only Clock, Date, and Greeting are shown above your selected backgrounds. Pressing any remote button returns to where you were before."</string>
     <string name="text_on_this_tv" formatted="false">"On this TV"</string>
     <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"One photo and a grid of app banners"</string>
     <string name="text_one_scene_has_to_stay_on" formatted="false">"One scene has to stay on."</string>
     <string name="text_one_tap_actions" formatted="false">"ONE-TAP ACTIONS"</string>
     <string name="text_one_wallpaper_has_to_stay_on" formatted="false">"One wallpaper has to stay on."</string>
-    <string name="text_only_your_currently_selected_tv_model_is" formatted="false">"Only your currently selected TV model is kept in the Download folder.\n\nWould you like to download all CleanYourTV models again to choose a different TV model?"</string>
+    <string name="text_only_your_currently_selected_tv_model_is" formatted="false">"Only your currently selected TV model is kept on this TV.\n\nWould you like to download all CleanYourTV models again to choose a different TV model?"</string>
     <string name="text_open_4f0000" formatted="false">"Open"</string>
     <string name="text_open_55abf9" formatted="false">"Open"</string>
     <string name="text_open_android_default_home_settings" formatted="false">"Open Android Default Home Settings"</string>
@@ -685,7 +669,6 @@
     <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e" formatted="false">"Open Developer Options and turn on USB Debugging / Network Debugging."</string>
     <string name="text_open_developer_options_and_turn_on_usb_d_c22f55" formatted="false">"Open Developer Options and turn on USB Debugging / Network Debugging to complete switching to Persistent ADB Mode."</string>
     <string name="text_open_developer_options" formatted="false">"Open Developer Options…"</string>
-    <string name="text_open_developer_options_tv_settings" formatted="false">"Open Developer Options / TV Settings…"</string>
     <string name="text_open_settings" formatted="false">"Open Settings"</string>
     <string name="text_open_system_file_picker" formatted="false">"Open System File Picker…"</string>
     <string name="text_open_system_selector_if_supported_by_tv" formatted="false">"Open system selector (if supported by TV) ›"</string>
@@ -708,16 +691,16 @@
     <string name="text_people_3a2eb8" formatted="false">"People"</string>
     <string name="text_people_c31d4d" formatted="false">"PEOPLE"</string>
     <string name="text_permission_status" formatted="false">"PERMISSION STATUS"</string>
-    <string name="text_permissions_granted_adb_closed" formatted="false">"Permissions Granted &amp; ADB Closed"</string>
+    <string name="text_permissions_granted_adb_closed" formatted="false">"All set"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Persistent ADB Mode Required"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Persistent ADB Mode selected — Port 5555 stays open for CleanYourTV &amp; ADB tools."</string>
-    <string name="text_persistent_adb_setup" formatted="false">"Persistent ADB Setup"</string>
+    <string name="text_persistent_adb_setup" formatted="false">"Setting up OneMore…"</string>
     <string name="text_pictures" formatted="false">"Pictures"</string>
     <string name="text_pink" formatted="false">"Pink"</string>
     <string name="text_play" formatted="false">"Play"</string>
     <string name="text_play_pause" formatted="false">"Play / Pause"</string>
     <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Please allow 'Install unknown apps' for OneMore Launcher."</string>
-    <string name="text_please_download_cleanyourtv_first_it_wil" formatted="false">"Please download CleanYourTV first. It will download the latest release to your Download folder and extract the TV profiles."</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil" formatted="false">"Please download CleanYourTV first. It will download the latest release to this TV and extract the TV profiles."</string>
     <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Please enable USB Debugging / Network Debugging in Developer Options, then return here to run this step."</string>
     <string name="text_popular_cities" formatted="false">"POPULAR CITIES"</string>
     <string name="text_popular_movies_and_series_on_your_stream" formatted="false">"Popular movies and series on your streaming services"</string>
@@ -737,7 +720,7 @@
     <string name="text_prayer_times_location_01fe75" formatted="false">"Prayer Times Location"</string>
     <string name="text_prayer_times_location_3a3188" formatted="false">"Prayer times location"</string>
     <string name="text_preparing_cleanyourtv" formatted="false">"Preparing CleanYourTV…"</string>
-    <string name="text_preparing_download_folder" formatted="false">"Preparing Download folder…"</string>
+    <string name="text_preparing_download_folder" formatted="false">"Getting ready…"</string>
     <string name="text_preparing_qr_code" formatted="false">"Preparing QR code…"</string>
     <string name="text_preparing_to_clean_up_unnecessary_files" formatted="false">"Preparing to clean up unnecessary files…"</string>
     <string name="text_preparing_uninstall" formatted="false">"Preparing Uninstall…"</string>
@@ -751,7 +734,6 @@
     <string name="text_preview_lock_screen_now" formatted="false">"Preview Lock Screen now"</string>
     <string name="text_previous_page" formatted="false">"Previous Page"</string>
     <string name="text_previous_track" formatted="false">"Previous Track"</string>
-    <string name="text_proceed_to_the_next_setup_step_when_you" formatted="false">"Proceed to the next setup step when you are done here"</string>
     <string name="text_profile" formatted="false">"Profile "</string>
     <string name="text_protected_core_package" formatted="false">"Protected Core Package"</string>
     <string name="text_pull_full_app_list_from_adb_and_match_mo_17de20" formatted="false">"Pull full app list from ADB and match models by system/OEM package names"</string>
@@ -843,7 +825,6 @@
     <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"Rotating nature scenes with a glass clock and bottom dock"</string>
     <string name="text_run_first_time_setup_again" formatted="false">"Run first-time setup again…"</string>
     <string name="text_run_role_home_set_home_activity" formatted="false">"Run ROLE_HOME &amp; set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"Run ROLE_HOME &amp; set-home-activity over Local ADB ›"</string>
     <string name="text_run_via_adb" formatted="false">"Run via ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled" formatted="false">"Running settings put global adb_enabled 0 and verifying port 5555…"</string>
     <string name="text_s_active_s_found" formatted="false">"%s active / %s found ›"</string>
@@ -880,10 +861,9 @@
     <string name="text_secure_mode_needs_one_time_pair_to_grant" formatted="false">"Secure Mode (Needs One-Time Pair to Grant Permissions)"</string>
     <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"Secure Mode selected — ADB will grant WRITE_SECURE_SETTINGS and close port 5555 when paired."</string>
     <string name="text_secure_mode_write_secure_settings_close" formatted="false">"Secure Mode — WRITE_SECURE_SETTINGS &amp; Close ADB (Recommended)"</string>
-    <string name="text_secure_setup_adb" formatted="false">"Secure Setup (ADB)"</string>
+    <string name="text_secure_setup_adb" formatted="false">"Setting up OneMore…"</string>
     <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Security Note: Keep Alive is enabled by default. In Secure Mode, OneMore Launcher uses WRITE_SECURE_SETTINGS to restore Accessibility directly in-process without touching ADB (even if ADB is enabled on the TV). In Persistent ADB Mode, Keep Alive can also use Local ADB on port 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"Select a folder and enable or disable individual wallpapers inside it"</string>
-    <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"Select a usage mode for permissions (Button Mapper Accessibility, Continue Watching, and Wi-Fi). Pick ONE usage mode below:"</string>
     <string name="text_select_all_none" formatted="false">"Select All / None"</string>
     <string name="text_select_all_select_none" formatted="false">"Select All / Select None"</string>
     <string name="text_select_at_least_one_package_first" formatted="false">"Select at least one package first."</string>
@@ -946,11 +926,6 @@
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Standard Apple tvOS dock size"</string>
     <string name="text_start" formatted="false">"Start ›"</string>
     <string name="text_startup_keep_alive" formatted="false">"STARTUP &amp; KEEP ALIVE"</string>
-    <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Step 1 complete: Default home launcher set via ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Step 1: Set OneMore Launcher as Default via Local ADB"</string>
-    <string name="text_step_2_disable_system_launchers_google_t" formatted="false">"Step 2: Disable System Launchers (Google TV / Android TV / OEM)"</string>
-    <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"Step 3: Fix Home Button via Accessibility (Button Mapper)"</string>
-    <string name="text_step_4_open_android_system_home_settings" formatted="false">"Step 4: Open Android System Home Settings"</string>
     <string name="text_stock_android_tv_home_sponsored_rows" formatted="false">"Stock Android TV Home &amp; sponsored rows"</string>
     <string name="text_stock_google_tv_home_banner_ads" formatted="false">"Stock Google TV Home &amp; banner ads"</string>
     <string name="text_stop" formatted="false">"Stop"</string>
@@ -959,7 +934,6 @@
     <string name="text_subtitles_cc" formatted="false">"Subtitles / CC"</string>
     <string name="text_suggested" formatted="false">"Suggested"</string>
     <string name="text_suggestions" formatted="false">"Suggestions"</string>
-    <string name="text_switch_between_secure_auto_setup_persist" formatted="false">"Switch between Secure Auto Setup, Persistent ADB, or Manual Setup"</string>
     <string name="text_switch_profile" formatted="false">"Switch Profile"</string>
     <string name="text_switch_tv_hdmi_inputs_on_screen_even_if" formatted="false">"Switch TV / HDMI inputs on screen even if Google TV Launcher is disabled"</string>
     <string name="text_sync_with_weather" formatted="false">"Sync with Weather"</string>
@@ -1042,7 +1016,6 @@
     <string name="text_used_clean" formatted="false">"% used  ·  Clean"</string>
     <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Used for the weather on the home screen and local headlines."</string>
     <string name="text_used_recent_apps" formatted="false">"% used · Recent Apps"</string>
-    <string name="text_uses_local_adb_to_grant_permissions_and" formatted="false">"Uses local ADB to grant permissions and keeps ADB open"</string>
     <string name="text_version" formatted="false">"Version"</string>
     <string name="text_version_info" formatted="false">"VERSION INFO"</string>
     <string name="text_view_or_filter_the_complete_list_of_supp" formatted="false">"View or filter the complete list of supported TV models"</string>
@@ -1088,7 +1061,7 @@
     <string name="text_your_home_screen" formatted="false">"Your Home Screen"</string>
     <string name="text_your_name" formatted="false">"Your name"</string>
     <string name="text_your_name_and_an_avatar_each_profile_kee" formatted="false">"Your name and an avatar. Each profile keeps its own apps, background and Home Screen. Up to three people can have one."</string>
-    <string name="text_your_selected_tv_model_s_files_in_the_do" formatted="false">"Your selected TV model's files in the Download folder were deleted.\n\nWould you like to download CleanYourTV again to continue?"</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do" formatted="false">"Your selected TV model's files were deleted.\n\nWould you like to download CleanYourTV again to continue?"</string>
     <string name="text_your_wi_fi_network_is_currently_owned_by" formatted="false">"⚠️ Your Wi-Fi network is currently owned by setupwraith. Before disabling setupwraith, open Wi-Fi Settings, Forget your Wi-Fi network, and re-connect so Wi-Fi stays saved."</string>
     <string name="text_youtube_music_optional" formatted="false">"YouTube Music (optional)"</string>
     <string name="text_zoom" formatted="false">"Zoom"</string>
@@ -1111,8 +1084,8 @@
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour" formatted="false">"⚠️ Selected TV files missing (%1$s) — Download CleanYourTV again"</string>
     <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t" formatted="false">"Selected TV model:\n%1$s\n\nWould you like to delete the other unnecessary CleanYourTV model files to clean up storage space?"</string>
     <string name="message_deleting_unnecessary_model_files_1_s_2_s" formatted="false">"Deleting unnecessary model files… (%1$s / %2$s)"</string>
-    <string name="message_downloading_to_download_folder_1_s" formatted="false">"Downloading to Download folder… (%1$s)"</string>
-    <string name="message_unzipping_tv_models_in_download_folder_1_s_files" formatted="false">"Unzipping TV models in Download folder… (%1$s files)"</string>
+    <string name="message_downloading_to_download_folder_1_s" formatted="false">"Downloading… (%1$s)"</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files" formatted="false">"Unpacking the TV lists… (%1$s files)"</string>
     <string name="message_could_not_download_cleanyourtv_from_github_1_s" formatted="false">"Could not download CleanYourTV from GitHub.\n\n%1$s"</string>
     <string name="message_model_1_s" formatted="false">"Model: %1$s"</string>
     <string name="message_product_1_s" formatted="false">"Product: %1$s"</string>
@@ -1134,7 +1107,7 @@
     <string name="message_browse_search_all_1_s_tv_models" formatted="false">"📋 Browse / Search All %1$s TV Models"</string>
     <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"Scanning installed system packages over ADB and comparing across %1$s TV models…"</string>
     <string name="message_all_1_s_tv_models" formatted="false">"All %1$s TV Models"</string>
-    <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"WRITE_SECURE_SETTINGS and all launcher permissions are now active, and ADB (port 5555) has been closed for your security.\n\nTip: For maximum security, you can also select “Revoke USB debugging authorizations” in Developer Options."</string>
+    <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"OneMore has the permissions it needs, and ADB is closed again."</string>
     <string name="search_offer_subscription">Subscription</string>
     <string name="search_offer_free">Free</string>
     <string name="search_offer_free_with_ads">Free with ads</string>
@@ -1202,8 +1175,6 @@
     <string name="profile_color_lavender" formatted="false">"Lavender"</string>
     <string name="profile_color_peach" formatted="false">"Peach"</string>
     <string name="profile_color_silver" formatted="false">"Silver"</string>
-    <string name="setup_adb_close_steps" formatted="false">"1. Open TV Settings → System → About and click Build 7 times to unlock Developer Options.\n2. Open Settings → System → Developer Options and enable USB Debugging / Network Debugging.\n3. Return here and select Grant Permissions Now (ADB port 5555 will be closed automatically right after setup)."</string>
-    <string name="setup_adb_keep_steps" formatted="false">"1. Open TV Settings → System → About and click Build 7 times to unlock Developer Options.\n2. Open Settings → System → Developer Options and enable USB Debugging / Network Debugging.\n3. Return here and select Grant Permissions Now (ADB will remain enabled for CleanYourTV)."</string>
     <string name="cyt_disable_selected_packages" formatted="false">"✅ Disable Selected Packages (%1$s)"</string>
     <string name="cyt_restore_all_saved_packages" formatted="false">"Restore All Saved Packages (%1$s)"</string>
     <string name="cyt_all_tv_models" formatted="false">"All TV Models (%1$s)"</string>
@@ -1432,8 +1403,6 @@
     <string name="settings_searchable_apps_sub">"Choose which apps appear in Search tabs &amp; results ›"</string>
     <string name="settings_searchable_apps_title">"Searchable apps…"</string>
     <string name="settings_show_greeting_line">"Show greeting line"</string>
-    <string name="setup_adb_mode_wifi_desc">"Uses Wireless Debugging with 6-digit pairing code — works when port 5555 is disabled on Android 14"</string>
-    <string name="setup_adb_mode_wifi_title">"Mode: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
 
     <!-- Updater ADB-to-manual fallback strings -->
     <string name="update_adb_fail_auth_required">"ADB authorization is required or was revoked. Re-pair ADB in Settings → Advanced → Local ADB, or install manually below."</string>
@@ -1619,4 +1588,59 @@
     <string name="amazon_title">"Not made for Amazon devices"</string>
     <string name="amazon_message">"OneMore Launcher is made for Android TV and Google TV. Amazon Fire TV isn't supported: Amazon blocks some of the features OneMore needs."</string>
     <string name="credits_license">"tvOS Launcher and OneMore Launcher are licensed under the Apache License 2.0. The full list of changes is in CHANGES.md in the source code."</string>
+    <string name="setup_perm_title">"Let OneMore do its jobs"</string>
+    <string name="setup_perm_sub">"Maintenance, Restart and the remote buttons need permission once. Pick one."</string>
+    <string name="setup_perm_recommended">"Recommended"</string>
+    <string name="setup_perm_easy">"Set it up for me"</string>
+    <string name="setup_perm_easy_d">"Turns everything on, then closes ADB again"</string>
+    <string name="setup_perm_keep">"Set it up and keep ADB on"</string>
+    <string name="setup_perm_keep_d">"For people who use ADB. It stays open on your home network"</string>
+    <string name="setup_perm_code">"Use a pairing code"</string>
+    <string name="setup_perm_code_d">"For newer boxes, if the first choice doesn\'t work"</string>
+    <string name="setup_perm_hand">"I\'ll do it by hand"</string>
+    <string name="setup_perm_hand_d">"Allow things one at a time. Some features need ADB"</string>
+    <string name="setup_perm_skip">"Skip for now"</string>
+    <string name="setup_adb_title">"Turn on ADB first"</string>
+    <string name="setup_adb_sub">"ADB is the part of Android that lets OneMore do this. You only do it once.\nThe names below can be a little different on some boxes."</string>
+    <string name="setup_adb_open">"Open TV settings"</string>
+    <string name="setup_adb_done">"I\'ve turned it on"</string>
+    <string name="setup_adb_done_d">"OneMore will do the rest"</string>
+    <string name="setup_adb_go">"ADB is on. Continue"</string>
+    <string name="setup_adb_go_d">"OneMore will do the rest"</string>
+    <string name="setup_other_way">"Choose another way"</string>
+    <string name="setup_home_title">"Make OneMore your home screen"</string>
+    <string name="setup_home_sub">"Then the Home button on your remote opens OneMore."</string>
+    <string name="setup_home_make">"Make it my home screen"</string>
+    <string name="setup_home_later">"Not now"</string>
+    <string name="setup_home_done_title">"OneMore is your home screen"</string>
+    <string name="setup_home_done_sub">"The Home button on your remote opens OneMore."</string>
+    <string name="setup_home_trouble">"Home still opens the old screen?"</string>
+    <string name="setup_home_trouble_d">"Some boxes need one more step"</string>
+    <string name="setup_home_failed">"This box needs another way. Try these from the top."</string>
+    <string name="setup_fix_title">"Home opens the old screen?"</string>
+    <string name="setup_fix_sub">"Try these from the top. Press Home after each one to see if it worked."</string>
+    <string name="setup_fix_button">"Let OneMore answer the Home button"</string>
+    <string name="setup_fix_button_d">"Works on boxes like the Formuler"</string>
+    <string name="setup_fix_button_on">"On. Press OK to turn it off"</string>
+    <string name="setup_fix_old">"Turn off the old home screen"</string>
+    <string name="setup_fix_old_d">"You can turn it back on later. Needs ADB"</string>
+    <string name="setup_fix_old_off">"It is already off"</string>
+    <string name="setup_fix_android">"Choose it in Android\'s settings"</string>
+    <string name="setup_fix_android_d">"Not every box has this page"</string>
+    <string name="setup_fix_back">"Go back"</string>
+    <string-array name="setup_adb_steps">
+        <item>"Open your TV\'s Settings, then System, then About."</item>
+        <item>"Find Build and press OK on it 7 times."</item>
+        <item>"Go back to System, open Developer options, and turn on USB debugging."</item>
+        <item>"Come back here and continue. If the TV asks, choose Always allow."</item>
+    </string-array>
+    <!-- Shown once after an update. Change the version and the list together. -->
+    <string name="whats_new_version" translatable="false">"1.2.0"</string>
+    <string name="whats_new_title">"What\'s new in %1$s"</string>
+    <string-array name="whats_new">
+        <item>"First-time setup is easier, with plain words and one recommended choice."</item>
+        <item>"New versions reach you by themselves. OneMore always asks before it installs one."</item>
+        <item>"Downloads are safer, and OneMore needs one permission fewer."</item>
+        <item>"After an update, you\'ll see a short list like this one."</item>
+    </string-array>
 </resources>

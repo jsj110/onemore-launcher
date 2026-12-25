@@ -176,7 +176,7 @@ final class News {
         con.setReadTimeout(12000);
         con.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android TV) tvOSLauncher");
         List<Suggestions.Item> out = new ArrayList<>();
-        try (InputStream in = con.getInputStream()) {
+        try (InputStream in = new Limited(con.getInputStream(), Limited.TEXT)) {
             XmlPullParser x = XmlPullParserFactory.newInstance().newPullParser();
             x.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false);
             x.setInput(in, null);

@@ -897,6 +897,10 @@ public final class Scenes {
         List<String> enabled = new ArrayList<>();
         for (String part : raw.split(",")) {
             String p = part.trim();
+            // Versions before 1.2.0 saved gradients without "grad:", so the lock screen could not find them.
+            for (ClassicWallpaper row : CLASSIC_GRADIENTS) {
+                if (row.id.equals("grad:" + p)) p = row.id;
+            }
             if (p.isEmpty() || isRemovedPhoto(p)) continue;
             int cSlot = customSlotFromId(p);
             if (cSlot > 0 && !CustomMedia.hasCustomSceneWallpaper(c, cSlot)) continue;

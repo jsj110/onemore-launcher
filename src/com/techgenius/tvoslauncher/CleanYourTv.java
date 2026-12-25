@@ -215,19 +215,13 @@ public final class CleanYourTv {
 
     // ================================================================ Model Index, Download & Parsing
 
+    /** Private to the app, so that no other app can change the lists. */
     public static File getCleanYourTvDir(Context c) {
-        File pub = new File("/storage/emulated/0/Download/cleanyourtv");
-        try {
-            File parent = pub.getParentFile();
-            if (parent != null && (parent.exists() || parent.mkdirs())) {
-                if (pub.exists() || pub.mkdirs()) {
-                    if (pub.canWrite()) return pub;
-                }
-            }
-        } catch (Throwable ignored) {
-        }
         return new File(c.getFilesDir(), "cleanyourtv");
     }
+
+    /** Where versions before 1.2.0 kept the lists. Any app with storage access could change them there. */
+    private static final File OLD_DIR = new File("/storage/emulated/0/Download/cleanyourtv");
 
     public static File findExamplesDir(File baseDir) {
         if (baseDir == null || !baseDir.exists() || !baseDir.isDirectory()) return null;
@@ -582,7 +576,7 @@ public final class CleanYourTv {
                     apiConn.setRequestProperty("Accept", "application/vnd.github+json");
                     if (apiConn.getResponseCode() == 200) {
                         StringBuilder sb = new StringBuilder();
-                        try (BufferedReader br = new BufferedReader(new InputStreamReader(apiConn.getInputStream(), StandardCharsets.UTF_8))) {
+                        try (BufferedReader br = new BufferedReader(new InputStreamReader(new Limited(apiConn.getInputStream(), Limited.TEXT), StandardCharsets.UTF_8))) {
                             String line;
                             while ((line = br.readLine()) != null) sb.append(line);
                         }
@@ -601,7 +595,7 @@ public final class CleanYourTv {
                     zipUrl = "https://codeload.github.com/Gathin23/cleanyourtv/zip/refs/heads/main";
                 }
 
-                // 2. Download source code zip to Download folder with live progress
+                // 2. Download source code zip with live progress
                 java.net.HttpURLConnection dlConn = (java.net.HttpURLConnection) new java.net.URL(zipUrl).openConnection();
                 dlConn.setInstanceFollowRedirects(true);
                 dlConn.setConnectTimeout(12000);
@@ -610,7 +604,7 @@ public final class CleanYourTv {
                 final int contentLen = dlConn.getContentLength();
                 long totalRead = 0L;
                 long lastUiUpdate = 0L;
-                try (InputStream in = dlConn.getInputStream();
+                try (InputStream in = new Limited(dlConn.getInputStream(), 2 * Limited.FILE);
                      FileOutputStream fos = new FileOutputStream(tempZip)) {
                     byte[] buf = new byte[16384];
                     int r;
@@ -635,7 +629,8 @@ public final class CleanYourTv {
                 }
 
                 // 3. Unzip cleanyourtv-x.x.x/examples/... with live progress
-                String canonicalBase = baseDir.getCanonicalPath();
+                String canonicalBase = baseDir.getCanonicalPath() + File.separator;
+                long unpacked = 0;
                 int extractedFiles = 0;
                 long lastUnzipUi = 0L;
                 try (java.util.zip.ZipInputStream zis = new java.util.zip.ZipInputStream(
@@ -652,6 +647,7 @@ public final class CleanYourTv {
                                 try (FileOutputStream fos = new FileOutputStream(outFile)) {
                                     int r;
                                     while ((r = zis.read(buf)) != -1) {
+                                        if ((unpacked += r) > 4 * Limited.FILE) throw new java.io.IOException("Too much data");
                                         fos.write(buf, 0, r);
                                     }
                                 }
@@ -671,6 +667,8 @@ public final class CleanYourTv {
                         zis.closeEntry();
                     }
                 }
+
+                if (extractedFiles > 0 && OLD_DIR.exists()) deleteRecursive(OLD_DIR);
 
                 // 4. Delete the temporary zip file so no zip leftover remains
                 if (tempZip.exists()) {

@@ -1157,10 +1157,18 @@ final class LocalAdb {
     }
 
     static void grantAllPermissions(Context c, Callback cb) {
-        grantAllPermissions(c, c != null && getAdbMode(c) == ADB_MODE_SECURE_CLOSE, cb);
+        grantAllPermissions(c, c != null && getAdbMode(c) == ADB_MODE_SECURE_CLOSE, false, cb);
     }
 
     static void grantAllPermissions(Context c, boolean closeAdbAfter, Callback cb) {
+        grantAllPermissions(c, closeAdbAfter, false, cb);
+    }
+
+    /**
+     * @param everything go through ADB when it is on, even if OneMore could repair itself without it. Setup needs that: a
+     *     first try can have stopped halfway, and Secure Mode promises that ADB is off at the end.
+     */
+    static void grantAllPermissions(Context c, boolean closeAdbAfter, boolean everything, Callback cb) {
         if (c == null) {
             if (cb != null) cb.onResult(false, "NO_CONTEXT");
             return;
@@ -1168,6 +1176,7 @@ final class LocalAdb {
         setIntentionalRevokeActive(c, false);
         // If Secure Mode is active and WRITE_SECURE_SETTINGS + DUMP are already granted, repair in-process without touching ADB!
         if (getAdbMode(c) == ADB_MODE_SECURE_CLOSE
+                && !(everything && isUsbAdbSettingEnabled(c))
                 && hasWriteSecureSettings(c)
                 && hasDumpPermission(c)
                 && repairPermissionsViaSecureSettings(c)) {
@@ -1187,6 +1196,8 @@ final class LocalAdb {
             try {
                 String pkg = c.getPackageName();
                 List<String> cmds = new ArrayList<>();
+                // Android stops an app when one of these changes, so they go last, in one command that carries on alone.
+                StringBuilder last = new StringBuilder();
 
                 // 0. Grant WRITE_SECURE_SETTINGS, DUMP, SET_VOLUME_KEY_LONG_PRESS_LISTENER, and READ_TV_LISTINGS
                 cmds.add("pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS 2>/dev/null");
@@ -1209,7 +1220,7 @@ final class LocalAdb {
                 try {
                     if (android.os.Build.VERSION.SDK_INT >= 30) {
                         if (!android.os.Environment.isExternalStorageManager()) {
-                            cmds.add("appops set " + pkg + " MANAGE_EXTERNAL_STORAGE allow 2>/dev/null");
+                            last.append("appops set ").append(pkg).append(" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; ");
                         }
                     } else {
                         if (c.checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE)
@@ -1226,7 +1237,7 @@ final class LocalAdb {
 
                 try {
                     if (android.os.Build.VERSION.SDK_INT < 26 || !c.getPackageManager().canRequestPackageInstalls()) {
-                        cmds.add("appops set " + pkg + " REQUEST_INSTALL_PACKAGES allow 2>/dev/null");
+                        last.append("appops set ").append(pkg).append(" REQUEST_INSTALL_PACKAGES allow 2>/dev/null; ");
                     }
                 } catch (Throwable ignored) {
                 }
@@ -1269,9 +1280,8 @@ final class LocalAdb {
                 cmds.add("pm set-home-activity --user 0 " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null");
 
                 // 6. If Secure Mode (closeAdbAfter) was requested, close ADB right at the end of setup
-                if (closeAdbAfter) {
-                    cmds.add("settings put global adb_enabled 0 2>/dev/null");
-                }
+                if (closeAdbAfter) last.append("settings put global adb_enabled 0 2>/dev/null; ");
+                if (last.length() > 0) cmds.add("trap '' HUP; " + last);
 
                 // Connect to the first reachable host/port only so we NEVER trigger a second RSA key prompt!
                 String[] hosts = {"127.0.0.1", localLanIp()};

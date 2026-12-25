@@ -4482,7 +4482,7 @@ public final class HomeDashboard {
             conn.setReadTimeout(5000);
             conn.setRequestProperty("User-Agent", "OneMoreLauncher/1.0 (Android TV)");
             conn.setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml, */*");
-            InputStream in = conn.getInputStream();
+            InputStream in = new Limited(conn.getInputStream(), Limited.TEXT);
             BufferedReader br = new BufferedReader(new InputStreamReader(in, "UTF-8"));
             StringBuilder sb = new StringBuilder();
             String line;
@@ -4727,7 +4727,7 @@ public final class HomeDashboard {
             conn.setReadTimeout(7000);
             conn.setRequestProperty("User-Agent", "OneMoreLauncher/1.0 (Android TV)");
             conn.setRequestProperty("Accept", "application/json");
-            InputStream in = conn.getInputStream();
+            InputStream in = new Limited(conn.getInputStream(), Limited.TEXT);
             BufferedReader br = new BufferedReader(new InputStreamReader(in, "UTF-8"));
             StringBuilder sb = new StringBuilder();
             String line;

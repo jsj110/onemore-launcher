@@ -5695,10 +5695,8 @@ public class SettingsActivity extends Activity {
             String label = Scenes.CLASSIC_PHOTOS[i].title(this);
             lockSceneCheckRow(id, label, "backgrounds/" + photoFile);
         }
-        String[] gradIds = {"aurora", "midnight", "sunset", "ocean", "graphite"};
-        for (String gid : gradIds) {
-            Scenes.Spec gspec = Scenes.byId(gid);
-            lockSceneCheckRow(gid, gspec.title(this), null);
+        for (Scenes.ClassicWallpaper row : Scenes.CLASSIC_GRADIENTS) {
+            lockSceneCheckRow(row.id, row.title(this), null);
         }
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_folder_shuffle));
@@ -5728,7 +5726,8 @@ public class SettingsActivity extends Activity {
         if (assetPath != null && !assetPath.isEmpty()) {
             bindAssetThumbAsync(thumb, assetPath, tw * 2, th * 2);
         } else {
-            Bitmap tbmp = MainActivity.makeWallpaperBase(id);
+            Bitmap tbmp = id.startsWith("grad:")
+                    ? Scenes.createGradientBitmap(id, tw * 2, th * 2) : MainActivity.makeWallpaperBase(id);
             if (tbmp != null) thumb.setImageBitmap(tbmp);
         }
         final float trad = u(5.5f);

@@ -748,7 +748,7 @@ final class Suggestions {
     }
 
     static byte[] readAll(InputStream in) throws Exception {
-        try (InputStream is = in) {
+        try (InputStream is = new Limited(in, Limited.FILE)) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[16384];
             int n;

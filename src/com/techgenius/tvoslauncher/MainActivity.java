@@ -590,6 +590,12 @@ public class MainActivity extends Activity {
         LocalAdb.ensureKeepAliveWatchdog(this);
         LocalAdb.scheduleKeepAliveRepair(this, 1000L);
         AppUpdater.checkAutoUpdateIfNeeded(this);
+        if (WhatsNew.isDue(this)) {
+            handler.postDelayed(() -> {
+                // Not over a PIN, the profile picker or the screensaver; the next visit to Home tries again.
+                if (resumed && !PinLock.needsBootUnlock(this) && pickerLayer == null && menuLayer == null && hasWindowFocus()) WhatsNew.showIfDue(this);
+            }, 1500);
+        }
         if (ambientShowcase || (getIntent() != null && "ambient".equals(getIntent().getStringExtra("panel")))) {
             if (getIntent() != null) getIntent().removeExtra("panel");
             enterAmbientShowcase();

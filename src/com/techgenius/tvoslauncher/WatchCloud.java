@@ -214,7 +214,7 @@ abstract class WatchCloud {
     }
 
     static String read(InputStream in) throws Exception {
-        try (InputStream s = in) {
+        try (InputStream s = new Limited(in, Limited.TEXT)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;

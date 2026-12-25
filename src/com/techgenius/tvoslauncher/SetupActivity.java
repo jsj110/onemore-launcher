@@ -43,6 +43,8 @@ public class SetupActivity extends Activity {
     LinearLayout page;
     TextView skipBtn;
     int index = 0;
+    /** The default home page is showing its fixes for boxes where Home still opens the old screen. */
+    private boolean homeTrouble;
     /** Places in {@link #steps}. Change these together with the list. */
     static final int PERMISSIONS = 4, DEFAULT_HOME = 5, BUTTONS = 6;
     int lookSubStep = 0; // 0 = choose appearance, 1 = choose scenes, 2 = choose classic background
@@ -67,6 +69,7 @@ public class SetupActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b == null) warnOnAmazonDevice();
+        if (!done(this)) WhatsNew.markSeen(this);
         Clicks.init(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
@@ -143,7 +146,8 @@ public class SetupActivity extends Activity {
             I18n.setLang(this, initLang);
         }
         int savedStep = getSharedPreferences("setup", MODE_PRIVATE).getInt("cur_step", 0);
-        show(getIntent().getIntExtra("step", savedStep), 0);  // adb: --ei step N opens a page directly
+        if (carryOnAfterGrant()) show(DEFAULT_HOME, 0);
+        else show(getIntent().getIntExtra("step", savedStep), 0);  // adb: --ei step N opens a page directly
     }
 
     @Override
@@ -172,6 +176,7 @@ public class SetupActivity extends Activity {
     void show(int i, int dir) {
         handler.removeCallbacksAndMessages(null);
         if (i != 2) lookSubStep = 0;
+        if (i != DEFAULT_HOME) homeTrouble = false;
         index = Math.max(0, Math.min(i, steps.size() - 1));
         getSharedPreferences("setup", MODE_PRIVATE).edit().putInt("cur_step", index).apply();
         if (skipBtn != null) {
@@ -201,6 +206,11 @@ public class SetupActivity extends Activity {
         if (index == PERMISSIONS && permMode != 0) {
             permMode = 0;
             show(PERMISSIONS, -1);
+            return;
+        }
+        if (homeTrouble) {
+            homeTrouble = false;
+            show(DEFAULT_HOME, -1);
             return;
         }
         if (index > 0) show(index - 1, -1);
@@ -248,7 +258,7 @@ public class SetupActivity extends Activity {
         Ui.textSize(t, 14);
         t.setGravity(Gravity.CENTER);
         t.setLineSpacing(0, 1.15f);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(u(520), ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(u(600), ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = u(10);
         lp.bottomMargin = u(26);
         page.addView(t, lp);
@@ -262,7 +272,7 @@ public class SetupActivity extends Activity {
         l.setClipToPadding(false);
         l.setPaddingRelative(u(22), u(6), u(22), u(6));
         if (page.findViewWithTag("list") == null) l.setTag("list");
-        page.addView(l, new LinearLayout.LayoutParams(u(484), ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(l, new LinearLayout.LayoutParams(u(584), ViewGroup.LayoutParams.WRAP_CONTENT));
         return l;
     }
 
@@ -279,10 +289,13 @@ public class SetupActivity extends Activity {
         l.setPaddingRelative(u(22), u(6), u(22), u(6));
         if (page.findViewWithTag("list") == null) l.setTag("list");
         sv.addView(l, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(u(484), 0, 1f);
+        LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(u(584), 0, 1f);
         page.addView(sv, svLp);
         return l;
     }
+
+    /** Nearly solid, so that the picture behind a row does not show through its words. */
+    private static final int ROW = 0xE0222634;
 
     /** A choice row: title, optional detail and a tick; white with dark text when focused. */
     View option(LinearLayout list, String label, String detail, boolean checked, Runnable action) {
@@ -294,7 +307,8 @@ public class SetupActivity extends Activity {
         r.setPaddingRelative(u(18), u(8), u(16), u(8));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(u(12));
-        bg.setColor(0x26FFFFFF);
+        bg.setColor(ROW);
+        bg.setStroke(Math.max(1, u(0.75f)), 0x29FFFFFF);
         r.setBackground(bg);
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
@@ -302,7 +316,7 @@ public class SetupActivity extends Activity {
         l.setText(label);
         l.setTextColor(Color.WHITE);
         l.setTypeface(Ui.font(this, "medium"));
-        Ui.textSize(l, 15);
+        Ui.textSize(l, 16);
         l.setSingleLine(true);
         l.setEllipsize(TextUtils.TruncateAt.END);
         texts.addView(l);
@@ -310,9 +324,9 @@ public class SetupActivity extends Activity {
         if (detail != null && !detail.isEmpty()) {
             d = new TextView(this);
             d.setText(detail);
-            d.setTextColor(0x99FFFFFF);
+            d.setTextColor(0xFFC3C8D4);
             d.setTypeface(Ui.font(this, "regular"));
-            Ui.textSize(d, 12);
+            Ui.textSize(d, 13);
             d.setSingleLine(true);
             d.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
@@ -332,9 +346,9 @@ public class SetupActivity extends Activity {
         r.addView(tick, tickLp);
         TextView dRef = d;
         r.setOnFocusChangeListener((v, has) -> {
-            bg.setColor(has ? 0xF2FFFFFF : 0x26FFFFFF);
+            bg.setColor(has ? Color.WHITE : ROW);
             l.setTextColor(has ? 0xFF111114 : Color.WHITE);
-            if (dRef != null) dRef.setTextColor(has ? 0x99111114 : 0x99FFFFFF);
+            if (dRef != null) dRef.setTextColor(has ? 0xFF4A4D57 : 0xFFC3C8D4);
             tick.setTextColor(has ? 0xFF1E9E48 : 0xFF30D158);
             v.animate().scaleX(has ? 1.04f : 1f).scaleY(has ? 1.04f : 1f).setDuration(180).start();
         });
@@ -877,83 +891,42 @@ public class SetupActivity extends Activity {
         show(DEFAULT_HOME, 1);
     }
 
+    private String str(int id) {
+        return I18n.resourceString(this, id);
+    }
+
     void homeAndPermissions() {
         if (permMode == 0) {
-            title(I18n.resourceString(SetupActivity.this, R.string.text_finish_setting_up));
-            TextView s = subtitle(I18n.resourceString(SetupActivity.this, R.string.text_select_a_usage_mode_for_permissions_butt));
+            title(str(R.string.setup_perm_title));
+            TextView s = subtitle(str(R.string.setup_perm_sub));
             ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(14);
             LinearLayout l = scrollableList();
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_secure_auto_setup_close_adb_recomme),
-                    I18n.resourceString(SetupActivity.this, R.string.text_grants_write_secure_settings_once_to_sel),
-                    false,
-                    () -> {
-                        LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_SECURE_CLOSE);
-                        proceedToEasyAdbOrDirections();
-                    });
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_persistent_adb_setup_keep_adb_open),
-                    I18n.resourceString(SetupActivity.this, R.string.text_keeps_network_adb_enabled_for_cleanyourt),
-                    false,
-                    () -> {
-                        LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
-                        proceedToEasyAdbOrDirections();
-                    });
+            View easy = option(l, str(R.string.setup_perm_easy), str(R.string.setup_perm_easy_d), false, () -> {
+                LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_SECURE_CLOSE);
+                proceedToEasyAdbOrDirections();
+            });
+            badge((LinearLayout) easy, str(R.string.setup_perm_recommended));
+            option(l, str(R.string.setup_perm_keep), str(R.string.setup_perm_keep_d), false, () -> {
+                LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
+                proceedToEasyAdbOrDirections();
+            });
             if (AdbWifi.isSupported()) {
-                option(l, I18n.resourceString(SetupActivity.this, R.string.setup_adb_mode_wifi_title),
-                        I18n.resourceString(SetupActivity.this, R.string.setup_adb_mode_wifi_desc),
-                        false,
-                        () -> {
-                            LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
-                            AdbWifi.showPairingDialog(this, () -> show(PERMISSIONS, 0));
-                        });
+                option(l, str(R.string.setup_perm_code), str(R.string.setup_perm_code_d), false, () -> {
+                    LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
+                    AdbWifi.showPairingDialog(this, () -> show(PERMISSIONS, 0));
+                });
             }
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
-                    I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_one_by_one_manually_th),
-                    false,
-                    () -> {
-                        permMode = 2;
-                        show(PERMISSIONS, 1);
-                    });
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
+            option(l, str(R.string.setup_perm_hand), str(R.string.setup_perm_hand_d), false, () -> {
+                permMode = 2;
+                show(PERMISSIONS, 1);
+            });
+            option(l, str(LocalAdb.hasWriteSecureSettings(this) ? R.string.text_continue : R.string.setup_perm_skip), null, false, this::next);
             dots();
             return;
         }
 
         if (permMode == 1) {
-            boolean secureClose = LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_SECURE_CLOSE;
-            title(I18n.resourceString(SetupActivity.this, R.string.text_enable_adb_debugging));
-            TextView s = subtitle(I18n.resourceString(this,
-                    secureClose ? R.string.setup_adb_close_steps : R.string.setup_adb_keep_steps));
-            ((LinearLayout.LayoutParams) s.getLayoutParams()).width = u(620);
-            ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(14);
-            LinearLayout l = scrollableList();
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_open_developer_options_tv_settings),
-                    I18n.resourceString(SetupActivity.this, R.string.text_enable_usb_network_debugging_in_develope),
-                    LocalAdb.isAdbSettingEnabled(this),
-                    () -> {
-                        Intent dev = new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS);
-                        if (!Suggestions.start(this, dev)) {
-                            Intent about = new Intent(android.provider.Settings.ACTION_DEVICE_INFO_SETTINGS);
-                            if (!Suggestions.start(this, about)) {
-                                Suggestions.start(this, new Intent(android.provider.Settings.ACTION_SETTINGS));
-                            }
-                        }
-                    });
-            option(l, secureClose
-                            ? I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_close_adb_now)
-                            : I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_now_keep_adb_open),
-                    secureClose
-                            ? I18n.resourceString(SetupActivity.this, R.string.text_grants_write_secure_settings_closes_port)
-                            : I18n.resourceString(SetupActivity.this, R.string.text_uses_local_adb_to_grant_permissions_and),
-                    false,
-                    this::runEasyAdbGrant);
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_back_to_usage_mode_selection),
-                    I18n.resourceString(SetupActivity.this, R.string.text_switch_between_secure_auto_setup_persist),
-                    false,
-                    () -> {
-                        permMode = 0;
-                        show(PERMISSIONS, -1);
-                    });
-            dots();
+            adbSteps();
             return;
         }
 
@@ -991,7 +964,7 @@ public class SetupActivity extends Activity {
                         Suggestions.start(this, new Intent(android.provider.Settings.ACTION_SETTINGS));
                     }
                 });
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_back_to_usage_mode_selection), null, false, () -> {
+        option(l, str(R.string.setup_other_way), null, false, () -> {
             permMode = 0;
             show(PERMISSIONS, -1);
         });
@@ -999,59 +972,149 @@ public class SetupActivity extends Activity {
         dots();
     }
 
-    /** Dedicated page right after permissions: Make tvOS Launcher Default Home (with sequential troubleshooting steps). */
-    void defaultHomeSetup() {
-        title(I18n.resourceString(SetupActivity.this, R.string.text_make_tvos_launcher_default_home));
-        TextView s = subtitle(I18n.resourceString(SetupActivity.this, R.string.text_on_tcl_philips_and_google_tvs_oem_firmwa));
-        ((LinearLayout.LayoutParams) s.getLayoutParams()).width = u(620);
-        ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(14);
-        LinearLayout l = scrollableList();
+    /** How to turn on ADB: numbered steps on one side, the buttons on the other. */
+    private void adbSteps() {
+        title(str(R.string.setup_adb_title));
+        TextView s = subtitle(str(R.string.setup_adb_sub));
+        ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(16);
 
-        boolean isDef = Perms.isDefaultHome(this);
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_1_set_tvos_launcher_as_default_via),
-                isDef ? I18n.resourceString(SetupActivity.this, R.string.text_active_set_as_default_home_launcher)
-                      : I18n.resourceString(SetupActivity.this, R.string.text_run_role_home_set_home_activity_over_loc),
-                isDef,
-                () -> runAdbTroubleshootStep(this::executeStep1SetDefaultLauncherViaAdb));
+        LinearLayout both = new LinearLayout(this);
+        both.setClipChildren(false);
+        both.setClipToPadding(false);
+        LinearLayout steps = new LinearLayout(this);
+        steps.setOrientation(LinearLayout.VERTICAL);
+        steps.setPaddingRelative(u(20), u(18), u(20), u(4));
+        GradientDrawable card = new GradientDrawable();
+        card.setCornerRadius(u(16));
+        card.setColor(ROW);
+        card.setStroke(Math.max(1, u(0.75f)), 0x29FFFFFF);
+        steps.setBackground(card);
+        String[] lines = getResources().getStringArray(R.array.setup_adb_steps);
+        for (int i = 0; i < lines.length; i++) {
+            LinearLayout row = new LinearLayout(this);
+            row.setBaselineAligned(false);
+            TextView n = new TextView(this);
+            n.setText(String.valueOf(i + 1));
+            n.setGravity(Gravity.CENTER);
+            n.setTextColor(0xFF111114);
+            n.setTypeface(Ui.font(this, "semibold"));
+            Ui.textSize(n, 15);
+            GradientDrawable circle = new GradientDrawable();
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setColor(Color.WHITE);
+            n.setBackground(circle);
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(u(28), u(28));
+            nlp.setMarginEnd(u(14));
+            row.addView(n, nlp);
+            TextView t = new TextView(this);
+            t.setText(lines[i]);
+            t.setTextColor(Color.WHITE);
+            t.setTypeface(Ui.font(this, "regular"));
+            Ui.textSize(t, 15);
+            t.setLineSpacing(0, 1.15f);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            tlp.topMargin = u(3);
+            row.addView(t, tlp);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = u(14);
+            steps.addView(row, rlp);
+        }
+        both.addView(steps, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_2_disable_system_launchers_google_t),
-                CleanYourTv.getSystemLaunchersSummary(this),
-                !Perms.hasEnabledStockLauncher(this),
-                () -> runAdbTroubleshootStep(() -> CleanYourTv.showDisableSystemLaunchersDialog(this, () -> show(index, 0))));
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setClipChildren(false);
+        l.setTag("list");
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(u(300), ViewGroup.LayoutParams.WRAP_CONTENT);
+        llp.setMarginStart(u(20));
+        both.addView(l, llp);
+        page.addView(both, new LinearLayout.LayoutParams(u(820), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        boolean homeFixOn = ButtonMapper.isHomeFixEnabled(this);
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_3_fix_home_button_via_accessibility),
-                homeFixOn
-                        ? I18n.resourceString(SetupActivity.this, R.string.text_on_pressing_home_launches_tvos_launcher)
-                        : I18n.resourceString(SetupActivity.this, R.string.text_off_tap_to_enable_home_button_remap),
-                homeFixOn,
-                () -> {
-                    boolean next = !ButtonMapper.isHomeFixEnabled(this);
-                    ButtonMapper.setHomeFixEnabled(this, next);
-                    if (next && !ButtonMapper.isServiceEnabled(this)) {
-                        if (!LocalAdb.hasWriteSecureSettings(this) || !LocalAdb.repairPermissionsViaSecureSettings(this)) {
-                            Intent acc = Perms.accessibilityScreen(this);
-                            if (acc != null) {
-                                Suggestions.start(this, acc);
-                            }
-                        }
-                    }
-                    show(index, 0);
-                });
-
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_4_open_android_system_home_settings),
-                I18n.resourceString(SetupActivity.this, R.string.text_open_system_selector_if_supported_by_tv),
-                false,
-                () -> Perms.openSystemHomeSettingsUi(this));
-
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue),
-                I18n.resourceString(SetupActivity.this, R.string.text_proceed_to_the_next_setup_step_when_you),
-                false,
-                this::next);
+        boolean on = LocalAdb.isAdbSettingEnabled(this);
+        if (on) option(l, str(R.string.setup_adb_go), str(R.string.setup_adb_go_d), true, this::runEasyAdbGrant);
+        option(l, str(R.string.setup_adb_open), null, false, () -> {
+            if (!Suggestions.start(this, new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+                    && !Suggestions.start(this, new Intent(android.provider.Settings.ACTION_DEVICE_INFO_SETTINGS))) {
+                Suggestions.start(this, new Intent(android.provider.Settings.ACTION_SETTINGS));
+            }
+        });
+        if (!on) option(l, str(R.string.setup_adb_done), str(R.string.setup_adb_done_d), false, this::runEasyAdbGrant);
+        option(l, str(R.string.setup_other_way), null, false, () -> {
+            permMode = 0;
+            show(PERMISSIONS, -1);
+        });
         dots();
     }
 
-    private void executeStep1SetDefaultLauncherViaAdb() {
+    /** A small green label at the end of a row. */
+    private void badge(LinearLayout row, String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(Color.WHITE);
+        t.setTypeface(Ui.font(this, "semibold"));
+        Ui.textSize(t, 12);
+        t.setPaddingRelative(u(11), u(5), u(11), u(5));
+        GradientDrawable g = new GradientDrawable();
+        g.setCornerRadius(u(20));
+        g.setColor(0xFF177A38);
+        t.setBackground(g);
+        row.addView(t, 1);
+    }
+
+    /** Right after permissions: one button makes OneMore the home screen; the fixes for stubborn boxes are a page away. */
+    void defaultHomeSetup() {
+        if (homeTrouble) {
+            homeFixes();
+            return;
+        }
+        boolean home = Perms.isDefaultHome(this);
+        title(str(home ? R.string.setup_home_done_title : R.string.setup_home_title));
+        TextView s = subtitle(str(home ? R.string.setup_home_done_sub : R.string.setup_home_sub));
+        ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(20);
+        LinearLayout l = scrollableList();
+        if (home) option(l, str(R.string.text_continue), null, false, this::next);
+        else option(l, str(R.string.setup_home_make), null, false, this::makeDefaultHome);
+        option(l, str(R.string.setup_home_trouble), str(R.string.setup_home_trouble_d), false, () -> {
+            homeTrouble = true;
+            show(DEFAULT_HOME, 1);
+        });
+        if (!home) option(l, str(R.string.setup_home_later), null, false, this::next);
+        dots();
+    }
+
+    private void homeFixes() {
+        title(str(R.string.setup_fix_title));
+        TextView s = subtitle(str(R.string.setup_fix_sub));
+        ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(18);
+        LinearLayout l = scrollableList();
+        boolean fixOn = ButtonMapper.isHomeFixEnabled(this) && ButtonMapper.isServiceEnabled(this);
+        option(l, str(R.string.setup_fix_button), str(fixOn ? R.string.setup_fix_button_on : R.string.setup_fix_button_d), fixOn, () -> {
+            ButtonMapper.setHomeFixEnabled(this, !fixOn);
+            if (!fixOn && !ButtonMapper.isServiceEnabled(this)
+                    && (!LocalAdb.hasWriteSecureSettings(this) || !LocalAdb.repairPermissionsViaSecureSettings(this))) {
+                Intent acc = Perms.accessibilityScreen(this);
+                if (acc != null) Suggestions.start(this, acc);
+            }
+            show(index, 0);
+        });
+        boolean oldOff = !Perms.hasEnabledStockLauncher(this);
+        option(l, str(R.string.setup_fix_old), str(oldOff ? R.string.setup_fix_old_off : R.string.setup_fix_old_d), oldOff,
+                () -> runAdbTroubleshootStep(() -> CleanYourTv.showDisableSystemLaunchersDialog(this, () -> show(index, 0))));
+        option(l, str(R.string.setup_fix_android), str(R.string.setup_fix_android_d), false, () -> Perms.openSystemHomeSettingsUi(this));
+        option(l, str(R.string.setup_fix_back), null, false, () -> {
+            homeTrouble = false;
+            show(DEFAULT_HOME, -1);
+        });
+        dots();
+    }
+
+    /** With the permissions from the page before, OneMore can do this itself. Without them, Android's own screen asks. */
+    private void makeDefaultHome() {
+        if (LocalAdb.isAdbSettingEnabled(this) || LocalAdb.hasWriteSecureSettings(this)) setDefaultHome();
+        else Perms.openSystemHomeSettingsUi(this);
+    }
+
+    private void setDefaultHome() {
         android.app.AlertDialog progress = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_setting_default_launcher))
                 .setMessage(I18n.resourceString(SetupActivity.this, R.string.text_setting_role_home_and_default_home_activ))
@@ -1064,13 +1127,11 @@ public class SetupActivity extends Activity {
                 progress.dismiss();
             } catch (Throwable ignored) {
             }
-            // Refresh current page without skipping so the user can proceed to the next step on this page
-            show(index, 0);
-            android.widget.Toast.makeText(this,
-                    success
-                            ? I18n.resourceString(SetupActivity.this, R.string.text_step_1_complete_default_home_launcher_se)
-                            : I18n.resourceString(SetupActivity.this, R.string.text_could_not_connect_to_adb_enable_usb_netw),
-                    android.widget.Toast.LENGTH_LONG).show();
+            if (index != DEFAULT_HOME) return;
+            boolean home = success && Perms.isDefaultHome(this);
+            homeTrouble = !home; // this box needs one of the other ways
+            show(DEFAULT_HOME, 0);
+            if (!home) android.widget.Toast.makeText(this, str(R.string.setup_home_failed), android.widget.Toast.LENGTH_LONG).show();
         }));
     }
 
@@ -1137,7 +1198,32 @@ public class SetupActivity extends Activity {
         }
     }
 
+    private static final String K_GRANTING = "granting";
+
+    /**
+     * Android stops OneMore when "all files" or "install apps" is first allowed, which happens at the very end of the
+     * grant. Setup then starts again here, with the permissions in place, and goes on with the next page.
+     */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    private boolean carryOnAfterGrant() {
+        android.content.SharedPreferences p = getSharedPreferences("setup", MODE_PRIVATE);
+        if (!p.getBoolean(K_GRANTING, false)) return false;
+        p.edit().remove(K_GRANTING).commit();
+        if (!LocalAdb.hasWriteSecureSettings(this)) return false;
+        root.postDelayed(this::makeSureAdbIsClosed, 4000);
+        return true;
+    }
+
+    /** Setup says that ADB is closed again, so check it. */
+    private void makeSureAdbIsClosed() {
+        if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_SECURE_CLOSE && LocalAdb.isUsbAdbSettingEnabled(this)) {
+            LocalAdb.closeAdbPort(getApplicationContext(), null);
+        }
+    }
+
+    @android.annotation.SuppressLint("ApplySharedPref")
     private void runEasyAdbGrant() {
+        getSharedPreferences("setup", MODE_PRIVATE).edit().putBoolean(K_GRANTING, true).commit();
         final boolean closeAfter = LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_SECURE_CLOSE;
         android.app.AlertDialog progress = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(closeAfter
@@ -1148,7 +1234,9 @@ public class SetupActivity extends Activity {
                 .create();
         progress.show();
 
-        LocalAdb.grantAllPermissions(this, closeAfter, (success, msg) -> runOnUiThread(() -> {
+        LocalAdb.grantAllPermissions(this, closeAfter, true, (success, msg) -> runOnUiThread(() -> {
+            getSharedPreferences("setup", MODE_PRIVATE).edit().remove(K_GRANTING).apply();
+            if (success) makeSureAdbIsClosed();
             if (isFinishing()) return;
             try {
                 progress.dismiss();

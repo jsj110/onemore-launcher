@@ -3,6 +3,25 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.2.0
+
+- **Fixed:** the five color gradients in Lock screen settings all had the name of the first photo, and showed that photo.
+- When the apps are set smaller than 100%, the widgets move down closer to them. If app names are turned off, they sit
+  right above the apps.
+- First-time setup is easier to follow. The permissions page uses plain words and marks the choice most people want, the
+  steps for turning on ADB are numbered, and one button makes OneMore the home screen. Fixes for boxes where Home still
+  opens the old screen have their own page.
+- Setup text is larger, and the picture no longer shows through the buttons.
+- **Fixed:** on some boxes Android stopped OneMore in the middle of "Set it up for me". Setup then said that ADB was closed
+  while it was still on, and skipped a few permissions. The steps that make Android do this now come last, setup carries on
+  by itself, and it checks that ADB is off.
+- After an update, OneMore shows a short list of what is new, once.
+- Data from the internet has a size limit, so a faulty server cannot fill the TV's memory or storage.
+- The CleanYourTV lists are kept where other apps cannot change them, not in the Download folder. Download them again if
+  you use them; that also removes the old copy.
+- Removed the permission to change TV listings, which OneMore never used.
+- "Make it my home screen" works after the recommended setup without turning ADB back on for good.
+
 ## OneMore Launcher 1.1.9.1
 
 - **Fixed:** first-time setup skipped two pages: the steps for turning on ADB, and the page for allowing things one by one.

@@ -607,7 +607,7 @@ final class Weather {
         con.setConnectTimeout(8000);
         con.setReadTimeout(10000);
         con.setRequestProperty("User-Agent", UA);
-        try (InputStream in = con.getInputStream()) {
+        try (InputStream in = new Limited(con.getInputStream(), Limited.TEXT)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[8192];
             int n;

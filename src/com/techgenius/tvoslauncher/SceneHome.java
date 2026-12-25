@@ -603,17 +603,26 @@ final class SceneHome {
         int dockClearTop = getDockClearTopPx();
         int cardAreaH = dp(96);
         int dockPadAbove = dp(4);
-        return Math.max(dp(176), Math.min(dp(SHELF_TOP_DP), dockClearTop - dockPadAbove - cardAreaH));
+        int snug = dockClearTop - dockPadAbove - cardAreaH;
+        // A dock below 100% leaves room under the usual spot, so the shelf follows it down.
+        if (Scenes.getDockScaleFactor(host) >= 1f) snug = Math.min(dp(SHELF_TOP_DP), snug);
+        return Math.max(dp(176), snug);
     }
 
     int getDashboardTopPx() {
         int dockClearTop = getDockClearTopPx();
         // Widget cards are taller than CW cards (6dp top pad + 96dp card height = 102dp visual bottom).
-        // Reserve 14dp clean breathing space above the dock (and above the app title tooltip when shown).
         int widgetVisualH = dp(102);
-        int desiredGap = dp(14);
-        int defaultTop = dp(SHELF_TOP_DP) - dp(2);
-        return Math.max(dp(166), Math.min(defaultTop, dockClearTop - desiredGap - widgetVisualH));
+        float scale = Scenes.getDockScaleFactor(host);
+        if (scale >= 1f) {
+            // Reserve 14dp clean breathing space above the dock (and above the app title tooltip when shown).
+            int defaultTop = dp(SHELF_TOP_DP) - dp(2);
+            return Math.max(dp(166), Math.min(defaultTop, dockClearTop - dp(14) - widgetVisualH));
+        }
+        // Smaller apps: the widgets move closer, down to the smallest gap at 70% and below.
+        float t = Math.max(0f, Math.min(1f, (scale - 0.7f) / 0.3f));
+        float least = Scenes.isDockNamesShown(host) ? 3f : 10f;
+        return Math.max(dp(166), dockClearTop - dp(least + (14f - least) * t) - widgetVisualH);
     }
 
     void updateShelfAndDashboardTopMargin() {

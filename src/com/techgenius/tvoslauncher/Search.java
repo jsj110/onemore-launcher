@@ -945,7 +945,7 @@ final class Search {
             if (conn.getResponseCode() != 200) return out;
             StringBuilder sb = new StringBuilder();
             try (java.io.BufferedReader br = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8), 8192)) {
+                    new java.io.InputStreamReader(new Limited(conn.getInputStream(), Limited.TEXT), StandardCharsets.UTF_8), 8192)) {
                 String line;
                 while ((line = br.readLine()) != null) sb.append(line);
             }

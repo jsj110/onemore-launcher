@@ -2806,7 +2806,7 @@ public final class CustomMedia {
      */
     private static final java.util.Set<String> PRIVATE_PREFS = new java.util.HashSet<>(java.util.Arrays.asList(
             "pin_lock", NuvioCloud.PREFS, StremioCloud.PREFS, "adb_state", "local_adb", "updates", "app_updater",
-            "boot_prefs", "speed_test", "removed_features", "presentation", "present_pairing"));
+            "boot_prefs", "speed_test", "whats_new", "removed_features", "presentation", "present_pairing"));
 
     static boolean isPrivatePref(String file, String key) {
         if (PRIVATE_PREFS.contains(file)) return true;
