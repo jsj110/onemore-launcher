@@ -624,25 +624,12 @@ public class PowerService extends AccessibilityService {
         }
     }
 
-    private void ensureHiddenApiPolicyForBinderDump() {
-        if (LocalAdb.hasWriteSecureSettings(this)) {
-            try {
-                android.content.ContentResolver cr = getContentResolver();
-                Settings.Global.putInt(cr, "hidden_api_policy", 1);
-                Settings.Global.putInt(cr, "hidden_api_policy_p_apps", 1);
-                Settings.Global.putInt(cr, "hidden_api_policy_pre_p_apps", 1);
-            } catch (Throwable ignored) {
-            }
-        }
-    }
-
     void syncVolumeHoldFix() {
         volDir = 0;
         handler.removeCallbacks(volRepeatRunnable);
         if (ButtonMapper.isVolumeHoldFixEnabled(this)) {
             int mode = ButtonMapper.getVolumeHoldFixMode(this);
             boolean persistentAdbMode = LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT;
-            ensureHiddenApiPolicyForBinderDump();
             registerVolumeChangedReceiver();
             // On Android 8/9 (API <= 28), MediaSessionManager.setOnVolumeKeyLongPressListener buffers
             // ACTION_DOWN in MediaSessionService until ACTION_UP when FLAG_REQUEST_FILTER_KEY_EVENTS is set,
@@ -659,7 +646,6 @@ public class PowerService extends AccessibilityService {
             if (persistentAdbMode && (!LocalAdb.hasDumpPermission(this) || !LocalAdb.hasVolumeLongPressPermission(this))) {
                 LocalAdb.grantVolumeLongPressPermissionIfNeeded(this, () -> {
                     if (instance == this && ButtonMapper.isVolumeHoldFixEnabled(this)) {
-                        ensureHiddenApiPolicyForBinderDump();
                         boolean avoidLp = Build.VERSION.SDK_INT <= 28
                                 && (LocalAdb.hasDumpPermission(this)
                                 || LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT);
@@ -706,15 +692,6 @@ public class PowerService extends AccessibilityService {
         if (volLongPressRegistered) return true;
         if (!LocalAdb.hasVolumeLongPressPermission(this)) return false;
         try {
-            if (LocalAdb.hasWriteSecureSettings(this)) {
-                try {
-                    android.content.ContentResolver cr = getContentResolver();
-                    Settings.Global.putInt(cr, "hidden_api_policy", 1);
-                    Settings.Global.putInt(cr, "hidden_api_policy_p_apps", 1);
-                    Settings.Global.putInt(cr, "hidden_api_policy_pre_p_apps", 1);
-                } catch (Throwable ignored) {
-                }
-            }
             android.media.session.MediaSessionManager msm =
                     (android.media.session.MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
             if (msm == null) return false;

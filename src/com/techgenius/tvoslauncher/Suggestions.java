@@ -839,11 +839,29 @@ final class Suggestions {
         return launch != null && start(c, launch);
     }
 
+    static String label(Context c, String pkg) {
+        try {
+            PackageManager pm = c.getPackageManager();
+            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+        } catch (PackageManager.NameNotFoundException e) {
+            return pkg;
+        }
+    }
+
     static Intent view(String url, String pkg) {
         return new Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(pkg);
     }
 
+    /** Opens the screen. A locked app asks for its PIN first, and opens after it. */
     static boolean start(Context c, Intent i) {
+        String locked = PinLock.lockedTarget(c, i);
+        if (locked != null) {
+            if (i.resolveActivity(c.getPackageManager()) == null) return false;
+            // The search overlay closes itself after a start, and would take the PIN pad with it.
+            Context host = c instanceof SearchOverlayActivity && PowerService.instance != null ? PowerService.instance : c;
+            PinLock.guardAppLaunch(host, locked, label(c, locked), () -> start(host, i));
+            return true;
+        }
         try {
             c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return true;

@@ -6,6 +6,7 @@
 package com.techgenius.tvoslauncher;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.provider.Settings;
 import android.util.Base64;
 
@@ -517,12 +518,6 @@ final class LocalAdb {
             String newAcc = buildCleanAccessibilityServicesList(c, existingAcc);
             Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, newAcc);
             Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1);
-            try {
-                Settings.Global.putInt(cr, "hidden_api_policy", 1);
-                Settings.Global.putInt(cr, "hidden_api_policy_p_apps", 1);
-                Settings.Global.putInt(cr, "hidden_api_policy_pre_p_apps", 1);
-            } catch (Throwable ignored) {
-            }
 
             // Also restore NotificationListener in-process (even on low-RAM TVs where ro.config.low_ram=true,
             // setting enabled_notification_listeners allows MediaSessionManager.getActiveSessions to work!)
@@ -941,10 +936,7 @@ final class LocalAdb {
                     + "pm grant " + pkg + " android.permission.DUMP 2>/dev/null; "
                     + "pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null; "
                     + "pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null; "
-                    + "appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null; "
-                    + "settings put global hidden_api_policy 1 2>/dev/null; "
-                    + "settings put global hidden_api_policy_p_apps 1 2>/dev/null; "
-                    + "settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null";
+                    + "appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null";
             String[] hosts = {"127.0.0.1", localLanIp()};
             for (String h : hosts) {
                 if (h == null || h.isEmpty()) continue;
@@ -1079,9 +1071,6 @@ final class LocalAdb {
                     + "pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null; "
                     + "pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null; "
                     + "appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null; "
-                    + "settings put global hidden_api_policy 1 2>/dev/null; "
-                    + "settings put global hidden_api_policy_p_apps 1 2>/dev/null; "
-                    + "settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null; "
                     + "settings put global adb_enabled 0 2>/dev/null";
             String[] hosts = {"127.0.0.1", localLanIp()};
             for (String h : hosts) {
@@ -1097,9 +1086,6 @@ final class LocalAdb {
             if (hasWriteSecureSettings(c)) {
                 try {
                     android.content.ContentResolver cr = c.getContentResolver();
-                    Settings.Global.putInt(cr, "hidden_api_policy", 1);
-                    Settings.Global.putInt(cr, "hidden_api_policy_p_apps", 1);
-                    Settings.Global.putInt(cr, "hidden_api_policy_pre_p_apps", 1);
                     Settings.Global.putInt(cr, Settings.Global.ADB_ENABLED, 0);
                 } catch (Throwable ignored) {
                 }
@@ -1114,6 +1100,7 @@ final class LocalAdb {
                 stillOpen = resolveOpenPort(c, lan, 350) > 0;
             }
             portReachable = stillOpen;
+            if (!stillOpen) state(c).putBoolean(K_WAS_OFF, true).putInt(K_BOOT, bootCount(c)).commit();
             if (PowerService.instance != null) {
                 PowerService.instance.syncVolumeHoldFix();
             }
@@ -1139,6 +1126,7 @@ final class LocalAdb {
                 try {
                     android.content.ContentResolver cr = c.getContentResolver();
                     Settings.Global.putInt(cr, Settings.Global.ADB_ENABLED, 1);
+                    state(c).putBoolean(K_WAS_OFF, false).commit();
                     enabledSetting = true;
                 } catch (Throwable ignored) {
                 }
@@ -1206,9 +1194,6 @@ final class LocalAdb {
                 cmds.add("pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null");
                 cmds.add("pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null");
                 cmds.add("appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null");
-                cmds.add("settings put global hidden_api_policy 1 2>/dev/null");
-                cmds.add("settings put global hidden_api_policy_p_apps 1 2>/dev/null");
-                cmds.add("settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null");
 
                 // 1. Runtime Location permissions (only if not already granted)
                 try {
@@ -1634,6 +1619,8 @@ final class LocalAdb {
             if (target == null && getAdbMode(c) != ADB_MODE_WIFI
                     && !isUsbAdbSettingEnabled(c) && hasWriteSecureSettings(c)) {
                 turnedOn = true;
+                // Written to storage first, in case the box goes down before the end.
+                state(c).putBoolean(K_TEMPORARY, true).putBoolean(K_WAS_OFF, true).putInt(K_BOOT, bootCount(c)).commit();
                 Settings.Global.putInt(c.getContentResolver(), Settings.Global.ADB_ENABLED, 1);
                 long giveUp = android.os.SystemClock.elapsedRealtime() + 15_000L; // slow boxes open the port late
                 while (target == null && android.os.SystemClock.elapsedRealtime() < giveUp) {
@@ -1654,6 +1641,7 @@ final class LocalAdb {
             if (turnedOn) {
                 try {
                     Settings.Global.putInt(c.getContentResolver(), Settings.Global.ADB_ENABLED, 0);
+                    state(c).remove(K_TEMPORARY).commit(); // K_WAS_OFF stays, for a restart
                 } catch (Throwable t) {
                     android.util.Log.w("tvOSLauncher", "Could not switch ADB off again", t);
                 }
@@ -1663,6 +1651,59 @@ final class LocalAdb {
                     try { Thread.sleep(150L); } catch (InterruptedException e) { break; }
                 }
             }
+        }
+    }
+
+    /** A job has ADB switched on. / In Secure Mode, ADB was off. / The start-up that was last looked at. */
+    private static final String K_TEMPORARY = "temporary_adb", K_WAS_OFF = "adb_was_off", K_BOOT = "adb_boot";
+
+    private static SharedPreferences.Editor state(Context c) {
+        return c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).edit();
+    }
+
+    private static int bootCount(Context c) {
+        return Settings.Global.getInt(c.getContentResolver(), "boot_count", 0);
+    }
+
+    /**
+     * Secure Mode: keeps ADB off when it was off. It can come back on after a restart, because Android
+     * decides at start-up from a separate setting that may still say "on", or stay on when the app is
+     * stopped during a job. ADB that someone turns on themselves is left alone, and is remembered as on.
+     * Called when the app starts, when the home screen comes back, and after the box has started.
+     */
+    static void keepAdbClosed(Context context) {
+        final Context c = context.getApplicationContext();
+        new Thread(() -> {
+            synchronized (TEMPORARY_ADB_LOCK) { // a job that is running now cleans up after itself
+                keepAdbClosedNow(c);
+            }
+        }, "adb-keep-closed").start();
+    }
+
+    @android.annotation.SuppressLint("ApplySharedPref")
+    private static void keepAdbClosedNow(Context c) {
+        SharedPreferences p = c.getSharedPreferences("adb_state", Context.MODE_PRIVATE);
+        if (getAdbMode(c) != ADB_MODE_SECURE_CLOSE) {
+            if (p.contains(K_WAS_OFF) || p.contains(K_TEMPORARY)) state(c).remove(K_WAS_OFF).remove(K_TEMPORARY).commit();
+            return;
+        }
+        if (!hasWriteSecureSettings(c)) return;
+        int boot = bootCount(c);
+        boolean restarted = boot != p.getInt(K_BOOT, boot);
+        boolean off = !isUsbAdbSettingEnabled(c);
+        if (!off && (p.getBoolean(K_TEMPORARY, false) || (restarted && p.getBoolean(K_WAS_OFF, false)))) {
+            try {
+                Settings.Global.putInt(c.getContentResolver(), Settings.Global.ADB_ENABLED, 0);
+            } catch (Throwable t) {
+                android.util.Log.w("tvOSLauncher", "Could not switch ADB off", t);
+                return; // try again next time
+            }
+            android.util.Log.i("tvOSLauncher", "Secure Mode: ADB was on again after a restart or a stopped job, switched it off");
+            portReachable = false;
+            off = true;
+        }
+        if (p.getBoolean(K_TEMPORARY, false) || p.getBoolean(K_WAS_OFF, false) != off || p.getInt(K_BOOT, -1) != boot) {
+            state(c).remove(K_TEMPORARY).putBoolean(K_WAS_OFF, off).putInt(K_BOOT, boot).commit();
         }
     }
 

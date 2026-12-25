@@ -579,7 +579,10 @@ public class SetupActivity extends Activity {
                         };
                         new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                                 .setTitle(I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_title))
-                                .setItems(opts, (d, w) -> {
+                                .setItems(opts, (d, w) -> PinLock.promptVerifyPin(this,
+                                        I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_title),
+                                        I18n.resourceString(SetupActivity.this, R.string.pin_enter_current_sub),
+                                        pin -> PinLock.verifyProfilePin(this, p.id, pin), () -> {
                                     if (w == 0) {
                                         PinLock.promptSetPin(
                                                 this,
@@ -592,7 +595,7 @@ public class SetupActivity extends Activity {
                                         PinLock.clearProfilePin(this, p.id);
                                         show(index, 0);
                                     }
-                                })
+                                }))
                                 .setNegativeButton(I18n.resourceString(SetupActivity.this, R.string.text_cancel), null)
                                 .show();
                     }

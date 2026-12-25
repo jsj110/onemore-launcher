@@ -286,10 +286,6 @@ public class MainActivity extends Activity {
         // (this Mali-450 GPU is fill-rate bound, so every hidden full-screen layer costs frames).
         getWindow().setBackgroundDrawable(null);
         prefs = Profiles.homePrefs(this);
-        String initLang = getIntent() != null ? getIntent().getStringExtra("lang") : null;
-        if (initLang != null && !initLang.isEmpty()) {
-            I18n.setLang(this, initLang);
-        }
         focusedIndex = Math.max(0, prefs.getInt("last_classic_idx", 0));
         activeLang = I18n.getLang(this);
         activeLook = Scenes.getLook(this);
@@ -336,6 +332,7 @@ public class MainActivity extends Activity {
         scenesSyncedOnCreate = Scenes.isScenesLook(this);
         registerPackageReceiver();
         RemovedFeatures.cleanUp(this);
+        RemovedFeatures.restoreHiddenApiPolicy(this);
         wakeReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 AirPlayGuard.check(c, true);
@@ -358,16 +355,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.hasExtra("dock_scale")) {
-            Scenes.setDockScalePercent(this, intent.getIntExtra("dock_scale", 100));
-        }
-        String lang = intent.getStringExtra("lang");
-        if (lang != null && !lang.isEmpty()) {
-            I18n.setLang(this, lang);
-            activeLang = I18n.getLang(this);
-            recreate();
-            return;
-        }
         if (PinLock.needsBootUnlock(this)) {
             if (!PinLock.isShowing() && !bootLockActive) {
                 handler.post(this::enforceBootProfilePinIfNeeded);
@@ -475,6 +462,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        LocalAdb.keepAdbClosed(this);
         if (!I18n.getLang(this).equals(activeLang) || !Scenes.getLook(this).equals(activeLook)) {
             recreate();
             return;

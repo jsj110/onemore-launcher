@@ -1688,6 +1688,25 @@ public class MediaWatchService extends NotificationListenerService {
             return "";
         }
 
+        /**
+         * A card's link comes from another app, but would run with this app's rights. So it may not reach
+         * this app's own screens, a screen its owner keeps private, or one behind a permission, and it may
+         * not hand out access to files. False when it should not be opened.
+         */
+        static boolean cleanLink(Context c, android.content.Intent i) {
+            i.setSelector(null);
+            i.setClipData(null);
+            i.setFlags(i.getFlags() & ~(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    | android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                    | android.content.Intent.FLAG_GRANT_PREFIX_URI_PERMISSION));
+            android.content.pm.ResolveInfo r = c.getPackageManager().resolveActivity(i, 0);
+            if (r == null || r.activityInfo == null) return false;
+            if ("android".equals(r.activityInfo.packageName)) return true; // Android's own "open with" list
+            return r.activityInfo.exported && r.activityInfo.permission == null
+                    && !c.getPackageName().equals(r.activityInfo.packageName);
+        }
+
         static void openContinueItem(MainActivity host, Suggestions.Item it, Runnable fallbackAppLaunch) {
             if (host == null || it == null) return;
             final String pkg = it.pkg != null ? it.pkg : "";
@@ -1703,6 +1722,9 @@ public class MediaWatchService extends NotificationListenerService {
                         if (parsed.getPackage() == null && parsed.getComponent() == null && !pkg.isEmpty()) {
                             parsed.setPackage(pkg);
                         }
+                        if (!cleanLink(host, parsed)) parsed = null;
+                    }
+                    if (parsed != null) {
                         host.prepareForAppLaunch();
                         if (Suggestions.start(host, parsed)) {
                             host.overridePendingTransition(R.anim.app_open_enter, R.anim.app_open_exit);
@@ -1711,7 +1733,7 @@ public class MediaWatchService extends NotificationListenerService {
                         }
                         if (parsed.getPackage() != null) {
                             parsed.setPackage(null);
-                            if (Suggestions.start(host, parsed)) {
+                            if (cleanLink(host, parsed) && Suggestions.start(host, parsed)) {
                                 host.overridePendingTransition(R.anim.app_open_enter, R.anim.app_open_exit);
                                 host.io.execute(() -> host.noteLaunched(pkg));
                                 return;

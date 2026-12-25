@@ -1588,6 +1588,12 @@
     <string name="network_dns">"DNS"</string>
     <string name="network_dns_vpn">"(from VPN)"</string>
     <string name="network_dns_private">"(private)"</string>
+    <string name="adb_closed">"Secure Mode is on and ADB is off"</string>
+    <string name="adb_not_closed">"Secure Mode is on, but ADB is still open. Turn it off in Developer options."</string>
+    <string name="pin_wait">"Too many tries. Wait %1$s seconds."</string>
+    <string name="pin_settings_title">"PIN needed"</string>
+    <string name="pin_settings_app">"Enter the App Lock PIN to change these settings"</string>
+    <string name="pin_settings_profile">"Enter a profile PIN to change these settings"</string>
     <string name="network_internet_speed">"Internet speed"</string>
     <string name="network_wifi_link">"Wi-Fi link"</string>
     <string name="network_not_tested">"Not tested yet"</string>

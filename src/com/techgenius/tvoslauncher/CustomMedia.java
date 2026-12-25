@@ -2800,6 +2800,22 @@ public final class CustomMedia {
         "custom_media", "app_updater", "screensaver"
     };
 
+    /**
+     * Never written to a backup, and left alone by a restore: PINs, sign-ins, how ADB is set up, and
+     * notes the app keeps for itself. A backup sits in Download, where other apps can read and change it.
+     */
+    private static final java.util.Set<String> PRIVATE_PREFS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "pin_lock", NuvioCloud.PREFS, StremioCloud.PREFS, "adb_state", "local_adb", "updates", "app_updater",
+            "boot_prefs", "speed_test", "removed_features", "presentation", "present_pairing"));
+
+    static boolean isPrivatePref(String file, String key) {
+        if (PRIVATE_PREFS.contains(file)) return true;
+        if (key == null) return false;
+        String k = key.toLowerCase(Locale.US);
+        return k.contains("token") || k.contains("password") || k.contains("secret") || k.contains("api_key")
+                || k.contains("auth_key") || k.contains("pin_hash");
+    }
+
     private static File resolveDownloadFolder() {
         File dl = null;
         try {
@@ -2846,7 +2862,7 @@ public final class CustomMedia {
 
         org.json.JSONObject prefsObj = new org.json.JSONObject();
         for (String pName : prefNames) {
-            if (pName == null || pName.isEmpty()) continue;
+            if (pName == null || pName.isEmpty() || isPrivatePref(pName, null)) continue;
             SharedPreferences sp = c.getSharedPreferences(pName, Context.MODE_PRIVATE);
             Map<String, ?> all = sp.getAll();
             if (all == null || all.isEmpty()) continue;
@@ -2855,7 +2871,7 @@ public final class CustomMedia {
             for (Map.Entry<String, ?> entry : all.entrySet()) {
                 String k = entry.getKey();
                 Object v = entry.getValue();
-                if (k == null || v == null) continue;
+                if (k == null || v == null || isPrivatePref(pName, k)) continue;
                 org.json.JSONObject item = new org.json.JSONObject();
                 if (v instanceof Boolean) {
                     item.put("t", "bool");
@@ -2903,15 +2919,16 @@ public final class CustomMedia {
         while (prefKeys.hasNext()) {
             String pName = prefKeys.next();
             org.json.JSONObject entriesObj = prefsObj.optJSONObject(pName);
-            if (entriesObj == null) continue;
+            if (entriesObj == null || !pName.matches("[A-Za-z0-9_.-]+") || isPrivatePref(pName, null)) continue;
 
-            SharedPreferences.Editor ed = c.getSharedPreferences(pName, Context.MODE_PRIVATE).edit();
-            ed.clear();
+            SharedPreferences target = c.getSharedPreferences(pName, Context.MODE_PRIVATE);
+            SharedPreferences.Editor ed = target.edit();
+            for (String k : target.getAll().keySet()) if (!isPrivatePref(pName, k)) ed.remove(k);
             java.util.Iterator<String> entryKeys = entriesObj.keys();
             while (entryKeys.hasNext()) {
                 String k = entryKeys.next();
                 org.json.JSONObject item = entriesObj.optJSONObject(k);
-                if (item == null) continue;
+                if (item == null || isPrivatePref(pName, k)) continue;
                 String t = item.optString("t", "");
                 if ("bool".equals(t)) {
                     ed.putBoolean(k, item.optBoolean("v", false));

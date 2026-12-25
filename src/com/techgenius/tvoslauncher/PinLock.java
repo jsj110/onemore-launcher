@@ -238,7 +238,85 @@ final class PinLock {
         ed.apply();
     }
 
+    // ---------------------------------------------------------------- Wrong guesses
+
+    private static final String KEY_WRONG = "wrong_guesses", KEY_WAIT_FROM = "wait_from", KEY_WAIT = "wait_ms";
+    private static final int FREE_GUESSES = 5;
+    private static final long LONGEST_WAIT_MS = 5 * 60_000L;
+
+    /** Milliseconds until another PIN may be tried. Counted from start-up again after a restart. */
+    static long waitLeft(Context c) {
+        SharedPreferences p = prefs(c);
+        long wait = p.getLong(KEY_WAIT, 0);
+        if (wait <= 0) return 0;
+        long now = SystemClock.elapsedRealtime(), from = p.getLong(KEY_WAIT_FROM, 0);
+        if (from > now) { // the box restarted since
+            from = 0;
+            p.edit().putLong(KEY_WAIT_FROM, 0).apply();
+        }
+        return Math.max(0, from + wait - now);
+    }
+
+    /** Five free tries, then 30 seconds, doubling to 5 minutes for each further wrong one. */
+    static void recordGuess(Context c, boolean right) {
+        if (right) {
+            prefs(c).edit().remove(KEY_WRONG).remove(KEY_WAIT_FROM).remove(KEY_WAIT).apply();
+            return;
+        }
+        int wrong = prefs(c).getInt(KEY_WRONG, 0) + 1;
+        SharedPreferences.Editor ed = prefs(c).edit().putInt(KEY_WRONG, wrong);
+        if (wrong >= FREE_GUESSES) {
+            ed.putLong(KEY_WAIT, Math.min(LONGEST_WAIT_MS, 30_000L << Math.min(4, wrong - FREE_GUESSES)))
+                    .putLong(KEY_WAIT_FROM, SystemClock.elapsedRealtime());
+        }
+        ed.apply();
+    }
+
+    private static String waitText(Context c, long ms) {
+        return I18n.resourceString(c, R.string.pin_wait, String.valueOf((ms + 999) / 1000));
+    }
+
     // ---------------------------------------------------------------- Guard Helpers
+
+    private static String openedPkg = "";
+    private static long openedUntil;
+
+    /** The app was just unlocked, so the start that follows does not ask again. */
+    private static void allowStart(String pkg) {
+        openedPkg = pkg;
+        openedUntil = SystemClock.elapsedRealtime() + 15_000L;
+    }
+
+    /** The locked app this would open, or null when it may start without a PIN. */
+    static String lockedTarget(Context c, android.content.Intent i) {
+        if (c == null || i == null || !isAppLockPinSet(c)) return null;
+        String pkg = i.getComponent() != null ? i.getComponent().getPackageName() : i.getPackage();
+        if (pkg == null) {
+            android.content.pm.ResolveInfo r = c.getPackageManager().resolveActivity(i, 0);
+            if (r != null && r.activityInfo != null) pkg = r.activityInfo.packageName;
+        }
+        if (!isAppLocked(c, pkg)) return null;
+        return pkg.equals(openedPkg) && SystemClock.elapsedRealtime() < openedUntil ? null : pkg;
+    }
+
+    /** Runs {@code action} after the PIN that protects OneMore's settings, or at once when none is set. */
+    static void guardReset(Context c, Runnable action) {
+        java.util.List<String> profiles = new java.util.ArrayList<>();
+        for (String k : prefs(c).getAll().keySet()) {
+            if (k.startsWith(KEY_PROFILE_PREFIX)) profiles.add(k.substring(KEY_PROFILE_PREFIX.length()));
+        }
+        boolean app = isAppLockPinSet(c);
+        if (!app && profiles.isEmpty()) {
+            action.run();
+            return;
+        }
+        promptVerifyPin(c, I18n.resourceString(c, R.string.pin_settings_title),
+                I18n.resourceString(c, app ? R.string.pin_settings_app : R.string.pin_settings_profile), pin -> {
+                    if (app) return verifyAppLockPin(c, pin);
+                    for (String id : profiles) if (verifyProfilePin(c, id, pin)) return true;
+                    return false;
+                }, action);
+    }
 
     static void guardAppLaunch(Context c, String pkg, String appLabel, Runnable launchAction) {
         if (launchAction == null) return;
@@ -246,10 +324,14 @@ final class PinLock {
             launchAction.run();
             return;
         }
-        String label = (appLabel != null && !appLabel.isEmpty()) ? appLabel : pkg;
+        final Runnable unlocked = () -> {
+            allowStart(pkg);
+            launchAction.run();
+        };
+        String label = (appLabel != null && !appLabel.isEmpty()) ? appLabel : Suggestions.label(c, pkg);
         String title = I18n.resourceString(c, R.string.applock_unlock_title, label);
         String sub = I18n.resourceString(c, R.string.pin_enter_to_open_app);
-        promptVerifyPin(c, title, sub, pin -> verifyAppLockPin(c, pin), launchAction);
+        promptVerifyPin(c, title, sub, pin -> verifyAppLockPin(c, pin), unlocked);
     }
 
     static void guardProfileSwitch(
@@ -405,14 +487,18 @@ final class PinLock {
                         flashErrorAndClear.run();
                     }
                 } else {
-                    boolean ok = verifier != null && verifier.verify(code);
+                    long wait = waitLeft(hostCtx);
+                    boolean ok = wait <= 0 && verifier != null && verifier.verify(code);
+                    if (wait <= 0) recordGuess(hostCtx, ok);
                     if (ok) {
                         if (dismissRunner[0] != null) dismissRunner[0].run();
                         if (onUnlocked != null) onUnlocked.run();
                     } else {
                         if (subRef[0] != null) {
                             subRef[0].setTextColor(0xFFFF6B5E);
-                            subRef[0].setText(I18n.resourceString(hostCtx, R.string.pin_wrong_error));
+                            long left = waitLeft(hostCtx);
+                            subRef[0].setText(left > 0 ? waitText(hostCtx, left)
+                                    : I18n.resourceString(hostCtx, R.string.pin_wrong_error));
                         }
                         flashErrorAndClear.run();
                     }

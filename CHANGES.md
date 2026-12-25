@@ -3,6 +3,22 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.8.1
+
+- Secure Mode: ADB that was off is switched off again if it comes back on after a restart, or if OneMore was stopped while
+  using it for a restart, for Maintenance or to close an app. ADB you turned on yourself is left alone.
+- Choosing Secure Mode now switches ADB off, as its name says. Before, that took a second step.
+- Settings backups no longer contain PINs, sign-ins, keys or the ADB setup, and a restore ignores them and keeps the ones
+  on the TV.
+- App Lock now also asks for the PIN when a locked app is opened from Continue Watching, search, the Control Panel or an
+  input. Reset and restore ask for a PIN when one is set. After five wrong tries there is a wait, from 30 seconds to 5
+  minutes. Changing or removing a profile PIN during setup asks for the old one.
+- OneMore no longer lets every app use Android's blocked internal features (`hidden_api_policy`), and puts the setting
+  back. The volume button fix does not need it. On Android 11 only, pairing with a Wi-Fi code may fail without it; use
+  network debugging there.
+- Links on Continue Watching cards can no longer open OneMore's own or other apps' private screens.
+- Other apps can no longer open Settings, Setup or the search overlay, or change OneMore's language or dock size.
+
 ## OneMore Launcher 1.1.8
 
 - Added a speed test: open the Network widget and choose Speed test. It measures ping, download and upload in about 10

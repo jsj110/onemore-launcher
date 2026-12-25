@@ -1870,7 +1870,7 @@ public class SettingsActivity extends Activity {
                 () -> CustomMedia.backupSettingsToDownload(this, this::refreshAll));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_restore_settings_from_folder),
                 () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_folder_840d4f),
-                () -> CustomMedia.showRestoreSettingsPicker(this, this::refreshAll));
+                () -> PinLock.guardReset(this, () -> CustomMedia.showRestoreSettingsPicker(this, this::refreshAll)));
     }
 
     void pageAdvanced() {
@@ -2197,7 +2197,7 @@ public class SettingsActivity extends Activity {
                 () -> CustomMedia.backupSettingsToDownload(this, this::refreshAll));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_restore_settings_from_folder),
                 () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_folder_840d4f),
-                () -> CustomMedia.showRestoreSettingsPicker(this, this::refreshAll));
+                () -> PinLock.guardReset(this, () -> CustomMedia.showRestoreSettingsPicker(this, this::refreshAll)));
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_reset_043c3c));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_reset_settings_to_defaults),
@@ -2205,7 +2205,7 @@ public class SettingsActivity extends Activity {
                 () -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                         .setTitle(I18n.resourceString(SettingsActivity.this, R.string.text_reset_settings))
                         .setMessage(I18n.resourceString(SettingsActivity.this, R.string.text_this_resets_look_scenes_clock_and_langua))
-                        .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_reset_a1f27d), (d, w) -> resetAllAppDataAndReturnToSetup())
+                        .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_reset_a1f27d), (d, w) -> PinLock.guardReset(this, this::resetAllAppDataAndReturnToSetup))
                         .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
                         .show());
     }
@@ -2363,7 +2363,15 @@ public class SettingsActivity extends Activity {
                     if (nextMode == LocalAdb.ADB_MODE_PERSISTENT) {
                         LocalAdb.probePortAsync(this, () -> runOnUiThread(this::refreshAll));
                     }
-                    if (nextMode == LocalAdb.ADB_MODE_SECURE_CLOSE) {
+                    if (nextMode == LocalAdb.ADB_MODE_SECURE_CLOSE && LocalAdb.isUsbAdbSettingEnabled(this)
+                            && (LocalAdb.hasWriteSecureSettings(this) || LocalAdb.isPaired(this))) {
+                        showStatusMsg(I18n.resourceString(this, R.string.text_closing_adb));
+                        LocalAdb.closeAdbPort(this, (success, msg) -> runOnUiThread(() -> {
+                            if (isFinishing()) return;
+                            refreshAll();
+                            showStatusMsg(I18n.resourceString(this, success ? R.string.adb_closed : R.string.adb_not_closed));
+                        }));
+                    } else if (nextMode == LocalAdb.ADB_MODE_SECURE_CLOSE) {
                         showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_secure_mode_selected_adb_will_grant_writ));
                     } else {
                         showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_persistent_adb_mode_selected_port_5555_s));
@@ -2433,7 +2441,7 @@ public class SettingsActivity extends Activity {
                         } catch (Throwable ignored) {
                         }
                         refreshAll();
-                        showStatusMsg(msg);
+                        showStatusMsg(I18n.resourceString(this, success ? R.string.adb_closed : R.string.adb_not_closed));
                     }));
                 })
                 .setNeutralButton(I18n.resourceString(SettingsActivity.this, R.string.text_developer_options), (d, w) -> {

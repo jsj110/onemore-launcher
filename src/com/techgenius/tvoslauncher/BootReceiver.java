@@ -130,6 +130,7 @@ public class BootReceiver extends BroadcastReceiver {
         if (!isBootEvent && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
             return;
         }
+        if (!Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a)) LocalAdb.keepAdbClosed(context); // storage is still locked then
         boolean forceHome = PowerService.onBootOrPackageReplaced(
                 context, Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a));
         if (isBootEvent) {

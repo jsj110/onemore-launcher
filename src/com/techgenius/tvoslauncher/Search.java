@@ -408,7 +408,7 @@ final class Search {
                 i.setSelector(null);
                 i.setComponent(null);
                 i.setPackage(o.pkg);
-                tries.add(i);
+                if (MediaWatchService.Store.cleanLink(c, i)) tries.add(i);
             } catch (Exception ignored) {
             }
         }

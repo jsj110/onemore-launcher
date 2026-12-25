@@ -338,7 +338,7 @@ final class Inputs {
                 Intent l = c.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
                 if (l == null) l = c.getPackageManager().getLaunchIntentForPackage(pkg);
                 if (l != null) {
-                    c.startActivity(l.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    Suggestions.start(c, l);
                     return true;
                 }
             }
@@ -378,7 +378,7 @@ final class Inputs {
                         if (l != null) {
                             l.putExtra(TvInputInfo.EXTRA_INPUT_ID, in.id);
                             l.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            c.startActivity(l);
+                            Suggestions.start(c, l);
                             return true;
                         }
                     }

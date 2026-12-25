@@ -2327,6 +2327,14 @@ public final class ControlPanelOverlay {
     public static boolean launchCustomAction(Context c, String key) {
         String pkg = getCustomPkg(c, key);
         if (pkg == null || pkg.isEmpty()) return false;
+        if (PinLock.isAppLocked(c, pkg)) {
+            PinLock.guardAppLaunch(c, pkg, null, () -> startCustomAction(c, key, pkg));
+            return true;
+        }
+        return startCustomAction(c, key, pkg);
+    }
+
+    private static boolean startCustomAction(Context c, String key, String pkg) {
         String cls = getCustomCls(c, key);
         try {
             if (cls != null && !cls.isEmpty()) {
