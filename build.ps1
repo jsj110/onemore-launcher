@@ -2,8 +2,8 @@
 $ErrorActionPreference = "Stop"
 
 # Raise both for every release. The version name also goes into the file name.
-$VersionCode = "16"
-$VersionName = "1.1.6"
+$VersionCode = "17"
+$VersionName = "1.1.7"
 $Apk = "build\OneMore-Launcher-v$VersionName.apk"
 
 Set-Location $PSScriptRoot

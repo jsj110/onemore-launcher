@@ -85,8 +85,8 @@ final class SceneHome {
     }
 
     static boolean isSearchShortcutEnabled(android.content.Context c) {
-        if (c == null) return true;
-        return Profiles.homePrefs(c).getBoolean(KEY_SEARCH_SHORTCUT, true);
+        if (c == null) return false;
+        return Profiles.homePrefs(c).getBoolean(KEY_SEARCH_SHORTCUT, false);
     }
 
     static void setSearchShortcutEnabled(android.content.Context c, boolean enabled) {

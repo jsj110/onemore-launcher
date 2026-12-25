@@ -3,6 +3,11 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.7
+
+- The search button at the top right of the home screen is hidden by default. Turn it on in Home settings, Apps, Home
+  screen search shortcut. A remote's search key still opens search.
+
 ## OneMore Launcher 1.1.6
 
 - Fixed the big clock in the Classic look stopping after a restart, or after pressing Home while already on the home

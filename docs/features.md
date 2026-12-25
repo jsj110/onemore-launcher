@@ -96,7 +96,8 @@ bright artwork and lightens over dark artwork, so white text stays legible.
 
 ## Search
 
-The magnifier next to Control Center opens Search over the blurred Home Screen, as on tvOS: what
+The magnifier next to Control Center (hidden by default; turn it on in Home settings → Apps → *Home screen search
+shortcut*) opens Search over the blurred Home Screen, as on tvOS: what
 you typed at the top, a one-row keyboard under it, results below. Shortcuts: **hold Back** on any
 remote, the Search key on remotes that have one, or just start typing on a keyboard. (The
 Assistant/mic button on most Android TV remotes is taken by Google Assistant before any app sees
