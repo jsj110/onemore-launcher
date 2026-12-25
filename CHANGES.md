@@ -3,6 +3,11 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.8.4
+
+- The weather button and the Weather page in Home settings show the sun behind a cloud. The plain cloud looked like cloud
+  storage.
+
 ## OneMore Launcher 1.1.8.3
 
 - Continue Watching on the home screen is off by default, so the widgets no longer give way to it when some apps are

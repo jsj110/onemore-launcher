@@ -345,7 +345,7 @@ final class SceneHome {
         weatherBtn.setLongClickable(true);
 
         weatherIcon = new ImageView(host);
-        weatherIcon.setImageBitmap(Glyphs.get("cloud", dp(19), 0xFFF4F4F6));
+        weatherIcon.setImageBitmap(Glyphs.get("weather", dp(19), 0xFFF4F4F6));
         weatherBtn.addView(weatherIcon, new LinearLayout.LayoutParams(dp(19), dp(19)));
 
         GradientDrawable weatherFocusRing = new GradientDrawable();

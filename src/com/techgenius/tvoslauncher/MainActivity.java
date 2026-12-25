@@ -887,7 +887,7 @@ public class MainActivity extends Activity {
         // Classic Big Clock Weather Shortcut button in top-right status row (when Big Clock is enabled on Classic look)
         classicWeatherButton = new ImageView(this);
         classicWeatherButton.setScaleType(ImageView.ScaleType.CENTER);
-        classicWeatherButton.setImageBitmap(Glyphs.get("cloud", dp(19), Color.WHITE));
+        classicWeatherButton.setImageBitmap(Glyphs.get("weather", dp(19), Color.WHITE));
         LiquidGlass cwxGlass = new LiquidGlass(btn / 2f, 0x1F000000, glassSource, screenW, screenH, unit).adaptive();
         cwxGlass.lens = dp(4);
         classicWeatherButton.setBackground(cwxGlass);
@@ -901,7 +901,7 @@ public class MainActivity extends Activity {
         cwxLit.setColor(Color.WHITE);
         classicWeatherButton.setOnFocusChangeListener((v, has) -> {
             classicWeatherButton.setBackground(has ? cwxLit : cwxGlass);
-            classicWeatherButton.setImageBitmap(Glyphs.get("cloud", dp(19), has ? 0xFF111114 : Color.WHITE));
+            classicWeatherButton.setImageBitmap(Glyphs.get("weather", dp(19), has ? 0xFF111114 : Color.WHITE));
             v.animate().scaleX(has ? 1.12f : 1f).scaleY(has ? 1.12f : 1f).setDuration(200).setInterpolator(LIFT).start();
             if (has) onClassicNonAppFocused();
         });

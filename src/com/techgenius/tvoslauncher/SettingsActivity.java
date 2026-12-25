@@ -79,7 +79,7 @@ public class SettingsActivity extends Activity {
 
     private static final String[][] SIDEBAR_SECTIONS = sidebarSections(new String[][] {
         {LOOK_SCENES, "scene"},
-        {WEATHER, "cloud"},
+        {WEATHER, "weather"},
         {APPS, "apps"},
         {PROFILES, "person"},
         {CONTROL_PANEL, "sliders"},

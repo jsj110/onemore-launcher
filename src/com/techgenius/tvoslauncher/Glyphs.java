@@ -457,19 +457,31 @@ final class Glyphs {
                 c.drawPath(path, p);
                 c.drawCircle(m, s * 0.42f, s * 0.10f, p);
                 break;
-            case "cloud":  // Weather cloud
+            case "weather": {  // The sun behind a cloud: a cloud alone looks like cloud storage
                 p.setStrokeWidth(s * 0.075f);
-                path.moveTo(s * 0.30f, s * 0.76f);
-                path.lineTo(s * 0.72f, s * 0.76f);
-                r.set(s * 0.56f, s * 0.46f, s * 0.86f, s * 0.76f);
+                float sx = s * 0.36f, sy = s * 0.37f;
+                c.drawCircle(sx, sy, s * 0.155f, p);
+                for (int deg = 180; deg <= 315; deg += 45) {
+                    float dx = (float) Math.cos(Math.toRadians(deg)), dy = (float) Math.sin(Math.toRadians(deg));
+                    c.drawLine(sx + dx * s * 0.255f, sy + dy * s * 0.255f, sx + dx * s * 0.315f, sy + dy * s * 0.315f, p);
+                }
+                path.moveTo(s * 0.37f, s * 0.86f);
+                path.lineTo(s * 0.76f, s * 0.86f);
+                r.set(s * 0.62f, s * 0.58f, s * 0.90f, s * 0.86f);
                 path.arcTo(r, 90, -180, false);
-                r.set(s * 0.32f, s * 0.24f, s * 0.74f, s * 0.66f);
-                path.arcTo(r, 15, -185, false);
-                r.set(s * 0.14f, s * 0.44f, s * 0.46f, s * 0.76f);
+                r.set(s * 0.39f, s * 0.38f, s * 0.77f, s * 0.76f);
+                path.arcTo(r, 3, -173, false);
+                r.set(s * 0.22f, s * 0.56f, s * 0.52f, s * 0.86f);
                 path.arcTo(r, 270, -180, false);
                 path.close();
+                Paint gap = new Paint(p); // take away the part of the sun behind the cloud, with a small gap
+                gap.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
+                gap.setStyle(Paint.Style.FILL_AND_STROKE);
+                gap.setStrokeWidth(s * 0.19f);
+                c.drawPath(path, gap);
                 c.drawPath(path, p);
                 break;
+            }
             case "apps":  // 2x2 rounded squares grid
                 p.setStrokeWidth(s * 0.075f);
                 r.set(s * 0.15f, s * 0.15f, s * 0.44f, s * 0.44f);
