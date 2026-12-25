@@ -1,4 +1,4 @@
-package com.techgenius.tvoslauncher.present;
+package com.techgenius.tvoslauncher;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -8,11 +8,9 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import com.techgenius.tvoslauncher.MainActivity;
-import com.techgenius.tvoslauncher.PowerService;
 
 /**
- * Starts the launcher (or presentation mode) as early as possible when the TV boots up.
+ * Starts the launcher as early as possible when the TV boots up.
  * Supports Direct Boot (LOCKED_BOOT_COMPLETED) and multi-stage foreground re-assertion
  * for Chinese OEM TVs where the stock launcher cannot be disabled and launches at startup.
  */
@@ -135,21 +133,9 @@ public class BootReceiver extends BroadcastReceiver {
         boolean forceHome = PowerService.onBootOrPackageReplaced(
                 context, Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a));
         if (isBootEvent) {
-            try {
-                if (Presenter.enabled(context) && Presenter.startOnBoot(context)) {
-                    Presenter.open(context);
-                    Presenter.ensureRunning(context);
-                    return;
-                }
-            } catch (Throwable ignored) {
-            }
             if (forceHome || isLaunchOnBootEnabled(context)) {
                 triggerFastBootSequenceIfNeeded(context, forceHome);
             }
-        }
-        try {
-            Presenter.ensureRunning(context);
-        } catch (Throwable ignored) {
         }
     }
 }

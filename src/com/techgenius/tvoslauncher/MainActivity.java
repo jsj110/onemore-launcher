@@ -81,7 +81,6 @@ public class MainActivity extends Activity {
 
     static final int COLS = 6;
     static final String SETTINGS_KEY = "special:settings";
-    static final String PRESENT_KEY = "special:present";
     static final String INPUTS_KEY = "special:inputs";
     static final String FOLDER_KEY = "special:folder";
     static final String PREF_ORDER = "order";
@@ -336,11 +335,7 @@ public class MainActivity extends Activity {
         applyLookMode();
         scenesSyncedOnCreate = Scenes.isScenesLook(this);
         registerPackageReceiver();
-        // Presentation mode: run the admin server if enabled, and honour "Start on boot".
-        com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
-        if (com.techgenius.tvoslauncher.present.Presenter.justBooted() && !PinLock.needsBootUnlock(this)) {
-            handler.postDelayed(() -> com.techgenius.tvoslauncher.present.Presenter.openOnBootOnce(this), 1500);
-        }
+        RemovedFeatures.cleanUp(this);
         wakeReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 AirPlayGuard.check(c, true);
@@ -409,7 +404,6 @@ public class MainActivity extends Activity {
             else if (panel.equals("recents")) RecentAppsOverlay.showInActivity(this);
             else if (panel.equals("inputs")) ControlPanelOverlay.showInputsOverlay(this);
             else if (panel.equals("weather")) showWeather();
-            else if (panel.equals("present")) com.techgenius.tvoslauncher.present.Presenter.open(this);
             else if (panel.equals("all_apps")) openAllAppsFromShortcut();
             else if (panel.equals("search")) showSearch(intent.getStringExtra("q"));
             else if (panel.equals("ambient")) {
@@ -495,7 +489,9 @@ public class MainActivity extends Activity {
         fromHomeNewIntent = false;
         if (quickHomePress) {
             scenesSyncedOnCreate = false;
-            if (Scenes.isScenesLook(this) && sceneHome != null) {
+            // onPause stopped the clock; the Classic look's big clock is drawn by the same view.
+            if (sceneHome != null && (Scenes.isScenesLook(this)
+                    || sceneHome.sceneView.getVisibility() == View.VISIBLE)) {
                 sceneHome.sceneView.start();
             }
             if (launchOverlay != null) finishLaunchReturn();
@@ -1497,10 +1493,8 @@ public class MainActivity extends Activity {
         "photo:sk-saskatoon-skyline-at-dusk.jpg",
         "photo:sk-bengough-grain-elevator.jpg",
         "photo:sk-prairie-road-and-big-sky.jpg",
-        "photo:sk-golden-fields-at-sunset.jpg",
         "photo:sk-winter-hills-and-spruces.jpg",
         "photo:sk-autumn-on-the-river.jpg",
-        "photo:sk-pinehouse-lake.jpg",
         "photo:tessellated-pavement.jpg",
         "photo:albury-storm.jpg",
         "photo:aresquiers-beach.jpg",
@@ -1510,10 +1504,8 @@ public class MainActivity extends Activity {
         R.string.wallpaper_sk_saskatoon_skyline_at_dusk,
         R.string.wallpaper_sk_bengough_grain_elevator,
         R.string.wallpaper_sk_prairie_road_and_big_sky,
-        R.string.wallpaper_sk_golden_fields_at_sunset,
         R.string.wallpaper_sk_winter_hills_and_spruces,
         R.string.wallpaper_sk_autumn_on_the_river,
-        R.string.wallpaper_sk_pinehouse_lake,
         R.string.wallpaper_tessellated_pavement,
         R.string.wallpaper_albury_storm, R.string.wallpaper_aresquiers_beach,
         R.string.wallpaper_aurora,
@@ -4302,7 +4294,6 @@ public class MainActivity extends Activity {
         addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true, scenesLook);
         addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false, scenesLook);
         if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm);
-        if (com.techgenius.tvoslauncher.present.Presenter.enabled(this)) addPresentEntry();
         inputs = Inputs.list(this);
         if (Inputs.showCard(this) && (!inputs.isEmpty() || ControlPanelOverlay.hasCustomAction(this, ControlPanelOverlay.ACTION_INPUTS))) {
             addInputsEntry();
@@ -4381,13 +4372,12 @@ public class MainActivity extends Activity {
     int priority(AppEntry e) {
         if (INPUTS_KEY.equals(e.key)) return -1;
         if (isSettings(e)) return 2000;
-        if (PRESENT_KEY.equals(e.key)) return 1999;
         int i = DEFAULT_ORDER.indexOf(e.pkg);
         return i >= 0 ? i : 1000;
     }
 
     boolean isSettings(AppEntry e) {
-        return SETTINGS_KEY.equals(e.key) || TV_SETTINGS.equals(e.pkg) || PRESENT_KEY.equals(e.key);
+        return SETTINGS_KEY.equals(e.key) || TV_SETTINGS.equals(e.pkg);
     }
 
     List<Inputs.Input> inputs = new ArrayList<>();
@@ -4409,23 +4399,6 @@ public class MainActivity extends Activity {
         c.drawRect(0, 0, w, h, p);
         Bitmap g = Glyphs.get("input", (int) (h * 0.5f), Color.WHITE);
         c.drawBitmap(g, (w - g.getWidth()) / 2f, (h - g.getHeight()) / 2f, null);
-        e.banner = new BitmapDrawable(getResources(), b);
-        e.icon = e.banner;
-        all.put(e.key, e);
-    }
-
-    /** Presentation tile (shown while Presentation mode is on): tvOS-style card. */
-    void addPresentEntry() {
-        AppEntry e = new AppEntry();
-        e.key = PRESENT_KEY;
-        e.pkg = getPackageName();
-        e.defaultLabel = I18n.resourceString(this, R.string.text_presentation);
-        e.label = getCustomAppName(this, e.key, null, e.defaultLabel);
-        e.system = true;
-        e.color = 0xFF4370FF;
-        e.launch = new Intent(this, com.techgenius.tvoslauncher.present.PresentationActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        Bitmap b = com.techgenius.tvoslauncher.present.PresentIcon.banner(360, 216);
         e.banner = new BitmapDrawable(getResources(), b);
         e.icon = e.banner;
         all.put(e.key, e);

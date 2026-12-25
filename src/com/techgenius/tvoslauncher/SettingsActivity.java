@@ -72,7 +72,6 @@ public class SettingsActivity extends Activity {
             UPDATES = "Updates",
             ABOUT = "About",
             SHELF = "Top Shelf",
-            PRESENT = "Presentation",
             INPUTS = "Inputs",
             WATCHING = "Continue Watching",
             HOME = "Home",
@@ -167,7 +166,7 @@ public class SettingsActivity extends Activity {
             return CONTROL_PANEL;
         } else if (LOCATION.equals(pg) || WEATHER.equals(pg) || "weather".equalsIgnoreCase(pg)) {
             return WEATHER;
-        } else if (SHELF.equals(pg) || PRESENT.equals(pg) || WATCHING.equals(pg) || HOME.equals(pg) || PERMS.equals(pg) || "quick".equalsIgnoreCase(pg)) {
+        } else if (SHELF.equals(pg) || WATCHING.equals(pg) || HOME.equals(pg) || PERMS.equals(pg) || "quick".equalsIgnoreCase(pg)) {
             return QUICK;
         } else if ("look".equalsIgnoreCase(pg) || "scenes".equalsIgnoreCase(pg)) {
             return LOOK_SCENES;
@@ -1106,14 +1105,14 @@ public class SettingsActivity extends Activity {
             }
             wallpaperQualityRow();
             if (!customSceneOn) {
-                section(I18n.resourceString(SettingsActivity.this, R.string.text_scenes));
                 List<String> order = Scenes.getSceneOrder(this);
-                for (int i = 0; i < order.size(); i++) {
-                    String id = order.get(i);
-                    if (Scenes.isCustomId(id)) continue;
-                    final int sceneIdx = i;
-                    Scenes.Spec spec = Scenes.byId(id);
-                    sceneCheckRow(spec, sceneIdx, order);
+                for (boolean saskatchewan : new boolean[] {true, false}) {
+                    section(I18n.resourceString(this, saskatchewan ? R.string.saskatchewan : R.string.text_scenes));
+                    for (int i = 0; i < order.size(); i++) {
+                        String id = order.get(i);
+                        if (!Scenes.isBuiltInScene(id) || Scenes.isSaskatchewan(id) != saskatchewan) continue;
+                        sceneCheckRow(Scenes.byId(id), i, order);
+                    }
                 }
             }
         } else {
@@ -1210,12 +1209,16 @@ public class SettingsActivity extends Activity {
             }
             wallpaperQualityRow();
             if (!customClassicOn) {
-                section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_background));
+                section(I18n.resourceString(this, R.string.saskatchewan));
                 String curWall = Profiles.homePrefs(this).getString("wallpaper", Scenes.DEFAULT_PHOTO);
                 for (int i = 0; i < Scenes.CLASSIC_PHOTOS.length; i++) {
                     final String photoFile = Scenes.CLASSIC_PHOTOS[i].id;
                     final String wallKey = "photo:" + photoFile;
                     final String label = Scenes.CLASSIC_PHOTOS[i].title(this);
+                    if (i > 0 && Scenes.isSaskatchewan("photo:" + Scenes.CLASSIC_PHOTOS[i - 1].id)
+                            && !Scenes.isSaskatchewan(wallKey)) {
+                        section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_background));
+                    }
                     classicPhotoRow(label, "backgrounds/" + photoFile, wallKey.equals(curWall), () -> {
                         Profiles.homePrefs(this).edit().putString("wallpaper", wallKey).apply();
                         rebuildMainRows();
@@ -1454,16 +1457,6 @@ public class SettingsActivity extends Activity {
                 it.pkg = getPackageName();
                 it.label = MainActivity.getCustomAppName(this, it.key, null, I18n.resourceString(SettingsActivity.this, R.string.text_inputs));
                 it.icon = new BitmapDrawable(getResources(), Glyphs.get("input", u(22), Color.WHITE));
-                out.add(it);
-            }
-            if (hidden.contains(MainActivity.PRESENT_KEY)) {
-                HiddenAppItem it = new HiddenAppItem();
-                it.key = MainActivity.PRESENT_KEY;
-                it.pkg = getPackageName();
-                it.label = MainActivity.getCustomAppName(this, it.key, null, I18n.resourceString(SettingsActivity.this, R.string.text_presentation));
-                it.icon = new BitmapDrawable(getResources(), Glyphs.get("present", u(22), Color.WHITE));
-                it.launch = new Intent(this, com.techgenius.tvoslauncher.present.PresentationActivity.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 out.add(it);
             }
             Collections.sort(out, (a, b) -> a.label.compareToIgnoreCase(b.label));
@@ -1860,18 +1853,7 @@ public class SettingsActivity extends Activity {
                 () -> Clicks.enabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> Clicks.setEnabled(this, !Clicks.enabled(this)));
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_system));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_mode),
-                () -> com.techgenius.tvoslauncher.present.Presenter.enabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                () -> {
-                    boolean on = !com.techgenius.tvoslauncher.present.Presenter.enabled(this);
-                    com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_ENABLED, on);
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_address_qr_code),
-                () -> com.techgenius.tvoslauncher.present.Presenter.enabled(this)
-                        ? com.techgenius.tvoslauncher.present.Presenter.address().replace("http://", "")
-                        : I18n.resourceString(SettingsActivity.this, R.string.text_turn_on_first),
-                this::showPresentInfo);
+        section(I18n.resourceString(SettingsActivity.this, R.string.text_system_section));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_run_first_time_setup_again),
                 () -> chev(),
                 () -> {
@@ -1928,10 +1910,10 @@ public class SettingsActivity extends Activity {
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_startup_keep_alive));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_launch_automatically_on_system_boot),
-                () -> com.techgenius.tvoslauncher.present.BootReceiver.isLaunchOnBootEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                () -> BootReceiver.isLaunchOnBootEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> {
-                    boolean next = !com.techgenius.tvoslauncher.present.BootReceiver.isLaunchOnBootEnabled(this);
-                    com.techgenius.tvoslauncher.present.BootReceiver.setLaunchOnBootEnabled(this, next);
+                    boolean next = !BootReceiver.isLaunchOnBootEnabled(this);
+                    BootReceiver.setLaunchOnBootEnabled(this, next);
                     refreshAll();
                     showStatusMsg(next
                             ? I18n.resourceString(SettingsActivity.this, R.string.text_tvos_launcher_will_launch_immediately_on)
@@ -2205,7 +2187,7 @@ public class SettingsActivity extends Activity {
         infoRow("CleanYourTV", "Gathin23", "github.com/Gathin23/cleanyourtv");
         infoRow("QR Code generator", "Project Nayuki", "MIT License");
         infoRow("Inter", "The Inter Project Authors", "SIL Open Font License 1.1");
-        infoRow(I18n.resourceString(this, R.string.credits_photos), "Pexels, Unsplash", null);
+        infoRow(I18n.resourceString(this, R.string.credits_photos), "Pexels", null);
         infoNote(I18n.resourceString(this, R.string.credits_photos_info));
         infoNote(I18n.resourceString(this, R.string.credits_license));
 
@@ -2273,7 +2255,7 @@ public class SettingsActivity extends Activity {
             "settings", "setup", "profiles", "home", "home_default",
             "app_custom_names", "button_mapper", "control_panel",
             "weather", "suggestions", "inputs", "clicks",
-            "media_watch", "cleanyourtv_prefs", "local_adb", "present",
+            "media_watch", "cleanyourtv_prefs", "local_adb",
             "custom_media", "app_updater", "pin_lock"
         };
         for (String p : knownPrefs) {
@@ -5690,9 +5672,11 @@ public class SettingsActivity extends Activity {
                 () -> chev(),
                 () -> MainActivity.triggerLockScreen(this));
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_night_scenes_b6104d));
-        for (Scenes.Spec spec : Scenes.ALL) {
-            lockSceneCheckRow(spec.id, spec.title(this), spec.bgAsset);
+        for (boolean saskatchewan : new boolean[] {true, false}) {
+            section(I18n.resourceString(this, saskatchewan ? R.string.saskatchewan : R.string.text_night_scenes_b6104d));
+            for (Scenes.Spec spec : Scenes.ALL) {
+                if (Scenes.isSaskatchewan(spec.id) == saskatchewan) lockSceneCheckRow(spec.id, spec.title(this), spec.bgAsset);
+            }
         }
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_wallpapers));
@@ -6519,6 +6503,9 @@ public class SettingsActivity extends Activity {
         }
         int idx = order.indexOf(liftedSceneId);
         int target = idx + delta;
+        // Stay under the same heading: step over anything that is listed elsewhere or not at all.
+        while (target >= 0 && target < order.size() && (!Scenes.isBuiltInScene(order.get(target))
+                || Scenes.isSaskatchewan(order.get(target)) != Scenes.isSaskatchewan(liftedSceneId))) target += delta;
         if (idx < 0 || target < 0 || target >= order.size()) return;
         String moved = order.remove(idx);
         order.add(target, moved);
@@ -6655,35 +6642,5 @@ public class SettingsActivity extends Activity {
             focusFirstRow();
             showStatusMsg(I18n.resourceString(this, R.string.message_location_set, picked.name));
         }).setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null).show();
-    }
-
-    void showPresentInfo() {
-        if (!com.techgenius.tvoslauncher.present.Presenter.enabled(this)) {
-            Toast.makeText(this, I18n.resourceString(SettingsActivity.this, R.string.text_turn_on_presentation_mode_first), Toast.LENGTH_SHORT).show();
-            return;
-        }
-        com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.HORIZONTAL);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = u(16);
-        box.setPaddingRelative(pad, pad, pad, pad / 2);
-        ImageView qr = new ImageView(this);
-        qr.setImageBitmap(com.techgenius.tvoslauncher.present.Presenter.qr(u(110)));
-        qr.setBackgroundColor(Color.WHITE);
-        qr.setPaddingRelative(u(6), u(6), u(6), u(6));
-        box.addView(qr, new LinearLayout.LayoutParams(u(122), u(122)));
-        TextView info = new TextView(this);
-        String pin = com.techgenius.tvoslauncher.present.Presenter.pin(this);
-        info.setText(I18n.resourceString(SettingsActivity.this, R.string.text_open_on_a_phone_or_computer_on_the_same)
-                + com.techgenius.tvoslauncher.present.Presenter.address() + "\n\n"
-                + I18n.resourceString(SettingsActivity.this, R.string.text_pairing_code_146fc7)
-                + pin.substring(0, 3) + " " + pin.substring(3));
-        info.setTextColor(Color.WHITE);
-        info.setTypeface(Ui.font(this, "medium"));
-        Ui.textSize(info, 14);
-        info.setPaddingRelative(u(18), 0, 0, 0);
-        box.addView(info);
-        dialog(I18n.resourceString(SettingsActivity.this, R.string.text_send_to_this_tv_535246)).setView(box).setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_done), null).show();
     }
 }

@@ -3,6 +3,34 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.6
+
+- Fixed the big clock in the Classic look stopping after a restart, or after pressing Home while already on the home
+  screen.
+
+## OneMore Launcher 1.1.5
+
+- Removed Presentation mode: its web server, player, home tile, setup page, settings and help page. The first start after
+  the update deletes any slides, uploads and pairing codes it left on the TV.
+
+## OneMore Launcher 1.1.4
+
+- Removed the photos Golden fields at sunset, Pinehouse Lake, Perdue, Climax and Aberdeen, and the scenes Waterline, Fog
+  and Rainforest dawn. A box that used only these goes back to the Saskatoon skyline.
+
+## OneMore Launcher 1.1.3
+
+- Added two more Saskatchewan photos: the Climax and Aberdeen grain elevators.
+
+## OneMore Launcher 1.1.2
+
+- Added an eighth Saskatchewan photo: the Perdue grain elevator.
+
+## OneMore Launcher 1.1.1
+
+- **Fixed:** the Saskatchewan photos were missing from the Night scenes list in Home settings.
+- The Saskatchewan photos have their own heading, at the top of each list.
+
 ## OneMore Launcher 1.1.0
 
 - Seven Saskatchewan photos, in both looks and on the lock screen. The Saskatoon skyline is the standard background.

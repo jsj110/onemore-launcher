@@ -2796,7 +2796,7 @@ public final class CustomMedia {
         "settings", "setup", "profiles", "home", "home_default",
         "app_custom_names", "button_mapper", "control_panel",
         "weather", "suggestions", "inputs", "clicks",
-        "media_watch", "cleanyourtv", "cleanyourtv_prefs", "local_adb", "present",
+        "media_watch", "cleanyourtv", "cleanyourtv_prefs", "local_adb",
         "custom_media", "app_updater", "screensaver"
     };
 

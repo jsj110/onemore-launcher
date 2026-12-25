@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * First-time setup, in the style of Apple TV's own setup: one question per page, a large title
  * and a short line of help at the top, choices as a centred list (white when focused), OK moves
- * on and Back goes back. Pages: Welcome (in many languages), your profile, look, top shelf, weather, presentation,
+ * on and Back goes back. Pages: Welcome (in many languages), your profile, look, top shelf, weather,
  * home screen & permissions, done. Shown once; Settings \u2192 Home \u2192 Run Setup Again repeats it.
  */
 public class SetupActivity extends Activity {
@@ -127,7 +127,6 @@ public class SetupActivity extends Activity {
         steps.add(this::profile);
         steps.add(this::look);
         steps.add(this::weather);
-        steps.add(this::presentation);
         steps.add(this::homeAndPermissions);
         steps.add(this::defaultHomeSetup);
         steps.add(this::buttonMapperSetup);
@@ -864,47 +863,6 @@ public class SetupActivity extends Activity {
                 })
                 .setNegativeButton(I18n.resourceString(SetupActivity.this, R.string.text_cancel), null)
                 .show();
-    }
-
-    /** Presentation is for the whole TV: switch it on and choose its options here, once. */
-    void presentation() {
-        ImageView icon = new ImageView(this);
-        icon.setImageBitmap(com.techgenius.tvoslauncher.present.PresentIcon.banner(u(90) * 2, u(54) * 2));
-        icon.setClipToOutline(true);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(u(9));
-        icon.setBackground(shape);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(u(90), u(54));
-        ilp.bottomMargin = u(10);
-        page.addView(icon, ilp);
-        title(I18n.resourceString(SetupActivity.this, R.string.text_presentation));
-        subtitle(I18n.resourceString(SetupActivity.this, R.string.text_images_videos_and_webpages_sent_from_any));
-        boolean on = com.techgenius.tvoslauncher.present.Presenter.enabled(this);
-        LinearLayout l = list();
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_use_presentation),
-                on ? I18n.resourceString(SetupActivity.this, R.string.text_adds_a_presentation_card_to_home) : I18n.resourceString(SetupActivity.this, R.string.status_off), on, () -> {
-            com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_ENABLED, !on);
-            show(index, 0);
-            focusRow(0);
-        });
-        if (on) {
-            boolean boot = com.techgenius.tvoslauncher.present.Presenter.startOnBoot(this),
-                    awake = com.techgenius.tvoslauncher.present.Presenter.keepAwake(this);
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_start_with_the_tv),
-                    I18n.resourceString(SetupActivity.this, R.string.text_play_as_soon_as_the_tv_turns_on_signage), boot, () -> {
-                com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_BOOT, !boot);
-                show(index, 0);
-                focusRow(1);
-            });
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_keep_screen_awake),
-                    I18n.resourceString(SetupActivity.this, R.string.text_no_screensaver_or_sleep_while_presenting), awake, () -> {
-                com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_AWAKE, !awake);
-                show(index, 0);
-                focusRow(2);
-            });
-        }
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
-        dots();
     }
 
     boolean askedLocation;

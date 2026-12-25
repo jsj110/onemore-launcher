@@ -8,7 +8,7 @@
 No Gradle and no runtime libraries. `build.sh` runs `aapt2` (resources + assets) → `javac
 --release 11` against `android.jar` (API 34) → `d8` (min API 24) → `zipalign` → `apksigner` (local debug key, or the private release key via
 `RELEASE_KEYSTORE`).
-Fonts (Inter, OFL) and the Presentation web app are plain assets; the QR encoder is vendored
+Fonts (Inter, OFL) are plain assets; the QR encoder is vendored
 source (Nayuki, MIT) under `src/io/nayuki/qrcodegen`.
 
 ## Code map
@@ -32,20 +32,15 @@ source (Nayuki, MIT) under `src/io/nayuki/qrcodegen`.
 | `WeatherView.java`, `WeatherIcons.java` | Weather overview card and forecast panel (drawn in code), multicolour weather icons |
 | `Clicks.java` | Navigation sounds (Android TV system sound effects at 60%) |
 | `Maintenance.java` | OneMore: Free memory, Full maintenance, protected apps and VPN detection |
+| `BootReceiver.java` | Opens OneMore when the TV starts |
+| `RemovedFeatures.java` | OneMore: clears what removed features left on the TV |
 | `NetworkWidget.java` | OneMore: Network tile and its details panel |
 | `PowerService.java` | Accessibility service the user turns on: sleep (Power Off / Sleep Timer) where device admin is unavailable; Force stop for Clean |
 | `AirPlayGuard.java` | Keeps the AirPlay receiver app visible: mDNS check, restart via its settings / start-up receivers |
-| `Glyphs.java` | Line glyphs drawn in code (Control Center, Presentation tile, inputs, refresh) |
+| `Glyphs.java` | Line glyphs drawn in code (Control Center, inputs, refresh) |
 | `Ui.java` | Resolution-based sizing (960×540 design grid), fonts |
 | `I18n.java` | Languages: active language, Android resource lookup, legacy error compatibility, date formats, reading direction (`isRtl`, `wrap`, `applyDirection`) |
 | `I18nHe.java` | Hebrew: compatibility patterns for strings built with values |
-| `present/Presenter.java` | Presentation entry point: settings, server lifecycle, player bridge, boot start |
-| `present/AdminServer.java` | HTTP server (port 8080), API, streaming multipart uploads |
-| `present/Repo.java`, `Model.java`, `Pairing.java` | SQLite storage, slide model & validation, pairing tokens |
-| `present/PresentationActivity.java` | Full-screen player (images, MediaPlayer video, WebView with auto-scroll) |
-| `present/PresentIcon.java` | The Presentation tile icon (drawn in code; `assets/present/icon.svg` is the same design) |
-| `present/LegacyCss.java`, `Qr.java`, `Net.java` | `@layer` unwrapping for old WebViews, QR bitmaps, LAN URLs |
-| `assets/present/` | Browser admin app (`index.html`, `app.css`, `app.js`) |
 
 ## Localization
 
@@ -72,12 +67,6 @@ The error index reuses existing UI resources where compatible. The legacy Turkis
 translated only the keys in `legacy_error_turkish_keys`; all other indexed Turkish error lookups
 deliberately use the English resource value even if the corresponding UI string is translated.
 Hebrew lookups use their own index and, when needed, the English value of the error resource.
-Presentation validation uses Android resources for both localized web responses and English
-internal errors; the server retains legacy translation for other runtime exception messages.
-The Presentation web panel's Hebrew and Polish translations are Android strings as well: the server
-prepends their resource-backed dictionaries to `app.js`, including when the page initially uses the
-browser's language before receiving the TV language. The English web text remains the lookup key
-and fallback.
 Search action keywords are stored in the language resource files, but are combined across all
 supported languages so a search can still match keywords from a different UI language. Keep
 `search_keywords_*` values lowercase and separate the search terms with spaces.

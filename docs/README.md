@@ -21,8 +21,6 @@ Interface Guidelines, then tuned to run at 60 fps on a low-end Mali-450 GPU.
 - **[Features](features.md)** — everything OneMore Launcher does: setup, Home, carousel, weather, Control
   Center, profiles, inputs, search, screensaver, AirPlay guard, settings, permissions.
 - **[Install and set up](install.md)** — make it the home screen, one-time permissions, undo.
-- **[Presentation mode](presentation.md)** — sending content from a browser, the TV player,
-  start on boot, and the web API.
 - **[Architecture](architecture.md)** — code map, build, design decisions and performance notes.
 - **[Contributing](../CONTRIBUTING.md)** — workflow, code style, design/performance/permission
   rules, testing and pull requests.
@@ -36,5 +34,4 @@ Interface Guidelines, then tuned to run at 60 fps on a low-end Mali-450 GPU.
 | Search | Apps, settings and inputs instantly; movies and shows on every service in India with Open / Get; Hindi keyboard, dictation; hold Back to open |
 | Profiles | Up to 3, unique emoji avatars; separate layout, background and history; picker on wake |
 | Control Center | Sleep, Wi-Fi, Do Not Disturb, audio, sleep timer, Bluetooth, accessibility, settings, search |
-| Presentation | Browser upload of images/videos/webpages, looping full-screen playback, start on boot |
 | Settings | A page per section, opened from the gear in Control Center; first-time setup pages |

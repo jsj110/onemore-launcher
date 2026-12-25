@@ -119,7 +119,7 @@ Open any screen without clicking through the UI:
 
 | Command | Opens |
 |---|---|
-| `adb shell am start -n com.jsj110.onemore/com.techgenius.tvoslauncher.MainActivity --es panel cc` | Control Center (`inputs`, `weather`, `present` also work) |
+| `adb shell am start -n com.jsj110.onemore/com.techgenius.tvoslauncher.MainActivity --es panel cc` | Control Center (`inputs`, `weather` also work) |
 | `adb shell am start -n com.jsj110.onemore/com.techgenius.tvoslauncher.MainActivity --es panel search --es q panchayat` | Search, with a query typed in |
 | `adb shell am start -n com.jsj110.onemore/com.techgenius.tvoslauncher.MainActivity --ez pick_profile true` | Profile switcher |
 | `adb shell am start -n com.jsj110.onemore/com.techgenius.tvoslauncher.SettingsActivity --es page "Top Shelf"` | A Settings page by its title |

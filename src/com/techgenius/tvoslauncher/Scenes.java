@@ -127,10 +127,8 @@ public final class Scenes {
         photo("sk-saskatoon-skyline-at-dusk.jpg", R.string.wallpaper_sk_saskatoon_skyline_at_dusk),
         photo("sk-bengough-grain-elevator.jpg", R.string.wallpaper_sk_bengough_grain_elevator),
         photo("sk-prairie-road-and-big-sky.jpg", R.string.wallpaper_sk_prairie_road_and_big_sky),
-        photo("sk-golden-fields-at-sunset.jpg", R.string.wallpaper_sk_golden_fields_at_sunset),
         photo("sk-winter-hills-and-spruces.jpg", R.string.wallpaper_sk_winter_hills_and_spruces),
         photo("sk-autumn-on-the-river.jpg", R.string.wallpaper_sk_autumn_on_the_river),
-        photo("sk-pinehouse-lake.jpg", R.string.wallpaper_sk_pinehouse_lake),
         new Spec("night", R.string.scene_night,
                 "backgrounds/scene-night.jpg", "backgrounds/scene-night-glass.jpg", "backgrounds/scene-night-fg.webp",
                 false, false, false,
@@ -140,22 +138,7 @@ public final class Scenes {
                 "backgrounds/scene-golden.jpg", "backgrounds/scene-golden-glass.jpg", "backgrounds/scene-golden-fg.webp",
                 false, false, false,
                 76f, 195f, 0f,
-                53f, 0f, false),
-        new Spec("water", R.string.scene_waterline,
-                "backgrounds/scene-water.jpg", "backgrounds/scene-water-glass.jpg", null,
-                true, false, false,
-                134f, 210f, 0f,
-                108f, 0f, false),
-        new Spec("fog", R.string.scene_fog,
-                "backgrounds/scene-fog.jpg", "backgrounds/scene-fog-glass.jpg", "backgrounds/scene-fog-fg.webp",
-                false, true, true,
-                86f, 235f, 48f,
-                58f, 52f, true),
-        new Spec("dawn", R.string.scene_rainforest_dawn,
-                "backgrounds/scene-dawn.jpg", "backgrounds/scene-dawn-glass.jpg", "backgrounds/scene-dawn-fg.webp",
-                false, false, false,
-                115f, 200f, 0f,
-                88f, 0f, false)
+                53f, 0f, false)
     };
 
     public static final Spec CUSTOM_SPEC = new Spec(
@@ -243,6 +226,17 @@ public final class Scenes {
         return 0;
     }
 
+    /** One of the Saskatchewan photos, which are listed under their own heading. */
+    static boolean isSaskatchewan(String id) {
+        return id != null && id.startsWith("photo:sk-");
+    }
+
+    /** A background that comes with the Night Scenes look, not one of the user's own. */
+    static boolean isBuiltInScene(String id) {
+        for (Spec s : ALL) if (s.id.equals(id)) return true;
+        return false;
+    }
+
     public static boolean isCustomId(String id) {
         if (id == null) return false;
         String base = baseSceneId(id);
@@ -306,17 +300,16 @@ public final class Scenes {
         new ClassicWallpaper("sk-saskatoon-skyline-at-dusk.jpg", R.string.wallpaper_sk_saskatoon_skyline_at_dusk),
         new ClassicWallpaper("sk-bengough-grain-elevator.jpg", R.string.wallpaper_sk_bengough_grain_elevator),
         new ClassicWallpaper("sk-prairie-road-and-big-sky.jpg", R.string.wallpaper_sk_prairie_road_and_big_sky),
-        new ClassicWallpaper("sk-golden-fields-at-sunset.jpg", R.string.wallpaper_sk_golden_fields_at_sunset),
         new ClassicWallpaper("sk-winter-hills-and-spruces.jpg", R.string.wallpaper_sk_winter_hills_and_spruces),
         new ClassicWallpaper("sk-autumn-on-the-river.jpg", R.string.wallpaper_sk_autumn_on_the_river),
-        new ClassicWallpaper("sk-pinehouse-lake.jpg", R.string.wallpaper_sk_pinehouse_lake),
         new ClassicWallpaper("tessellated-pavement.jpg", R.string.scene_photo_tessellated),
         new ClassicWallpaper("albury-storm.jpg", R.string.wallpaper_albury_storm),
         new ClassicWallpaper("aresquiers-beach.jpg", R.string.wallpaper_aresquiers_beach)
     };
 
-    /** A photo picked earlier that is no longer in the app. */
+    /** A photo or scene picked earlier that is no longer in the app. */
     private static boolean isRemovedPhoto(String id) {
+        if (id.equals("water") || id.equals("fog") || id.equals("dawn")) return true;
         if (!id.startsWith("photo:")) return false;
         for (ClassicWallpaper row : CLASSIC_PHOTOS) {
             if (id.equals("photo:" + row.id)) return false;
@@ -509,7 +502,7 @@ public final class Scenes {
     }
 
     public static List<String> getSceneOrder(Context c) {
-        String raw = prefs(c).getString("scene_order", "night,golden,water,fog,dawn,custom,custom_2,custom_3,custom_4,custom_5,folder_shuffle,reddit_wall");
+        String raw = prefs(c).getString("scene_order", "night,golden,custom,custom_2,custom_3,custom_4,custom_5,folder_shuffle,reddit_wall");
         List<String> out = new ArrayList<>();
         for (String part : raw.split(",")) {
             String p = part.trim();
@@ -607,13 +600,13 @@ public final class Scenes {
                 return customOnly;
             }
         }
-        if (enabled.isEmpty()) enabled.add("night");
+        if (enabled.isEmpty()) enabled.add(DEFAULT_PHOTO);
         // Order according to scene_order
         List<String> ordered = new ArrayList<>();
         for (String id : getSceneOrder(c)) {
             if (enabled.contains(id)) ordered.add(id);
         }
-        if (ordered.isEmpty()) ordered.add("night");
+        if (ordered.isEmpty()) ordered.add(DEFAULT_PHOTO);
         return ordered;
     }
 
@@ -914,7 +907,7 @@ public final class Scenes {
                 enabled.add(p);
             }
         }
-        if (enabled.isEmpty()) enabled.add("night");
+        if (enabled.isEmpty()) enabled.add(DEFAULT_PHOTO);
         return enabled;
     }
 

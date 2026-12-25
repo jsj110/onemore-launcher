@@ -7,7 +7,7 @@ OneMore Launcher is based on **[tvOS Launcher](https://github.com/techgenius1/tv
 
 techgenius designed and wrote most of this app: the home screen and its Classic and Night Scenes looks, the dock,
 Control Panel, Recent Apps, the button mapper, the widgets, setup, the built-in ADB connection, profiles, app lock,
-Presentation mode and more. OneMore Launcher renames the app and changes some features. [CHANGES.md](CHANGES.md) lists
+Presentation mode (removed in OneMore 1.1.5) and more. OneMore Launcher renames the app and changes some features. [CHANGES.md](CHANGES.md) lists
 every change.
 
 techgenius did not make or endorse this version, so please don't report its problems to them.
@@ -32,7 +32,8 @@ techgenius did not make or endorse this version, so please don't report its prob
 | QR Code generator | Project Nayuki | QR codes, MIT License (`src/io/nayuki/qrcodegen`) |
 | Open-Meteo, MET Norway, wttr.in | | Weather data |
 
-The original documents also say that Presentation mode was ported from PB Marketer TV (`pb-marketer-tv`).
+The original documents also say that Presentation mode was ported from PB Marketer TV (`pb-marketer-tv`). OneMore 1.1.5
+and later do not include it.
 
 ## Added in OneMore Launcher
 
@@ -41,18 +42,16 @@ The original documents also say that Presentation mode was ported from PB Market
 
 ## Saskatchewan wallpapers
 
-The photographers did not make or endorse this app. The photos were cropped and made smaller, and all but Pinehouse Lake
-were darkened at the top and bottom for the home screen.
+The photographers did not make or endorse this app. The photos were cropped, made
+smaller and darkened at the top and bottom for the home screen.
 
 | Photo | Photographer | Licence |
 |---|---|---|
 | [Saskatoon skyline at dusk](https://www.pexels.com/photo/building-photography-2609257/) | Sarath SunilDutt, on Pexels | [Pexels License](https://www.pexels.com/license/) |
 | [Bengough grain elevator](https://www.pexels.com/photo/an-old-factory-under-red-sky-11839783/) | Bryan Smith, on Pexels | [Pexels License](https://www.pexels.com/license/) |
 | [Prairie road and big sky](https://www.pexels.com/photo/saskatchewan-prairie-road-under-dramatic-sky-38932991/) | Jola Kedra, on Pexels | [Pexels License](https://www.pexels.com/license/) |
-| [Golden fields at sunset](https://www.pexels.com/photo/golden-prairie-landscape-in-saskatchewan-at-sunset-40300134/) | Luka Franzi, on Pexels | [Pexels License](https://www.pexels.com/license/) |
 | [Winter hills and spruces](https://www.pexels.com/photo/winter-landscape-in-saskatchewan-with-rolling-hills-35740170/) | Jola Kedra, on Pexels | [Pexels License](https://www.pexels.com/license/) |
 | [Autumn on the river](https://www.pexels.com/photo/trees-by-the-lake-during-autumn-9991328/) | Maryam Samadi, on Pexels | [Pexels License](https://www.pexels.com/license/) |
-| [Pinehouse Lake](https://unsplash.com/photos/the-aurora-bore-is-reflected-in-the-water-at-night-mGY-pzwunLs) | Dre Erwin, on Unsplash | [Unsplash License](https://unsplash.com/license) |
 
 ## Check before sharing the app
 

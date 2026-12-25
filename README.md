@@ -2,7 +2,7 @@
 
 <img src="res/drawable-nodpi/banner.webp" alt="OneMore" width="480">
 
-A home screen for Android TV and Google TV boxes, version 1.1.0.
+A home screen for Android TV and Google TV boxes, version 1.1.6.
 
 > **For Android TV and Google TV only.** Amazon Fire TV isn't supported: Amazon blocks the on-device ADB connection that
 > maintenance, restart and other features need.
@@ -18,7 +18,7 @@ A home screen for Android TV and Google TV boxes, version 1.1.0.
 - **Network widget:** connection type, Wi-Fi generation and band, VPN state, and local and public IP address.
 - **Restart and broom buttons** at the top of the home screen.
 - **Recent Apps works in Secure Mode.**
-- **Seven Saskatchewan photos**, with the Saskatoon skyline as the standard background.
+- **Five Saskatchewan photos**, with the Saskatoon skyline as the standard background.
 - **A simpler start:** only the Maintenance, Network and Weather widgets show at first. Turn on the others in Home settings.
 
 It is English only and does not check for updates. For the features that come from tvOS Launcher, see
@@ -32,7 +32,7 @@ It is English only and does not check for updates. For the features that come fr
 | BuzzTV G Series | 14 | Yes | Works | Works | Works |
 | onn. Full HD Streaming Device | 14 | Yes | Works | Works | Works |
 
-Checked in December 2026. Version 1.1.0 installs and starts on all three. The restart button was tried with ADB left on
+Checked in December 2026. Version 1.1.6 installs and starts on all three. The restart button was tried with ADB left on
 (Persistent ADB Mode), not in Secure Mode.
 
 ## Build
@@ -46,7 +46,7 @@ Needs JDK 17 or later and the Android SDK (`build-tools;34.0.0` and `platforms;a
 powershell -ExecutionPolicy Bypass -File .\build.ps1    # Windows
 ```
 
-The app is saved as `build/OneMore-Launcher-v1.1.0.apk`, with the version in the name. The first build creates `debug.keystore`. Keep a copy: updates only install
+The app is saved as `build/OneMore-Launcher-v1.1.6.apk`, with the version in the name. The first build creates `debug.keystore`. Keep a copy: updates only install
 if they are signed with the same key. Never publish it.
 
 ## Install

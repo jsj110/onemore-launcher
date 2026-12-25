@@ -27,11 +27,9 @@ covers how to work on it; to set up your machine first, see
 AndroidManifest.xml      package com.techgenius.tvoslauncher (installed as com.jsj110.onemore), activities/services/receivers
 build.sh                 the whole build (aapt2 → javac → d8 → zipalign → apksigner)
 src/com/techgenius/tvoslauncher/   the launcher (≈9,400 lines of Java)
-src/com/techgenius/tvoslauncher/present/   Presentation mode: HTTP server, player, storage
 src/io/nayuki/qrcodegen/ vendored QR encoder (MIT)
 res/                     manifest resources: icons, device-admin and accessibility XML, strings
 assets/fonts/            Inter (OFL)
-assets/present/          the browser admin app for Presentation (HTML/CSS/JS)
 docs/                    user and developer documentation, screenshots
 ```
 

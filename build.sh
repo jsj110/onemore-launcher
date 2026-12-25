@@ -4,8 +4,8 @@
 set -euo pipefail
 
 # Raise both for every release. The version name also goes into the file name.
-VERSION_CODE="${VERSION_CODE:-10}"
-VERSION_NAME="${VERSION_NAME:-1.1.0}"
+VERSION_CODE="${VERSION_CODE:-16}"
+VERSION_NAME="${VERSION_NAME:-1.1.6}"
 APK="build/OneMore-Launcher-v$VERSION_NAME.apk"
 cd "$(dirname "$0")"
 

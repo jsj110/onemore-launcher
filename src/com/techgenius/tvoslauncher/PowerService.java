@@ -20,7 +20,6 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-import com.techgenius.tvoslauncher.present.BootReceiver;
 
 import java.util.ArrayList;
 import java.util.List;

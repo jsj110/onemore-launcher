@@ -10,7 +10,7 @@ Everything OneMore Launcher does, by area. For how the code is organised see
 - [Home screen](#home-screen) · [Remote controls](#remote-controls)
 - [Status row](#status-row) · [Search](#search) · [Carousel (top shelf)](#carousel-top-shelf) · [Idle full-screen carousel](#idle-full-screen-carousel)
 - [Weather](#weather) · [Control Center](#control-center) · [Profiles](#profiles) · [Inputs](#inputs)
-- [Presentation mode](#presentation-mode) · [Screensaver](#screensaver) · [AirPlay](#airplay-with-the-airplay-server-app)
+- [Screensaver](#screensaver) · [AirPlay](#airplay-with-the-airplay-server-app)
 - [Navigation sounds](#navigation-sounds) · [Settings](#settings) · [Permissions](#permissions) · [Display scaling](#display-scaling)
 
 ## First-time setup
@@ -23,18 +23,17 @@ goes back):
 3. **Choose a look**: the background, previewed live behind the page.
 4. **Your Home Screen** (this profile): Recommendations, News and Continue Watching on/off.
 5. **Weather**: use my location (shows the detected city), choose a city, or don't show weather.
-6. **Presentation** (whole TV): use Presentation; if on, *Start with the TV* and *Keep Screen Awake*.
-7. **Finish Setting Up**: Android's location prompt appears at once; make OneMore Launcher the home screen and
+6. **Finish Setting Up**: Android's location prompt appears at once; make OneMore Launcher the home screen and
    allow whatever else the TV supports (each ticks when done; unsupported ones are left out).
-8. **You're All Set** → Home.
+7. **You're All Set** → Home.
 
 Settings → Home → **Run setup again** repeats it. If Home is pressed mid-way, setup resumes.
 
 | | | |
 |---|---|---|
 | ![Welcome](images/setup-0.jpg) | ![Profile](images/setup-1.jpg) | ![Look](images/setup-2.jpg) |
-| ![Home Screen](images/setup-3.jpg) | ![Weather](images/setup-4.jpg) | ![Presentation](images/setup-5.jpg) |
-| ![Finish](images/setup-6.jpg) | ![Done](images/setup-7.jpg) | |
+| ![Home Screen](images/setup-3.jpg) | ![Weather](images/setup-4.jpg) | ![Finish](images/setup-6.jpg) |
+| ![Done](images/setup-7.jpg) | | |
 
 ## Home screen
 
@@ -217,11 +216,6 @@ or switched off (Settings → Inputs).
 
 ![Input picker](images/inputs-picker.jpg)
 
-## Presentation mode
-
-Send images, videos and webpages from any browser on the same Wi-Fi and play them full screen in a
-loop, optionally starting with the TV (signage). See **[presentation.md](presentation.md)**.
-
 ## Screensaver
 
 OneMore Launcher never holds the screen on, so the TV's own screensaver (e.g. Aerial Views) starts after the
@@ -252,7 +246,7 @@ Back, at 60% of the normal level. Settings → Home → Navigation sounds.
 ## Settings
 
 Opened from the gear in Control Center. A main list opens a page per section (Back returns):
-Profiles, Top Shelf, Presentation, Inputs, Weather, Continue Watching, Home, Permissions, About, and
+Profiles, Top Shelf, Inputs, Weather, Continue Watching, Home, Permissions, About, and
 the TV's own settings.
 
 **Language**: OneMore Launcher is English only.

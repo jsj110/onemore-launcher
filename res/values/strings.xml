@@ -103,14 +103,12 @@
     <string name="text_add_custom_subreddit" formatted="false">"Add custom subreddit…"</string>
     <string name="text_add_favorite_football_team_0ba5b6" formatted="false">"Add favorite football team…"</string>
     <string name="text_add_favorite_football_team_56b172" formatted="false">"Add Favorite Football Team"</string>
-    <string name="text_add_images_videos_or_webpages_from_a_pho" formatted="false">"Add images, videos or webpages from a phone or computer on the same Wi-Fi."</string>
     <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ Add New Button to Remap…"</string>
     <string name="text_add_new_button_to_remap_e322f7" formatted="false">"Add new button to remap"</string>
     <string name="text_add_new_wallpaper" formatted="false">"Add new wallpaper…"</string>
     <string name="text_add_subreddit" formatted="false">"Add Subreddit"</string>
     <string name="text_add_user" formatted="false">"Add User"</string>
     <string name="text_added_custom_wallpaper_s" formatted="false">"Added custom wallpaper #%s."</string>
-    <string name="text_adds_a_presentation_card_to_home" formatted="false">"Adds a Presentation card to Home"</string>
     <string name="text_advanced_981d59" formatted="false">"Advanced ›"</string>
     <string name="text_advanced_e7d42a" formatted="false">"Advanced"</string>
     <string name="text_align_center" formatted="false">"Center"</string>
@@ -356,7 +354,6 @@
     <string name="text_default_home_screen_3e8523" formatted="false">"Default Home Screen"</string>
     <string name="text_default_home_screen_57e442" formatted="false">"Default home screen"</string>
     <string name="text_default_launcher_setup_tcl_philips_googl" formatted="false">"DEFAULT LAUNCHER SETUP (TCL / PHILIPS / GOOGLE TV)"</string>
-    <string name="text_default_playlist_cannot_be_deleted" formatted="false">"Default playlist cannot be deleted"</string>
     <string name="text_default_screen_off" formatted="false">"Default (Screen Off)"</string>
     <string name="text_default_wallpaper_clock_alignment" formatted="false">"Default wallpaper clock alignment"</string>
     <string name="text_delete" formatted="false">"Delete"</string>
@@ -439,7 +436,6 @@
     <string name="text_enabling_adb_debugging" formatted="false">"Enabling ADB debugging…"</string>
     <string name="text_enabling_adb_debugging_and_switching_to" formatted="false">"Enabling ADB debugging and switching to Persistent ADB Mode…"</string>
     <string name="text_enabling_package" formatted="false">"Enabling Package…"</string>
-    <string name="text_endpoint_not_found" formatted="false">"Endpoint not found"</string>
     <string name="text_enter_android_key_code" formatted="false">"Enter Android Key Code"</string>
     <string name="text_enter_any_club_or_national_team" formatted="false">"Enter any club or national team…"</string>
     <string name="text_exact_model_code_match" formatted="false">"Exact model code match"</string>
@@ -520,7 +516,6 @@
     <string name="text_humidity" formatted="false">"Humidity "</string>
     <string name="text_i_understand_open_manual_debloat" formatted="false">"I Understand — Open Manual Debloat"</string>
     <string name="text_images" formatted="false">"images"</string>
-    <string name="text_images_videos_and_webpages_sent_from_any" formatted="false">"Images, videos and webpages sent from any phone or computer on the same Wi-Fi. For everyone on this TV."</string>
     <string name="text_in_control_center_needs_location_access" formatted="false">"In Control Center (needs location access)"</string>
     <string name="text_included_in_rotation" formatted="false">"Included in rotation"</string>
     <string name="text_indigo" formatted="false">"Indigo"</string>
@@ -540,7 +535,6 @@
     <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"Keep Alive (Auto-repair Accessibility)"</string>
     <string name="text_keep_alive_disabled" formatted="false">"Keep Alive disabled."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Keep Alive enabled."</string>
-    <string name="text_keep_screen_awake" formatted="false">"Keep Screen Awake"</string>
     <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"Keeps network ADB enabled for CleanYourTV debloating (Note: leaves port 5555 open on LAN)"</string>
     <string name="text_key" formatted="false">"Key: "</string>
     <string name="text_l" formatted="false">"L:"</string>
@@ -585,8 +579,6 @@
     <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"Map any button on your remote with Single Tap (1x), Double Tap (2x) and Triple Tap (3x) actions — open the Control Panel, Recent Apps Switcher, or any app."</string>
     <string name="text_matching_models_for" formatted="false">"MATCHING MODELS FOR "</string>
     <string name="text_matching_places" formatted="false">"Matching places"</string>
-    <string name="text_media_file_is_missing_for_slide" formatted="false">"Media file is missing for slide"</string>
-    <string name="text_media_item_not_found" formatted="false">"Media item not found"</string>
     <string name="text_memory" formatted="false">"Memory"</string>
     <string name="text_menu_button" formatted="false">"Menu Button"</string>
     <string name="text_min_0240eb" formatted="false">" min"</string>
@@ -628,7 +620,6 @@
     <string name="text_no_apps_to_close" formatted="false">"No apps to close"</string>
     <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"No changelog text provided for this release."</string>
     <string name="text_no_disabled_packages_have_been_recorded" formatted="false">"No disabled packages have been recorded by CleanYourTV yet."</string>
-    <string name="text_no_enabled_slides_in_the_active_playlist" formatted="false">"No enabled slides in the active playlist"</string>
     <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"No hidden apps. Hold OK on any app on the home screen dock and choose Hide."</string>
     <string name="text_no_images_in_this_folder_open_a_subfolde" formatted="false">"No images in this folder (open a subfolder below)"</string>
     <string name="text_no_keep_all" formatted="false">"No, Keep All"</string>
@@ -638,7 +629,6 @@
     <string name="text_no_recent_apps_yet" formatted="false">"No recent apps yet"</string>
     <string name="text_no_results" formatted="false">"No results"</string>
     <string name="text_no_saved_disabled_app_backup_was_found_a" formatted="false">"No saved disabled-app backup was found, and no TV model is selected yet. Choose a TV model first if you want to restore by model profile."</string>
-    <string name="text_no_screensaver_or_sleep_while_presenting" formatted="false">"No screensaver or sleep while presenting"</string>
     <string name="text_no_settings_backup_json_found_in_this_fo" formatted="false">"No settings backup (.json) found in this folder"</string>
     <string name="text_no_stock_android_tv_google_tv_launcher_p" formatted="false">"No stock Android TV / Google TV launcher packages were detected on this TV."</string>
     <string name="text_no_stock_android_tv_google_tv_oem_launch" formatted="false">"No stock Android TV / Google TV / OEM launcher packages were detected on this TV."</string>
@@ -664,7 +654,6 @@
     <string name="text_not_signed_in" formatted="false">"Not signed in"</string>
     <string name="text_not_streaming_right_now" formatted="false">"Not streaming right now."</string>
     <string name="text_nothing_to_continue_yet" formatted="false">"Nothing to continue yet"</string>
-    <string name="text_nothing_to_present_yet" formatted="false">"Nothing to present yet"</string>
     <string name="text_notifications_83" formatted="false">"Notifications (83)"</string>
     <string name="text_now" formatted="false">"Now"</string>
     <string name="status_off" formatted="false">"Off"</string>
@@ -697,7 +686,6 @@
     <string name="text_open_developer_options_and_turn_on_usb_d_c22f55" formatted="false">"Open Developer Options and turn on USB Debugging / Network Debugging to complete switching to Persistent ADB Mode."</string>
     <string name="text_open_developer_options" formatted="false">"Open Developer Options…"</string>
     <string name="text_open_developer_options_tv_settings" formatted="false">"Open Developer Options / TV Settings…"</string>
-    <string name="text_open_on_a_phone_or_computer_on_the_same" formatted="false">"Open on a phone or computer on the same Wi-Fi:\n\n"</string>
     <string name="text_open_settings" formatted="false">"Open Settings"</string>
     <string name="text_open_system_file_picker" formatted="false">"Open System File Picker…"</string>
     <string name="text_open_system_selector_if_supported_by_tv" formatted="false">"Open system selector (if supported by TV) ›"</string>
@@ -714,13 +702,9 @@
     <string name="text_pair_now" formatted="false">"Pair now"</string>
     <string name="text_pair_repair_adb_connection" formatted="false">"Pair / Repair ADB connection"</string>
     <string name="text_pair_repair_adb" formatted="false">"Pair / Repair ADB"</string>
-    <string name="text_pair_with_the_tv_pin_first" formatted="false">"Pair with the TV PIN first"</string>
     <string name="text_paired" formatted="false">" paired"</string>
     <string name="text_paired_adb_enabled" formatted="false">"Paired · ADB Enabled"</string>
-    <string name="text_pairing_code_146fc7" formatted="false">"Pairing code\n"</string>
-    <string name="text_pairing_code_216a41" formatted="false">"PAIRING CODE"</string>
     <string name="text_pause" formatted="false">"Pause"</string>
-    <string name="text_paused" formatted="false">"Paused"</string>
     <string name="text_people_3a2eb8" formatted="false">"People"</string>
     <string name="text_people_c31d4d" formatted="false">"PEOPLE"</string>
     <string name="text_permission_status" formatted="false">"PERMISSION STATUS"</string>
@@ -730,10 +714,8 @@
     <string name="text_persistent_adb_setup" formatted="false">"Persistent ADB Setup"</string>
     <string name="text_pictures" formatted="false">"Pictures"</string>
     <string name="text_pink" formatted="false">"Pink"</string>
-    <string name="text_play_as_soon_as_the_tv_turns_on_signage" formatted="false">"Play as soon as the TV turns on (signage)"</string>
     <string name="text_play" formatted="false">"Play"</string>
     <string name="text_play_pause" formatted="false">"Play / Pause"</string>
-    <string name="text_playing" formatted="false">"Playing"</string>
     <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Please allow 'Install unknown apps' for OneMore Launcher."</string>
     <string name="text_please_download_cleanyourtv_first_it_wil" formatted="false">"Please download CleanYourTV first. It will download the latest release to your Download folder and extract the TV profiles."</string>
     <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Please enable USB Debugging / Network Debugging in Developer Options, then return here to run this step."</string>
@@ -759,13 +741,7 @@
     <string name="text_preparing_qr_code" formatted="false">"Preparing QR code…"</string>
     <string name="text_preparing_to_clean_up_unnecessary_files" formatted="false">"Preparing to clean up unnecessary files…"</string>
     <string name="text_preparing_uninstall" formatted="false">"Preparing Uninstall…"</string>
-    <string name="text_presentation" formatted="false">"Presentation"</string>
-    <string name="text_presentation_address_qr_code" formatted="false">"Presentation address &amp; QR code"</string>
-    <string name="text_presentation_isn_t_on_screen" formatted="false">"Presentation isn’t on screen"</string>
-    <string name="text_presentation_isn_t_on_screen_start_it_fr" formatted="false">"Presentation isn’t on screen. Start it from the TV or turn on “Start on boot”."</string>
-    <string name="text_presentation_mode" formatted="false">"Presentation mode"</string>
-    <string name="text_presentation_system" formatted="false">"PRESENTATION &amp; SYSTEM"</string>
-    <string name="text_press_back_again_to_exit" formatted="false">"Press Back again to exit"</string>
+    <string name="text_system_section" formatted="false">"SYSTEM"</string>
     <string name="text_press_ok_to_include_releases_from_this_c" formatted="false">"Press OK to include releases from this country"</string>
     <string name="text_press_ok_to_select_this_city" formatted="false">"Press OK to select this city"</string>
     <string name="text_press_ok_to_select_this_country" formatted="false">"Press OK to select this country"</string>
@@ -878,7 +854,6 @@
     <string name="text_scan_installed_apps" formatted="false">"Scan Installed Apps"</string>
     <string name="text_scan_installed_system_apps_to_find_match" formatted="false">"🔍 Scan Installed System Apps to Find Matching Model"</string>
     <string name="text_scan_installed_system_apps_via_adb" formatted="false">"🔍 Scan Installed System Apps via ADB"</string>
-    <string name="text_scan_the_code_or_open_this_address_on_a" formatted="false">"Scan the code or open this address on a phone or computer on the same Wi-Fi."</string>
     <string name="text_scan_with_your_phone_and_approve" formatted="false">"Scan with your phone and approve."</string>
     <string name="text_scanning_tv_system_apps" formatted="false">"Scanning TV System Apps…"</string>
     <string name="text_scenes" formatted="false">"SCENES"</string>
@@ -924,8 +899,6 @@
     <string name="text_send_key_code_566257" formatted="false">"Send Key Code…"</string>
     <string name="text_send_key_code_fb16e1" formatted="false">"Send Key Code"</string>
     <string name="text_send_key_code_remote_media_system" formatted="false">"Send Key Code (Remote / Media / System)…"</string>
-    <string name="text_send_to_this_tv_535246" formatted="false">"Send to this TV"</string>
-    <string name="text_send_to_this_tv_f2720f" formatted="false">"Send to this TV"</string>
     <string name="text_series" formatted="false">"Series"</string>
     <string name="text_set_as_default" formatted="false">"Set as default…"</string>
     <string name="text_set_default_home_launcher" formatted="false">"Set Default Home Launcher"</string>
@@ -963,7 +936,6 @@
     <string name="text_skip_setupwraith" formatted="false">"🛡️ Skip setupwraith"</string>
     <string name="text_skip_this_step" formatted="false">"Skip This Step"</string>
     <string name="text_skip_to_the_next_reddit_wallpaper" formatted="false">"Skip to the next Reddit wallpaper"</string>
-    <string name="text_skipping_this_slide" formatted="false">"Skipping this slide"</string>
     <string name="text_sleep_standby_223" formatted="false">"Sleep / Standby (223)"</string>
     <string name="text_sleep_timer_3ba051" formatted="false">"Sleep Timer"</string>
     <string name="text_sleep_timer_e034d8" formatted="false">"Sleep timer"</string>
@@ -973,7 +945,6 @@
     <string name="text_sources_input_602_scan_757" formatted="false">"Sources / Input (#602 · Scan 757)"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Standard Apple tvOS dock size"</string>
     <string name="text_start" formatted="false">"Start ›"</string>
-    <string name="text_start_with_the_tv" formatted="false">"Start with the TV"</string>
     <string name="text_startup_keep_alive" formatted="false">"STARTUP &amp; KEEP ALIVE"</string>
     <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Step 1 complete: Default home launcher set via ADB!"</string>
     <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Step 1: Set OneMore Launcher as Default via Local ADB"</string>
@@ -1006,7 +977,6 @@
     <string name="text_target_action_application" formatted="false">"TARGET ACTION / APPLICATION"</string>
     <string name="text_teal" formatted="false">"Teal"</string>
     <string name="text_temperature" formatted="false">"Temperature"</string>
-    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv" formatted="false">"That PIN doesn’t match the one on the TV."</string>
     <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"The Home button on the remote will open OneMore Launcher."</string>
     <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"The Home button opens OneMore Launcher"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"This resets look, scenes, clock and language settings back to defaults."</string>
@@ -1034,10 +1004,8 @@
     <string name="text_turn_on_adb_debugging" formatted="false">"Turn On ADB Debugging"</string>
     <string name="text_turn_on_custom_image" formatted="false">"Turn on Custom image"</string>
     <string name="text_turn_on_custom_scene" formatted="false">"Turn on Custom scene"</string>
-    <string name="text_turn_on_first" formatted="false">"Turn on first"</string>
     <string name="text_turn_on_folder_shuffle" formatted="false">"Turn on Folder shuffle"</string>
     <string name="text_turn_on_off_adb" formatted="false">"Turn On / Off ADB"</string>
-    <string name="text_turn_on_presentation_mode_first" formatted="false">"Turn on Presentation mode first"</string>
     <string name="text_turn_the_tv_off_after" formatted="false">"Turn the TV off after"</string>
     <string name="text_turning_on_adb" formatted="false">"Turning On ADB…"</string>
     <string name="text_turning_on_adb_debugging_for_this_troubl" formatted="false">"Turning on ADB debugging for this troubleshooting step…"</string>
@@ -1048,12 +1016,10 @@
     <string name="text_tv_speakers" formatted="false">"TV Speakers"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"OneMore Launcher will launch immediately on system boot."</string>
     <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"OneMore Launcher works best as the home screen. Allow these once; anything this TV doesn't support is skipped."</string>
-    <string name="text_unexpected_server_error" formatted="false">"Unexpected server error"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Uninstall"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"UNINSTALL"</string>
     <string name="text_uninstall_tvos_launcher" formatted="false">"Uninstall OneMore Launcher"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"UNIVERSAL SHORTCUT ACTIONS"</string>
-    <string name="text_unsupported_playback_command" formatted="false">"Unsupported playback command"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Up and down to browse, OK to change, Back to close"</string>
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"Up and down to move, OK when done"</string>
     <string name="text_up" formatted="false">"Up"</string>
@@ -1067,22 +1033,18 @@
     <string name="text_updated" formatted="false">"Updated "</string>
     <string name="text_updates_22906d" formatted="false">"UPDATES"</string>
     <string name="text_updates_3c957c" formatted="false">"Updates"</string>
-    <string name="text_upload_form_field_named_file_is_required" formatted="false">"Upload form field named file is required"</string>
     <string name="text_usb_storage" formatted="false">"USB / Storage"</string>
     <string name="text_use_automatic_location" formatted="false">"Use automatic location"</string>
     <string name="text_use_built_in_android_tv_shortcut" formatted="false">"Use built-in Android TV shortcut"</string>
     <string name="text_use_custom_background" formatted="false">"Use custom background"</string>
     <string name="text_use_folder_shuffle_background" formatted="false">"Use folder shuffle background"</string>
     <string name="text_use_my_location" formatted="false">"Use My Location"</string>
-    <string name="text_use_presentation" formatted="false">"Use Presentation"</string>
     <string name="text_used_clean" formatted="false">"% used  ·  Clean"</string>
     <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Used for the weather on the home screen and local headlines."</string>
     <string name="text_used_recent_apps" formatted="false">"% used · Recent Apps"</string>
     <string name="text_uses_local_adb_to_grant_permissions_and" formatted="false">"Uses local ADB to grant permissions and keeps ADB open"</string>
     <string name="text_version" formatted="false">"Version"</string>
     <string name="text_version_info" formatted="false">"VERSION INFO"</string>
-    <string name="text_video_failed_1_s_2_s" formatted="false">"Video failed: %1$s\n%2$s"</string>
-    <string name="text_video_failed_1_s_media_error_2_d_3_d" formatted="false">"Video failed: %1$s\nMedia error %2$d (%3$d)"</string>
     <string name="text_view_or_filter_the_complete_list_of_supp" formatted="false">"View or filter the complete list of supported TV models"</string>
     <string name="text_voice_input_isn_t_available_on_this_tv" formatted="false">"Voice input isn't available on this TV"</string>
     <string name="text_voice_needs_the_internet" formatted="false">"Voice needs the internet"</string>
@@ -1106,8 +1068,6 @@
     <string name="text_weather_source" formatted="false">"Weather source"</string>
     <string name="text_weather_updating" formatted="false">"Updating…"</string>
     <string name="text_web_series" formatted="false">"Web Series"</string>
-    <string name="text_webpage_failed_to_load_1_s" formatted="false">"Webpage failed to load: %1$s"</string>
-    <string name="text_webpage_slide_is_missing_a_url" formatted="false">"Webpage slide is missing a URL"</string>
     <string name="text_welcome" formatted="false">"Welcome"</string>
     <string name="text_what_appears_at_the_top_of_home_behind_y" formatted="false">"What appears at the top of Home, behind your apps. Choose any, all or none."</string>
     <string name="text_what_you_were_watching_mixed_into_the_ca" formatted="false">"What you were watching, mixed into the carousel"</string>
@@ -1184,8 +1144,6 @@
     <string name="network_online">Online</string>
     <string name="network_no_internet">No internet</string>
     <string name="network_offline">Offline</string>
-    <string name="presentation_video_missing_media">Video slide is missing media</string>
-    <string name="presentation_image_missing_media">Image slide is missing media</string>
     <string name="control_item_memory" formatted="false">"Memory / Recent Apps"</string>
     <string name="control_item_audio" formatted="false">"Audio Output"</string>
     <string name="control_item_ambient" formatted="false">"Ambient Mode / Lock Screen"</string>
@@ -1205,10 +1163,8 @@
     <string name="wallpaper_sk_saskatoon_skyline_at_dusk">"Saskatoon skyline at dusk"</string>
     <string name="wallpaper_sk_bengough_grain_elevator">"Bengough grain elevator"</string>
     <string name="wallpaper_sk_prairie_road_and_big_sky">"Prairie road and big sky"</string>
-    <string name="wallpaper_sk_golden_fields_at_sunset">"Golden fields at sunset"</string>
     <string name="wallpaper_sk_winter_hills_and_spruces">"Winter hills and spruces"</string>
     <string name="wallpaper_sk_autumn_on_the_river">"Autumn on the river"</string>
-    <string name="wallpaper_sk_pinehouse_lake">"Pinehouse Lake"</string>
     <string name="wallpaper_tessellated_pavement" formatted="false">"Tessellated Pavement"</string>
     <string name="wallpaper_grose_valley" formatted="false">"Grose Valley"</string>
     <string name="wallpaper_albury_storm" formatted="false">"Albury Storm"</string>
@@ -1276,16 +1232,6 @@
     <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some" formatted="false">"Amlogic OEM TV Box Home — Caution: disabling may bootloop some boxes; try Set Default + Launch on Boot first"</string>
     <string name="launcher_desc_amazon_oem_tv_home_screen" formatted="false">"Amazon OEM TV Home screen"</string>
     <string name="launcher_desc_amazon_fire_os_home_button_interceptor" formatted="false">"Amazon Fire OS Home button interceptor"</string>
-    <string name="presentation_name_required" formatted="false">"Playlist name is required"</string>
-    <string name="presentation_name_too_long" formatted="false">"Playlist name must be 80 characters or less"</string>
-    <string name="presentation_duplicate_id" formatted="false">"Slide %1$d has a duplicate id"</string>
-    <string name="presentation_invalid_duration" formatted="false">"Slide %1$d duration must be between 1 second and 24 hours"</string>
-    <string name="presentation_negative_order" formatted="false">"Slide %1$d order must not be negative"</string>
-    <string name="presentation_media_required" formatted="false">"Slide %1$d requires a media item"</string>
-    <string name="presentation_invalid_url" formatted="false">"Slide %1$d webpage URL must start with http:// or https://"</string>
-    <string name="presentation_invalid_scroll_speed" formatted="false">"Slide %1$d webpage scroll speed must be between 5 and 1000 pixels per second"</string>
-    <string name="presentation_invalid_wait" formatted="false">"Slide %1$d webpage wait time must be between 0 and 300 seconds"</string>
-    <string name="presentation_type_required" formatted="false">"Slide type is required"</string>
     <string name="remaining_minutes" formatted="false">"%1$s min left"</string>
     <string name="remaining_hours_minutes" formatted="false">"%1$s h %2$s min left"</string>
     <string name="unit_row_one" formatted="false">"row"</string>
@@ -1297,12 +1243,9 @@
     <string name="scene_custom_lock_image" formatted="false">"Custom Lock Image"</string>
     <string name="scene_custom_number" formatted="false">"Custom %1$s"</string>
     <string name="scene_custom_number_fallback" formatted="false">"Custom %1$s"</string>
-    <string name="scene_fog" formatted="false">"Fog"</string>
     <string name="scene_folder_shuffle" formatted="false">"Folder Shuffle"</string>
     <string name="scene_golden_hour" formatted="false">"Golden hour"</string>
     <string name="scene_night" formatted="false">"Night"</string>
-    <string name="scene_rainforest_dawn" formatted="false">"Rainforest dawn"</string>
-    <string name="scene_waterline" formatted="false">"Waterline"</string>
     <string name="scene_gradient_aurora">@string/wallpaper_aurora</string>
     <string name="scene_photo_tessellated">@string/wallpaper_tessellated_pavement</string>
     <string name="cyt_summary_done" formatted="false">"Done (%1$s apps disabled)"</string>
@@ -1375,145 +1318,6 @@
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Remove from dock"</string>
     <string name="language_option_title" formatted="false">"English"</string>
     <string name="language_option_description" formatted="false">"Use OneMore Launcher in English"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f" formatted="false">"Presentation · OneMore Launcher"</string>
-    <string name="presentation_web_pair_with_your_tv_72e248d6" formatted="false">"Pair with your TV"</string>
-    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7" formatted="false">"Enter the 6-digit code shown on the TV."</string>
-    <string name="presentation_web_pairing_code_1c5ea2f7" formatted="false">"Pairing code"</string>
-    <string name="presentation_web_digit_1_ae93e575" formatted="false">"Digit 1"</string>
-    <string name="presentation_web_digit_2_beadac2c" formatted="false">"Digit 2"</string>
-    <string name="presentation_web_digit_3_f8b74e73" formatted="false">"Digit 3"</string>
-    <string name="presentation_web_digit_4_c36fd656" formatted="false">"Digit 4"</string>
-    <string name="presentation_web_digit_5_9d7fe2d6" formatted="false">"Digit 5"</string>
-    <string name="presentation_web_digit_6_a4865e85" formatted="false">"Digit 6"</string>
-    <string name="presentation_web_pair_989da04b" formatted="false">"Pair"</string>
-    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347" formatted="false">"Can’t see the code? On the TV, open Presentation and press ▲ on the remote."</string>
-    <string name="presentation_web_sections_9bae918a" formatted="false">"Sections"</string>
-    <string name="presentation_web_library_dc20b3d5" formatted="false">"Library"</string>
-    <string name="presentation_web_playlist_7af36c50" formatted="false">"Playlist"</string>
-    <string name="presentation_web_forget_this_browser_94e93346" formatted="false">"Forget this browser"</string>
-    <string name="presentation_web_unpair_10be2fd8" formatted="false">"Unpair"</string>
-    <string name="presentation_web_now_playing_on_tv_abe04c28" formatted="false">"Now playing on TV"</string>
-    <string name="presentation_web_connecting_72021eb7" formatted="false">"Connecting…"</string>
-    <string name="presentation_web_previous_slide_bfb54922" formatted="false">"Previous slide"</string>
-    <string name="presentation_web_next_slide_cdc93d1c" formatted="false">"Next slide"</string>
-    <string name="presentation_web_start_over_5eed7e9f" formatted="false">"Start over"</string>
-    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380" formatted="false">"Show the address and code on the TV"</string>
-    <string name="presentation_web_show_code_on_tv_4bb6f289" formatted="false">"Show code on TV"</string>
-    <string name="presentation_web_drop_images_or_videos_here_02e76e67" formatted="false">"Drop images or videos here"</string>
-    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38" formatted="false">"or {link} · uploads go straight to the TV"</string>
-    <string name="presentation_web_choose_files_70deb128" formatted="false">"choose files"</string>
-    <string name="presentation_web_all_a52ace42" formatted="false">"All"</string>
-    <string name="presentation_web_images_be7e2f20" formatted="false">"Images"</string>
-    <string name="presentation_web_videos_c9a96394" formatted="false">"Videos"</string>
-    <string name="presentation_web_add_slide_51dd24ab" formatted="false">"Add Slide"</string>
-    <string name="presentation_web_from_library_b5e37739" formatted="false">"From Library…"</string>
-    <string name="presentation_web_webpage_b1c356d7" formatted="false">"Webpage…"</string>
-    <string name="presentation_web_slides_a0ffe381" formatted="false">"Slides"</string>
-    <string name="presentation_web_drag_to_reorder_ef86a0ed" formatted="false">"Drag to reorder"</string>
-    <string name="presentation_web_slide_settings_430bbbc9" formatted="false">"Slide settings"</string>
-    <string name="presentation_web_no_slides_yet_b0e09084" formatted="false">"No slides yet"</string>
-    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641" formatted="false">"Add images or videos from your Library, or a webpage. Slides play in order and loop."</string>
-    <string name="presentation_web_add_webpage_fff7d0f1" formatted="false">"Add Webpage"</string>
-    <string name="presentation_web_add_from_library_e9a0efb1" formatted="false">"Add from Library"</string>
-    <string name="presentation_web_unsaved_changes_a710c2b9" formatted="false">"Unsaved changes"</string>
-    <string name="presentation_web_revert_0026c505" formatted="false">"Revert"</string>
-    <string name="presentation_web_save_to_tv_46bc0108" formatted="false">"Save to TV"</string>
-    <string name="presentation_web_paired_with_the_tv_2a24e68a" formatted="false">"Paired with the TV"</string>
-    <string name="presentation_web_not_on_screen_797f0f00" formatted="false">"Not on screen"</string>
-    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48" formatted="false">"Open Presentation on the TV, or turn on “Start on boot” in Settings."</string>
-    <string name="presentation_web_nothing_playing_05aed12e" formatted="false">"Nothing playing"</string>
-    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a" formatted="false">"Add slides in Playlist, then Save to TV."</string>
-    <string name="presentation_web_skipping_dc5420d3" formatted="false">"Skipping"</string>
-    <string name="presentation_web_starting_aeed4d26" formatted="false">"Starting"</string>
-    <string name="presentation_web_label_slide_n_of_count_4197ebe9" formatted="false">"{label} · Slide {n} of {count}"</string>
-    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b" formatted="false">"No files yet. Drop images or videos above."</string>
-    <string name="presentation_web_no_images_yet_c397a5b4" formatted="false">"No images yet."</string>
-    <string name="presentation_web_no_videos_yet_1151b358" formatted="false">"No videos yet."</string>
-    <string name="presentation_web_video_d534be82" formatted="false">"Video"</string>
-    <string name="presentation_web_image_1aa4cb0b" formatted="false">"Image"</string>
-    <string name="presentation_web_file_50009ce1" formatted="false">"File"</string>
-    <string name="presentation_web_add_to_playlist_f659f573" formatted="false">"Add to Playlist"</string>
-    <string name="presentation_web_delete_name_3cf8146e" formatted="false">"Delete {name}"</string>
-    <string name="presentation_web_delete_name_8e13216a" formatted="false">"Delete “{name}”?"</string>
-    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104" formatted="false">"It will be removed from the TV, along with any slides that use it."</string>
-    <string name="presentation_web_deleted_b48ff39c" formatted="false">"Deleted"</string>
-    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d" formatted="false">"Only images and videos can be uploaded"</string>
-    <string name="presentation_web_waiting_612ffc5c" formatted="false">"Waiting…"</string>
-    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{pct}% of {size}"</string>
-    <string name="presentation_web_uploaded_3cc3767e" formatted="false">"Uploaded"</string>
-    <string name="presentation_web_upload_failed_6efc5d27" formatted="false">"Upload failed"</string>
-    <string name="presentation_web_name_uploaded_2ba2624a" formatted="false">"{name} uploaded"</string>
-    <string name="presentation_web_n_files_uploaded_862e4840" formatted="false">"{n} files uploaded"</string>
-    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f" formatted="false">"{ok} uploaded, {failed} failed"</string>
-    <string name="presentation_web_n_uploads_failed_54a17745" formatted="false">"{n} uploads failed"</string>
-    <string name="presentation_web_upload_failed_status_08b501ad" formatted="false">"Upload failed ({status})"</string>
-    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b" formatted="false">"Upload failed. Check the TV is on and on the same network."</string>
-    <string name="presentation_web_webpage_dccfc4ad" formatted="false">"Webpage"</string>
-    <string name="presentation_web_missing_file_693f5909" formatted="false">"Missing file"</string>
-    <string name="presentation_web_slide_n_title_beab46ed" formatted="false">"Slide {n}: {title}"</string>
-    <string name="presentation_web_on_tv_7001d394" formatted="false">"On TV"</string>
-    <string name="presentation_web_scroll_291873e3" formatted="false">"Scroll"</string>
-    <string name="presentation_web_no_address_yet_7a908fce" formatted="false">"No address yet"</string>
-    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b" formatted="false">"Shown on the TV as a 1920-px-wide page"</string>
-    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30" formatted="false">"Shown on the TV as a 1920-px-wide page, scrolling down"</string>
-    <string name="presentation_web_choose_another_file_for_this_slide_9084e548" formatted="false">"Choose another file for this slide."</string>
-    <string name="presentation_web_n_of_count_03e1f091" formatted="false">"{n} of {count}"</string>
-    <string name="presentation_web_on_tv_now_4b481d71" formatted="false">"On TV now"</string>
-    <string name="presentation_web_hidden_7e6fefff" formatted="false">"Hidden"</string>
-    <string name="presentation_web_webpage_address_c02cb87f" formatted="false">"Webpage address"</string>
-    <string name="presentation_web_auto_scroll_30fb5ec8" formatted="false">"Auto-scroll"</string>
-    <string name="presentation_web_scroll_speed_2632882d" formatted="false">"Scroll speed"</string>
-    <string name="presentation_web_pause_on_each_screen_d6a984d0" formatted="false">"Pause on each screen"</string>
-    <string name="presentation_web_n_px_s_e1159729" formatted="false">"{n} px/s"</string>
-    <string name="presentation_web_n_s_8e6df4a0" formatted="false">"{n} s"</string>
-    <string name="presentation_web_s_043a7187" formatted="false">"s"</string>
-    <string name="presentation_web_time_on_screen_9fa05c65" formatted="false">"Time on screen"</string>
-    <string name="presentation_web_plays_to_the_end_194589fa" formatted="false">"Plays to the end"</string>
-    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373" formatted="false">"Until it reaches the bottom"</string>
-    <string name="presentation_web_5_seconds_less_bccb7d2e" formatted="false">"5 seconds less"</string>
-    <string name="presentation_web_5_seconds_more_0ff54420" formatted="false">"5 seconds more"</string>
-    <string name="presentation_web_seconds_381a8e96" formatted="false">"Seconds"</string>
-    <string name="presentation_web_playback_2db1db07" formatted="false">"Playback"</string>
-    <string name="presentation_web_fit_9f872ed4" formatted="false">"Fit"</string>
-    <string name="presentation_web_contain_e534a2c2" formatted="false">"Contain"</string>
-    <string name="presentation_web_cover_fa8d8456" formatted="false">"Cover"</string>
-    <string name="presentation_web_fill_033955d4" formatted="false">"Fill"</string>
-    <string name="presentation_web_show_all_of_it_8b61252d" formatted="false">"Show all of it"</string>
-    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350" formatted="false">"Fill the screen, cropping edges"</string>
-    <string name="presentation_web_stretch_to_the_screen_0e4fa364" formatted="false">"Stretch to the screen"</string>
-    <string name="presentation_web_play_sound_017e4fd8" formatted="false">"Play sound"</string>
-    <string name="presentation_web_show_this_slide_47e42125" formatted="false">"Show this slide"</string>
-    <string name="presentation_web_earlier_e10ae990" formatted="false">"Earlier"</string>
-    <string name="presentation_web_later_73b6e48a" formatted="false">"Later"</string>
-    <string name="presentation_web_remove_slide_913ae394" formatted="false">"Remove Slide"</string>
-    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96" formatted="false">"Only images and videos can be slides"</string>
-    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72" formatted="false">"Slide added — Save to TV when ready"</string>
-    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c" formatted="false">"The page opens full screen on the TV and scrolls down slowly. You can change scrolling in the slide’s settings."</string>
-    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4" formatted="false">"Webpage address must start with http:// or https://"</string>
-    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11" formatted="false">"Your Library is empty. Upload images or videos first."</string>
-    <string name="presentation_web_saving_23e39291" formatted="false">"Saving…"</string>
-    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1" formatted="false">"Saved — now playing on the TV"</string>
-    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2" formatted="false">"Showing the address and code on the TV"</string>
-    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf" formatted="false">"Slide {n}: time on screen must be at least 1 second."</string>
-    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c" formatted="false">"Slide {n}: webpage address must start with http:// or https://."</string>
-    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf" formatted="false">"Slide {n}: scroll speed must be between 5 and 1000."</string>
-    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf" formatted="false">"Slide {n}: pause must be between 0 and 300 seconds."</string>
-    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e" formatted="false">"Slide {n}: choose a file."</string>
-    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6" formatted="false">"Slide {n}: uses a deleted file."</string>
-    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62" formatted="false">"You have unsaved playlist changes. Leave anyway?"</string>
-    <string name="presentation_web_video_plays_to_the_end_d1317306" formatted="false">"Video · plays to the end"</string>
-    <string name="presentation_web_image_d_a95fd646" formatted="false">"Image · {d}"</string>
-    <string name="presentation_web_webpage_auto_scroll_7b4685ed" formatted="false">"Webpage · auto-scroll"</string>
-    <string name="presentation_web_webpage_d_5742e375" formatted="false">"Webpage · {d}"</string>
-    <string name="presentation_web_empty_c6c094bc" formatted="false">"Empty"</string>
-    <string name="presentation_web_loop_d_af1a13c7" formatted="false">"Loop {d}"</string>
-    <string name="presentation_web_base_n_video_scroll_109344e2" formatted="false">"{base} + {n} video/scroll"</string>
-    <string name="presentation_web_request_failed_status_d5f9abf9" formatted="false">"Request failed ({status})"</string>
-    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9" formatted="false">"Pair this browser again with the code on the TV."</string>
-    <string name="presentation_web_something_went_wrong_ab827e3f" formatted="false">"Something went wrong"</string>
-    <string name="presentation_web_s_s_07f67a15" formatted="false">"{s}s"</string>
-    <string name="presentation_web_m_m_79989309" formatted="false">"{m}m"</string>
-    <string name="presentation_web_m_m_s_s_53e20375" formatted="false">"{m}m {s}s"</string>
     <string name="search_keywords_input" formatted="false">"input hdmi av tv source"</string>
     <string name="search_keywords_control_center" formatted="false">"controls power sleep"</string>
     <string name="search_keywords_weather" formatted="false">"weather temperature rain"</string>
@@ -1792,8 +1596,9 @@
     <string name="setup_footer">"🍁 Customized in Canada 🍁"</string>
     <string name="credits_title">"Credits"</string>
     <string name="credits_upstream">"Modified from tvOS Launcher by techgenius, with thanks.\nNot endorsed by any project listed."</string>
+    <string name="saskatchewan">"Saskatchewan"</string>
     <string name="credits_photos">"Saskatchewan photos"</string>
-    <string name="credits_photos_info">"Sarath SunilDutt, Bryan Smith, Jola Kedra, Luka Franzi and Maryam Samadi on Pexels. Dre Erwin on Unsplash. The photographers did not make or endorse this app."</string>
+    <string name="credits_photos_info">"Sarath SunilDutt, Bryan Smith, Jola Kedra and Maryam Samadi on Pexels. The photographers did not make or endorse this app."</string>
     <string name="amazon_title">"Not made for Amazon devices"</string>
     <string name="amazon_message">"OneMore Launcher is made for Android TV and Google TV. Amazon Fire TV isn't supported: Amazon blocks some of the features OneMore needs."</string>
     <string name="credits_license">"tvOS Launcher and OneMore Launcher are licensed under the Apache License 2.0. The full list of changes is in CHANGES.md in the source code."</string>
