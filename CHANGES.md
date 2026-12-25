@@ -3,6 +3,11 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.8.3
+
+- Continue Watching on the home screen is off by default, so the widgets no longer give way to it when some apps are
+  highlighted. Turn it on in Home settings, Apps, Show Continue Watching on Home. A choice already made is kept.
+
 ## OneMore Launcher 1.1.8.2
 
 - Speed test: when Cloudflare says there were too many tests, OneMore remembers how long to wait and uses LibreSpeed until
