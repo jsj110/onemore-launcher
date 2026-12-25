@@ -32,7 +32,8 @@ import javax.net.ssl.HttpsURLConnection;
  * Internet speed test: ping, then download, then upload, over several connections at once.
  *
  * <p>It runs only when someone asks for it. It uses Cloudflare's test servers, and a LibreSpeed public
- * server when Cloudflare refuses or cannot be reached. The first moments of each part are left out of
+ * server when Cloudflare refuses or cannot be reached. When Cloudflare asks for a wait, it is left alone
+ * until that is over, and tests go straight to LibreSpeed. The first moments of each part are left out of
  * the result, because connections take a while to reach full speed.
  */
 final class SpeedTest {
@@ -79,14 +80,21 @@ final class SpeedTest {
      */
     private static final long ENOUGH_DOWN = 120_000_000L, ENOUGH_UP = 60_000_000L;
     private static final int UPLOAD_SIZE = 10_000_000;
+    /** How long to leave Cloudflare alone when it says "too many" without a time, and the least and most. */
+    private static final long WAIT_MS = 3_600_000L, WAIT_LEAST_MS = 60_000L, WAIT_MOST_MS = 2 * 3_600_000L;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Listener listener;
     private final Set<HttpsURLConnection> open = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private volatile boolean stopped;
     private long total;
+    private final Context context;
+    private final String place;
 
-    SpeedTest(Listener listener) {
+    /** @param place the network and VPN state: Cloudflare's limit counts per public address. */
+    SpeedTest(Context c, String place, Listener listener) {
+        this.context = c.getApplicationContext();
+        this.place = place;
         this.listener = listener;
     }
 
@@ -103,10 +111,11 @@ final class SpeedTest {
     private void run() {
         Result r = null;
         try {
-            r = test(CLOUDFLARE);
+            if (!mustWait(context, place, System.currentTimeMillis())) r = test(CLOUDFLARE);
             if (r == null && !stopped) {
-                Server other = nearestLibreSpeed();
-                if (other != null && !stopped) r = test(other);
+                progress(Phase.PING, 0);
+                List<Server> near = nearestLibreSpeed();
+                for (int i = 0; i < near.size() && i < 2 && r == null && !stopped; i++) r = test(near.get(i));
             }
         } catch (Exception e) {
             android.util.Log.w("tvOSLauncher", "Speed test failed", e);
@@ -152,7 +161,10 @@ final class SpeedTest {
                 long t = System.nanoTime();
                 int code = con.getResponseCode();
                 int took = (int) Math.round((System.nanoTime() - t) / 1e6);
-                if (code != 200) return -1;
+                if (code != 200) {
+                    noteRefusal(con, code);
+                    return -1;
+                }
                 try (InputStream in = con.getInputStream()) { // read to the end, so that it stays open
                     byte[] b = new byte[256];
                     while (in.read(b) > 0) { }
@@ -228,7 +240,11 @@ final class SpeedTest {
         HttpsURLConnection con = null;
         try {
             con = connect(url, 5000);
-            if (con.getResponseCode() != 200) return false;
+            int code = con.getResponseCode();
+            if (code != 200) {
+                noteRefusal(con, code);
+                return false;
+            }
             byte[] b = new byte[64 * 1024];
             try (InputStream in = con.getInputStream()) {
                 for (int r; !stopped && !isOver(over) && (r = in.read(b)) > 0; ) bytes.addAndGet(r);
@@ -257,7 +273,9 @@ final class SpeedTest {
                     bytes.addAndGet(n);
                 }
             }
-            return con.getResponseCode() == 200;
+            int code = con.getResponseCode();
+            if (code != 200) noteRefusal(con, code);
+            return code == 200;
         } catch (Exception e) {
             return false;
         } finally {
@@ -276,6 +294,36 @@ final class SpeedTest {
         return con;
     }
 
+    // ---------------------------------------------------------------------------------------------
+    // Cloudflare's "too many requests"
+    // ---------------------------------------------------------------------------------------------
+
+    private void noteRefusal(HttpsURLConnection con, int code) {
+        if (code != 429 || !con.getURL().getHost().equals("speed.cloudflare.com")) return;
+        long now = System.currentTimeMillis();
+        prefs(context).edit().putString("wait_place", place)
+                .putLong("wait_until", now + waitFor(con.getHeaderField("Retry-After"), now)).apply();
+    }
+
+    /** Milliseconds, from a Retry-After header: a number of seconds, a date, or nothing. */
+    static long waitFor(String retryAfter, long now) {
+        long ms = WAIT_MS;
+        if (retryAfter != null) {
+            String v = retryAfter.trim();
+            try {
+                ms = v.matches("\\d{1,9}") ? Long.parseLong(v) * 1000 : java.util.Date.parse(v) - now;
+            } catch (IllegalArgumentException ignored) { }
+        }
+        return Math.max(WAIT_LEAST_MS, Math.min(WAIT_MOST_MS, ms));
+    }
+
+    /** Whether Cloudflare asked for a wait here that is not over. A time too far off means the clock was changed. */
+    static boolean mustWait(Context c, String place, long now) {
+        SharedPreferences p = prefs(c);
+        long left = p.getLong("wait_until", 0) - now;
+        return left > 0 && left <= WAIT_MOST_MS && place.equals(p.getString("wait_place", ""));
+    }
+
     private void closeAll() {
         for (HttpsURLConnection con : open) {
             try {
@@ -286,22 +334,20 @@ final class SpeedTest {
     }
 
     // ---------------------------------------------------------------------------------------------
-    // LibreSpeed, when Cloudflare does not answer
+    // LibreSpeed, when Cloudflare does not answer or asked for a wait
     // ---------------------------------------------------------------------------------------------
 
-    private Server nearestLibreSpeed() throws Exception {
-        final List<Server> servers = parseServers(readText(LIBRESPEED_LIST));
-        final int[] best = {Integer.MAX_VALUE};
-        final Server[] found = {null};
+    /** The servers that answered, quickest first. */
+    private List<Server> nearestLibreSpeed() throws Exception {
+        final java.util.TreeMap<Integer, Server> answered = new java.util.TreeMap<>();
         List<Thread> threads = new ArrayList<>();
-        for (Server s : servers) {
+        for (Server s : parseServers(readText(LIBRESPEED_LIST))) {
             Thread t = new Thread(() -> {
                 int ms = ping(s.ping, 3);
-                synchronized (best) {
-                    if (ms > 0 && ms < best[0]) {
-                        best[0] = ms;
-                        found[0] = s;
-                    }
+                if (ms <= 0) return;
+                synchronized (answered) {
+                    while (answered.containsKey(ms)) ms++;
+                    answered.put(ms, s);
                 }
             }, "speed-test-find");
             threads.add(t);
@@ -309,8 +355,8 @@ final class SpeedTest {
         }
         long until = SystemClock.elapsedRealtime() + 3000; // some of these servers never answer
         for (Thread t : threads) t.join(Math.max(1, until - SystemClock.elapsedRealtime()));
-        synchronized (best) {
-            return found[0];
+        synchronized (answered) {
+            return new ArrayList<>(answered.values());
         }
     }
 

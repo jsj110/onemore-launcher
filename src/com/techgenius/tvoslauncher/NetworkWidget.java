@@ -559,7 +559,7 @@ final class NetworkWidget {
             failed[0] = false;
             final String network = i.network();
             final boolean overVpn = i.vpn;
-            running[0] = new SpeedTest(new SpeedTest.Listener() {
+            running[0] = new SpeedTest(host, network + (overVpn ? "|vpn" : ""), new SpeedTest.Listener() {
                 @Override public void onProgress(SpeedTest.Phase phase, double mbps) {
                     String s = I18n.resourceString(host, phase == SpeedTest.Phase.PING ? R.string.network_testing_ping
                             : phase == SpeedTest.Phase.DOWNLOAD ? R.string.network_testing_download : R.string.network_testing_upload);

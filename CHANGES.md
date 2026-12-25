@@ -3,6 +3,11 @@
 OneMore Launcher starts from [tvOS Launcher 2.5.0](https://github.com/techgenius1/tvOS-Launcher) by techgenius.
 This file lists what was changed, by @yxeguy, in December 2026.
 
+## OneMore Launcher 1.1.8.2
+
+- Speed test: when Cloudflare says there were too many tests, OneMore remembers how long to wait and uses LibreSpeed until
+  then, instead of asking Cloudflare again each time. If the nearest LibreSpeed server fails, it tries the next one.
+
 ## OneMore Launcher 1.1.8.1
 
 - Secure Mode: ADB that was off is switched off again if it comes back on after a restart, or if OneMore was stopped while
